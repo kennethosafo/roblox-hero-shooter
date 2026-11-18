@@ -17,6 +17,8 @@ import sys
 
 import bpy
 
+VALID_FBX_OBJECT_TYPES = {"EMPTY", "CAMERA", "LIGHT", "ARMATURE", "MESH", "OTHER"}
+
 
 class ValidationError(Exception):
     pass
@@ -49,13 +51,65 @@ def default_settings_path():
 
 
 def load_settings(path):
-    if not os.path.isfile(path):
-        raise ValidationError(f"Export settings file not found: {path}")
-    with open(path, "r", encoding="utf-8") as handle:
+    resolved_path = bpy.path.abspath(path)
+    if not os.path.isfile(resolved_path):
+        raise ValidationError(f"Export settings file not found: {resolved_path}")
+    with open(resolved_path, "r", encoding="utf-8") as handle:
         try:
             return json.load(handle)
         except json.JSONDecodeError as exc:
-            raise ValidationError(f"Could not parse export settings JSON at {path}: {exc}")
+            raise ValidationError(f"Could not parse export settings JSON at {resolved_path}: {exc}")
+
+
+def validate_settings(settings):
+    if not isinstance(settings, dict):
+        raise ValidationError("Export settings file must contain a JSON object.")
+
+    validation_rules = settings.get("validation")
+    if not isinstance(validation_rules, dict):
+        raise ValidationError("Export settings must include a 'validation' object section.")
+
+    for key in ("required_name_pattern", "bone_name_pattern"):
+        pattern = validation_rules.get(key)
+        if not isinstance(pattern, str):
+            raise ValidationError(f"validation.{key} must be a string regex pattern.")
+        try:
+            re.compile(pattern)
+        except re.error as exc:
+            raise ValidationError(f"validation.{key} is not a valid regex: {exc}")
+
+    for key in (
+        "require_applied_transforms",
+        "require_uv_map",
+        "flag_ngons",
+        "report_triangle_count",
+        "report_material_count",
+    ):
+        if key in validation_rules and not isinstance(validation_rules[key], bool):
+            raise ValidationError(f"validation.{key} must be a boolean.")
+
+    fbx_settings = settings.get("fbx_export_settings")
+    if not isinstance(fbx_settings, dict):
+        raise ValidationError("Export settings must include an 'fbx_export_settings' object section.")
+
+    object_types = fbx_settings.get("object_types")
+    if object_types is not None:
+        if not isinstance(object_types, list) or not all(isinstance(item, str) for item in object_types):
+            raise ValidationError("fbx_export_settings.object_types must be a list of strings.")
+        unknown = sorted(set(object_types) - VALID_FBX_OBJECT_TYPES)
+        if unknown:
+            raise ValidationError(
+                f"fbx_export_settings.object_types contains unsupported type(s) {unknown}. "
+                f"Valid types are: {sorted(VALID_FBX_OBJECT_TYPES)}."
+            )
+
+    batch_mode = fbx_settings.get("batch_mode", "OFF")
+    if batch_mode != "OFF":
+        raise ValidationError(
+            "fbx_export_settings.batch_mode must be 'OFF'. This pipeline always exports exactly "
+            "one named collection per invocation; any other batch mode would export multiple "
+            "files and break that invariant."
+        )
 
 
 def resolve_collection(name):
@@ -115,21 +169,43 @@ def check_ngons(obj, errors):
         )
 
 
-def collect_report(objects, depsgraph):
+def collect_report(objects, depsgraph, settings):
+    validation_rules = settings.get("validation", {})
+    fbx_settings = settings.get("fbx_export_settings", {})
+    use_modifiers = fbx_settings.get("use_mesh_modifiers", True)
+    want_materials = validation_rules.get("report_material_count", True)
+    want_triangles = validation_rules.get("report_triangle_count", True)
+
     material_names = set()
     triangle_count = 0
+
     for obj in objects:
         if obj.type != "MESH":
             continue
-        for slot in obj.material_slots:
-            if slot.material is not None:
-                material_names.add(slot.material.name)
-        eval_obj = obj.evaluated_get(depsgraph)
-        mesh = eval_obj.to_mesh()
-        mesh.calc_loop_triangles()
-        triangle_count += len(mesh.loop_triangles)
-        eval_obj.to_mesh_clear()
-    return {"material_count": len(material_names), "triangle_count": triangle_count}
+
+        if want_materials:
+            for slot in obj.material_slots:
+                if slot.material is not None:
+                    material_names.add(slot.material.name)
+
+        if want_triangles:
+            if use_modifiers:
+                eval_obj = obj.evaluated_get(depsgraph)
+                mesh = eval_obj.to_mesh()
+                mesh.calc_loop_triangles()
+                triangle_count += len(mesh.loop_triangles)
+                eval_obj.to_mesh_clear()
+            else:
+                mesh = obj.data
+                mesh.calc_loop_triangles()
+                triangle_count += len(mesh.loop_triangles)
+
+    report = {}
+    if want_materials:
+        report["material_count"] = len(material_names)
+    if want_triangles:
+        report["triangle_count"] = triangle_count
+    return report
 
 
 def validate(collection, settings):
@@ -154,15 +230,20 @@ def validate(collection, settings):
                 check_name(bone.name, bone_pattern, "Bone", errors)
 
     depsgraph = bpy.context.evaluated_depsgraph_get()
-    report = collect_report(objects, depsgraph)
+    report = collect_report(objects, depsgraph, settings)
 
     return objects, errors, report
 
 
 def print_report(collection_name, objects, report):
     print(f"[validate_and_export] Collection '{collection_name}': {len(objects)} object(s).")
-    print(f"[validate_and_export] Material count: {report['material_count']} (informational, no hard budget).")
-    print(f"[validate_and_export] Triangle count: {report['triangle_count']} (informational, no hard budget).")
+    if "material_count" in report:
+        print(f"[validate_and_export] Material count: {report['material_count']} (informational, no hard budget).")
+    if "triangle_count" in report:
+        print(
+            f"[validate_and_export] Triangle count: {report['triangle_count']} "
+            "(informational, no hard budget; computed with the same use_mesh_modifiers setting used for export)."
+        )
 
 
 def export_fbx(collection_name, out_path, settings):
@@ -172,11 +253,14 @@ def export_fbx(collection_name, out_path, settings):
         os.makedirs(out_dir, exist_ok=True)
 
     export_kwargs = dict(settings.get("fbx_export_settings", {}))
+    if "object_types" in export_kwargs:
+        export_kwargs["object_types"] = set(export_kwargs["object_types"])
     export_kwargs.setdefault("check_existing", False)
     export_kwargs["filepath"] = out_path
     export_kwargs["collection"] = collection_name
     export_kwargs["use_selection"] = False
     export_kwargs["use_active_collection"] = False
+    export_kwargs["batch_mode"] = "OFF"
 
     result = bpy.ops.export_scene.fbx(**export_kwargs)
     if result != {"FINISHED"}:
@@ -191,6 +275,7 @@ def main():
 
     try:
         settings = load_settings(settings_path)
+        validate_settings(settings)
         collection = resolve_collection(args.collection)
         objects, errors, report = validate(collection, settings)
         print_report(args.collection, objects, report)

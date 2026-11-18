@@ -1,6 +1,6 @@
 {
   "description": "Validation rules and FBX export settings for blender/scripts/validate_and_export.py. Edit this file to tune the pipeline; do not hardcode values in the script.",
-  "scale_convention": "Default assumes 1 Blender unit = 1 Roblox stud (model characters directly at stud scale). If modeling in real-world meters instead, change fbx_export_settings.global_scale accordingly (approximately 3.5714 for 1 meter = 1 stud / 0.28m). Verify the result on first Roblox Studio import and adjust here if scale or orientation is off; this has not yet been empirically confirmed in Studio.",
+  "scale_convention": "Default assumes 1 Blender unit = 1 Roblox stud (model characters directly at stud scale). apply_unit_scale is false so export scale depends only on global_scale, not on this .blend file's Scene > Units > Unit Scale setting -- this keeps exports reproducible across files with different scene unit configurations. If modeling in real-world meters instead, change fbx_export_settings.global_scale accordingly (approximately 3.5714 for 1 meter = 1 stud / 0.28m). This 1:1 stud convention has NOT yet been empirically confirmed by importing a known-size mesh and rig into Roblox Studio; verify on first import and adjust global_scale here (not the script) if it is off.",
   "validation": {
     "required_name_pattern": "^[A-Za-z0-9_]+$",
     "bone_name_pattern": "^[A-Za-z0-9_]+$",
@@ -12,7 +12,7 @@
   },
   "fbx_export_settings": {
     "global_scale": 1.0,
-    "apply_unit_scale": true,
+    "apply_unit_scale": false,
     "apply_scale_options": "FBX_SCALE_ALL",
     "axis_forward": "-Z",
     "axis_up": "Y",
