@@ -265,4 +265,120 @@ class CoordinatorTests(unittest.TestCase):
         self.assertEqual(t['status'],'awaiting_human_approval');self.assertEqual(git('branch','--show-current').strip(),'main')
         self.assertEqual(git('show','claude/test:docs/test.md').strip(),'hello')
 
+
+BLENDER=Path(c.DEFAULT['blender_path'])
+FIXTURE=Path(__file__).resolve().parent/'fixtures'/'blender_good_character.py'
+
+class BlenderBuildTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory(); self.root=Path(self.tmp.name).resolve()
+        self.patches=[patch.object(c,'ROOT',self.root),patch.object(c,'STATE',self.root/'.coordinator')]
+        for p in self.patches:p.start()
+        c.init()
+    def tearDown(self):
+        for p in self.patches:p.stop()
+        self.tmp.cleanup()
+    def test_script_screen(self):
+        c.check_script(FIXTURE.read_text())
+        for bad in ('import subprocess','from socket import socket','import os\nos.system("x")','open("/tmp/x","w")',
+                    'bpy.ops.wm.save_as_mainfile(filepath="x")','bpy.ops.export_scene.fbx(filepath="x")','__import__("os")',
+                    'exec("x")','bpy.app.handlers.load_post.append(f)','import shutil','x=os.environ["HOME"]'):
+            with self.assertRaises(ValueError,msg=bad): c.check_script(bad)
+    def test_sandbox_profile(self):
+        prof=c.sandbox_profile(self.root/'out')
+        self.assertIn('(deny network*)',prof); self.assertIn('(deny file-write*)',prof)
+        self.assertIn(json.dumps(str((self.root/'out').resolve())),prof)
+        for d in ('.codex','.claude','.ssh','Library/Keychains'): self.assertIn(json.dumps(str(Path.home()/d)),prof)
+    @unittest.skipUnless(Path('/usr/bin/sandbox-exec').exists(),'macOS only')
+    def test_sandbox_blocks_secrets_and_writes(self):
+        out=self.root/'out'; out.mkdir(); prof=self.root/'p.sb'; prof.write_text(c.sandbox_profile(out))
+        target=Path.home()/'.claude.json'
+        if target.exists():
+            r=subprocess.run(['/usr/bin/sandbox-exec','-f',str(prof),'/bin/cat',str(target)],capture_output=True)
+            self.assertNotEqual(r.returncode,0)
+        home_dir=Path(tempfile.mkdtemp(dir=Path.home()/'Library'/'Caches'))  # temp folders are writable by design
+        try:
+            r=subprocess.run(['/usr/bin/sandbox-exec','-f',str(prof),'/usr/bin/touch',str(home_dir/'outside')],capture_output=True)
+            self.assertNotEqual(r.returncode,0); self.assertFalse((home_dir/'outside').exists())
+        finally: shutil.rmtree(home_dir)
+        r=subprocess.run(['/usr/bin/sandbox-exec','-f',str(prof),'/usr/bin/touch',str(out/'inside')],capture_output=True)
+        self.assertEqual(r.returncode,0)
+    def test_agent_image_arguments(self):
+        t=dict(id='b',cycle=1,runtime_seconds=0); img=self.root/'i.png'; img.write_bytes(b'png')
+        config=dict(c.DEFAULT,enabled=True,accept_codex_estimated_budget=True,daily_call_limit=5,daily_budget_usd=5,claude_call_budget_usd=1,codex_call_reservation_usd=1,codex_path='fake-codex',claude_path='fake-claude')
+        (c.STATE/'logs').mkdir(exist_ok=True); c.write(c.STATE/'logs/b-01-codex.result.json',{'verdict':'pass','feedback':'ok'})
+        with patch.object(c,'run',return_value='') as ext: c.call_agent(config,t,'codex','p',self.root,images=[img,self.root/'missing.png'])
+        self.assertIn(f'--image={img}',ext.call_args.args[0]); self.assertEqual(ext.call_args.args[0][-1],'-'); self.assertNotIn('missing',str(ext.call_args.args[0]))
+        result=json.dumps({'type':'result','is_error':False,'result':'<<<FILE docs/x.md>>>\n'+'Body line long enough to count.\n'*2+'<<<END FILE>>>'})
+        with patch.object(c,'run',return_value='{"type":"system"}\n'+result+'\n') as ext: c.call_agent(config,t,'claude','p',self.root,images=[img])
+        args=ext.call_args.args[0]; self.assertIn('stream-json',args)
+        msg=json.loads(ext.call_args.kwargs['input']); self.assertEqual(msg['message']['content'][0]['type'],'image')
+    def test_build_waits_for_dependency(self):
+        c.write(c.STATE/'config.json',dict(c.read(c.STATE/'config.json'),enabled=True))
+        dep=dict(id='dep',status='pending',cycle=0,dry_run=False,title='d',allowed_paths=['blender/scripts/m.py'],branch='claude/dep')
+        build=dict(id='zbuild',status='pending',cycle=0,dry_run=False,kind='blender_build',depends_on='dep',allowed_paths=['blender/scripts/m.py'],branch='claude/b',title='b',description='b',runtime_seconds=0)
+        c.write(c.STATE/'tasks/dep.json',dep); c.write(c.STATE/'tasks/zbuild.json',build)
+        with patch.object(c,'check_auth'),patch.object(c,'process',side_effect=lambda *a:None) as docs,patch.object(c,'process_build') as pb:
+            c.tick(False)
+        docs.assert_called_once(); pb.assert_not_called()
+        c.write(c.STATE/'tasks/dep.json',dict(dep,status='review_limit_reached'))
+        with patch.object(c,'check_auth'),patch.object(c,'process_build') as pb: c.tick(False)
+        pb.assert_called_once()
+    def git(self,*args,cwd=None): return subprocess.check_output(['git',*args],cwd=cwd or self.root,text=True,stderr=subprocess.DEVNULL)
+    def repo(self):
+        remote=self.root/'remote.git'; self.git('init','--bare',str(remote))
+        self.git('init','-b','main'); self.git('config','user.email','t@example.com'); self.git('config','user.name','T')
+        for name in ('MASTER_PLAN.md','AGENTS.md','CLAUDE.md','COLLABORATION.md','DECISIONS.md'):(self.root/name).write_text('spec')
+        (self.root/'references').mkdir(); shutil.copy(FIXTURE.parent.parent.parent/'references/character-lineup.png',self.root/'references/character-lineup.png')
+        (self.root/'.gitignore').write_text('.coordinator/\novernight-output/\n')
+        self.git('add','.'); self.git('commit','-m','init'); self.git('remote','add','origin',str(remote)); self.git('push','-u','origin','main')
+        config=dict(c.read(c.STATE/'config.json'),enabled=True,gh_path='fake-gh',base_branch='main')
+        c.write(c.STATE/'config.json',config); return config
+    def build_task(self):
+        t=dict(id='build',title='Miasma build',description='d',allowed_paths=['blender/scripts/miasma_blockout.py'],status='pending',cycle=0,runtime_seconds=0,dry_run=False,branch='claude/build',kind='blender_build')
+        c.write(c.STATE/'tasks/build.json',t); return t
+    def run_build(self,config,script_text,review):
+        calls=[]
+        def agent(cfg,task,role,prompt,work,images=()):
+            calls.append((role,[Path(i).name for i in images]))
+            if role=='claude': return {'summary':'s','files':[{'path':'blender/scripts/miasma_blockout.py','content':script_text}]}
+            return review
+        original=c.run
+        def external(args,**kw):
+            if args[0]=='fake-gh': return '[]' if args[1:3]==['pr','list'] else 'https://example.test/pr/9'
+            return original(args,**kw)
+        with patch.object(c,'check_auth'),patch.object(c,'call_agent',side_effect=agent),patch.object(c,'run',side_effect=external):
+            c.tick(False)
+        return calls,c.read(c.STATE/'tasks/build.json')
+    @unittest.skipUnless(BLENDER.exists() and Path('/usr/bin/sandbox-exec').exists(),'Blender not installed')
+    def test_real_blender_build_passes_and_commits_assets(self):
+        config=self.repo(); self.build_task()
+        calls,t=self.run_build(config,FIXTURE.read_text(),{'verdict':'pass','feedback':'good blockout'})
+        self.assertEqual([r for r,_ in calls],['claude','codex'])
+        self.assertIn('front.png',calls[1][1]); self.assertIn('character-lineup.jpg',calls[0][1])
+        self.assertEqual(t['status'],'awaiting_human_approval',t.get('error')); self.assertTrue(t['last_validation']['passed'])
+        files=self.git('ls-tree','-r','--name-only','claude/build').split()
+        for name in c.ASSET_FILES: self.assertIn(f'{c.ASSET_DIR}/{name}',files)
+        for name in c.ASSET_FILES: self.assertTrue((self.root/c.MIRROR_DIR/name).exists(),name)
+        remote_files=subprocess.check_output(['git','ls-tree','-r','--name-only','claude/build'],cwd=self.root/'remote.git',text=True)
+        self.assertIn('assets/characters/miasma/Miasma.fbx',remote_files)
+    @unittest.skipUnless(BLENDER.exists() and Path('/usr/bin/sandbox-exec').exists(),'Blender not installed')
+    def test_real_blender_failure_feeds_back_without_codex(self):
+        config=self.repo(); self.build_task()
+        bad='import bpy\ncol=bpy.data.collections.new("Miasma")\nbpy.context.scene.collection.children.link(col)\nbpy.ops.mesh.primitive_cube_add()\no=bpy.context.active_object\nfor x in o.users_collection: x.objects.unlink(o)\ncol.objects.link(o)\n'
+        calls,t=self.run_build(config,bad,None)
+        self.assertEqual([r for r,_ in calls],['claude'])
+        self.assertEqual((t['status'],t['cycle']),('pending',1)); self.assertFalse(t['last_validation']['passed'])
+        self.assertIn('part_head',t['feedback']); self.assertIn('FAILED',t['feedback'])
+        files=self.git('ls-tree','-r','--name-only','claude/build').split()
+        self.assertIn(f'{c.ASSET_DIR}/validation.json',files); self.assertNotIn(f'{c.ASSET_DIR}/Miasma.blend',files)
+    def test_forbidden_script_is_not_executed(self):
+        config=self.repo(); self.build_task()
+        with patch.object(c,'run_blender',side_effect=AssertionError('must not run')):
+            calls,t=self.run_build(config,'import subprocess\nsubprocess.run(["id"])\n',None)
+        self.assertEqual(t['status'],'pending'); self.assertIn('forbidden construct',t['feedback'])
+    def test_build_cycle_cap_is_five(self):
+        self.assertEqual(c.task_cycle_cap(c.DEFAULT,{'kind':'blender_build'}),5)
+        self.assertEqual(c.task_cycle_cap(dict(c.DEFAULT,max_review_cycles=9),{}),3)
+
 if __name__=='__main__': unittest.main()

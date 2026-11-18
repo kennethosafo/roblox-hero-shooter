@@ -2,3 +2,4 @@
 .coordinator/
 __pycache__/
 *.pyc
+overnight-output/

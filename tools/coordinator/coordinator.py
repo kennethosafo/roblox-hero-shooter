@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Serial, file-backed documentation collaboration. No merge operation exists."""
+"""Serial, file-backed Claude/Codex collaboration with an optional sandboxed Blender build step. No merge operation exists."""
 import argparse
+import base64
 import contextlib
 import datetime as dt
 import fcntl
@@ -26,7 +27,8 @@ DEFAULT = dict(enabled=False, max_review_cycles=3, call_timeout_seconds=180,
                daily_budget_usd=0.0, claude_call_budget_usd=0.0,
                codex_call_reservation_usd=0.0, accept_codex_estimated_budget=False,
                claude_path=shutil.which('claude'), codex_path=shutil.which('codex'),
-               gh_path=shutil.which('gh'), base_branch='main')
+               gh_path=shutil.which('gh'), base_branch='main',
+               blender_path='/Applications/Blender.app/Contents/MacOS/Blender', blender_timeout_seconds=900)
 REVIEW_SCHEMA = {'type':'object','properties':{'verdict':{'type':'string','enum':['pass','changes_requested','blocked']},'feedback':{'type':'string'}},'required':['verdict','feedback'],'additionalProperties':False}
 
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -99,9 +101,21 @@ def git_remote(c,args,cwd=None):
     return run(['git','-c','credential.helper=','-c','credential.helper='+helper,*args],cwd=cwd,
                env=dict(scheduler_env(),GIT_TERMINAL_PROMPT='0'))
 
+def claude_result(stdout):
+    """The final result object from `claude -p` json or stream-json output, or None."""
+    try:
+        o=json.loads(stdout)
+        if isinstance(o,dict): return o
+    except (ValueError,TypeError): pass
+    for line in reversed((stdout or '').splitlines()):
+        try: o=json.loads(line)
+        except ValueError: continue
+        if isinstance(o,dict) and o.get('type')=='result': return o
+    return None
+
 def claude_failure(stdout):
-    try: o=json.loads(stdout)
-    except (ValueError,TypeError): return 'unparseable Claude output'
+    o=claude_result(stdout)
+    if o is None: return 'unparseable Claude output'
     return redact(f"subtype={o.get('subtype')} errors={o.get('errors')} result={str(o.get('result'))[:500]}")
 
 # --- Subscription limits, billing and auth failures -------------------------
@@ -123,9 +137,9 @@ def error_text(role,out,err):
     or its last lines, are classified; otherwise words in the project docs
     such as "billing" could be misread as a billing failure."""
     if role=='claude':
-        try:
-            o=json.loads(out); return f"{o.get('subtype')} {o.get('errors')} {o.get('result')} {err}"
-        except (ValueError,TypeError): return f'{out[-1500:]} {err[-1500:]}'
+        o=claude_result(out)
+        if o is not None: return f"{o.get('subtype')} {o.get('errors')} {o.get('result')} {err}"
+        return f'{out[-1500:]} {err[-1500:]}'
     lines=[l for l in (err+'\n'+out).splitlines() if l.strip()]
     errors=[l for l in lines if re.search(r'\b(ERROR|error:|Error:)',l)]
     return '\n'.join((errors or lines)[-8:])
@@ -246,24 +260,34 @@ def message(t,role,payload):
     write(STATE/'messages'/name,dict(timestamp=now(),task=t['id'],cycle=t['cycle'],role=role,payload=payload))
     return name
 
-def call_agent(c,t,role,prompt,work):
+def claude_message(prompt,images):
+    """stream-json user message carrying images (base64) followed by the prompt."""
+    content=[{'type':'image','source':{'type':'base64','media_type':'image/jpeg' if str(p).lower().endswith(('.jpg','.jpeg')) else 'image/png',
+              'data':base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
+    content.append({'type':'text','text':prompt})
+    return json.dumps({'type':'user','message':{'role':'user','content':content}})+'\n'
+
+def call_agent(c,t,role,prompt,work,images=()):
     reserve(c,role)
     remaining=c['task_runtime_seconds']-t['runtime_seconds']
     if remaining<=0: raise RuntimeError('Task runtime limit reached')
     timeout=min(c['call_timeout_seconds'],remaining)
     log=STATE/'logs'/f"{t['id']}-{t['cycle']:02}-{role}"
+    images=[str(p) for p in images if Path(p).is_file()]
     if role=='claude':
         # No --json-schema: with it, Claude sometimes "tests" the structured-output
         # tool with placeholder data and the CLI returns that call as the result.
-        args=[c['claude_path'],'-p','--output-format','json',
+        fmt=['--input-format','stream-json','--output-format','stream-json','--verbose'] if images else ['--output-format','json']
+        args=[c['claude_path'],'-p',*fmt,
               '--max-budget-usd',str(c['claude_call_budget_usd']),'--tools','',
               '--strict-mcp-config','--mcp-config','{"mcpServers":{}}','--disable-slash-commands',
               '--setting-sources','','--no-session-persistence']
+        if images: prompt=claude_message(prompt,images)
     else:
         schema=STATE/'review-schema.json'; write(schema,REVIEW_SCHEMA)
         args=[c['codex_path'],'-a','never','exec','--ignore-user-config','--ephemeral','--sandbox','read-only',
               '-c','sandbox_read_only.network_access=false','--output-schema',str(schema),
-              '--output-last-message',str(log.with_suffix('.result.json')),'-']
+              '--output-last-message',str(log.with_suffix('.result.json')),*[f'--image={p}' for p in images],'-']
     started=time.monotonic()
     try:
         try: output=run(args,cwd=work,timeout=timeout,input=prompt,env=scheduler_env())
@@ -274,7 +298,8 @@ def call_agent(c,t,role,prompt,work):
             raise RuntimeError(f'{role} call failed (exit {e.code}): {detail}; see {log.with_suffix(".log")}') from None
         log.with_suffix('.log').write_text(redact(output))
         if role=='claude':
-            obj=json.loads(output)
+            obj=claude_result(output)
+            if obj is None: raise RuntimeError('Claude produced no result message; see call log')
             if obj.get('is_error'):
                 classify(role,error_text(role,output,''))
                 raise RuntimeError(f'Claude returned an error: {claude_failure(output)}')
@@ -337,17 +362,182 @@ def process(c,t,dry=False):
     elif t['cycle']>=min(3,c['max_review_cycles']): t['status']='review_limit_reached'
     else: t['status']='pending'
     if not dry:
-        git_remote(c,['push','-u','origin',t['branch']],cwd=work)
-        existing=run([c['gh_path'],'pr','list','--head',t['branch'],'--base',c['base_branch'],'--state','open','--json','url'],cwd=work)
-        prs=json.loads(existing)
-        if prs: t['pr_url']=prs[0]['url']
-        else:
-            body=STATE/'logs'/f"{t['id']}-pr.md"
-            body.write_text(f"Task: {t['title']}\n\n{t['description']}\n\nAutomated draft. Human approval and manual merge required.\n")
-            t['pr_url']=run([c['gh_path'],'pr','create','--draft','--base',c['base_branch'],'--head',t['branch'],'--title',t['title'],'--body-file',str(body)],cwd=work).strip()
-        feedback=STATE/'logs'/f"{t['id']}-review.md"
-        feedback.write_text(f"Codex review of {t['head_sha']} — cycle {t['cycle']}\n\n{review['verdict']}\n\n{review['feedback']}\n\nHuman approval required; no automatic merge.\n")
-        run([c['gh_path'],'pr','comment',t['pr_url'],'--body-file',str(feedback)],cwd=work)
+        publish(c,t,work,f"Codex review of {t['head_sha']} — cycle {t['cycle']}\n\n{review['verdict']}\n\n{review['feedback']}\n\nHuman approval required; no automatic merge.\n")
+
+def publish(c,t,work,comment):
+    """Push the task branch, open (once) a draft PR and add a comment. Never merges."""
+    base=t.get('pr_base') or c['base_branch']
+    git_remote(c,['push','-u','origin',t['branch']],cwd=work)
+    existing=run([c['gh_path'],'pr','list','--head',t['branch'],'--base',base,'--state','open','--json','url'],cwd=work)
+    prs=json.loads(existing)
+    if prs: t['pr_url']=prs[0]['url']
+    else:
+        body=STATE/'logs'/f"{t['id']}-pr.md"
+        body.write_text(f"Task: {t['title']}\n\n{t['description']}\n\nAutomated draft. Human approval and manual merge required.\n")
+        t['pr_url']=run([c['gh_path'],'pr','create','--draft','--base',base,'--head',t['branch'],'--title',t['title'],'--body-file',str(body)],cwd=work).strip()
+    feedback=STATE/'logs'/f"{t['id']}-{t['cycle']:02}-comment.md"
+    feedback.write_text(comment)
+    run([c['gh_path'],'pr','comment',t['pr_url'],'--body-file',str(feedback)],cwd=work)
+
+# --- Phase 1 Blender production milestone (user-authorized 2026-11-18) -------
+# Claude edits only the task's modeling script. The coordinator runs a protected
+# harness (tools/coordinator/blender/harness.py) that executes that script in
+# headless Blender under a macOS sandbox (no network, no access to credential
+# stores, writes only to the asset folder and temp), then saves Miasma.blend,
+# exports Miasma.fbx and renders previews. A protected validator checks them.
+# Failures feed back to Claude automatically, within BUILD_MAX_CYCLES.
+BUILD_MAX_CYCLES=5
+BLENDER_TOOLS=Path(__file__).resolve().parent/'blender'
+REFERENCE_IMAGE='references/character-lineup.png'
+ASSET_DIR='assets/characters/miasma'
+ASSET_FILES=('Miasma.blend','Miasma.fbx','previews/front.png','previews/side.png','previews/three_quarter.png','validation.json')
+PREVIEWS=('previews/front.png','previews/side.png','previews/three_quarter.png')
+MIRROR_DIR='overnight-output/miasma'
+SECRET_DIRS=('.codex','.claude','.ssh','.config/gh','.config/git','Library/Keychains','.aws','.gnupg','.docker','.kube','Library/Application Support/Claude')
+SECRET_FILES=('.claude.json','.netrc','.git-credentials','.npmrc','.pypirc','.gitconfig')
+FORBIDDEN_SCRIPT_RE=re.compile(
+    r'^\s*(?:import|from)\s+(?:subprocess|socket|urllib|http|requests|ctypes|shutil|multiprocessing|asyncio|ssl|ftplib|smtplib|'
+    r'webbrowser|importlib|pathlib|tempfile|glob|pickle|marshal)\b'
+    r'|\bos\.(?:system|popen|exec\w*|spawn\w*|remove|unlink|rmdir|removedirs|rename|replace|fork|kill|chmod|chown|makedirs|mkdir|environ|walk|listdir|scandir)'
+    r'|__import__|\beval\s*\(|\bexec\s*\(|\bcompile\s*\(|\bopen\s*\(|\bbpy\.ops\.wm\.(?:save|open|read|append|link)\w*'
+    r'|\bbpy\.ops\.(?:export_\w+|import_\w+|render\.\w+|script\.\w+|preferences\.\w+)|\bbpy\.utils\.(?:register|unregister|script)\w*'
+    r'|\bbpy\.app\.handlers|\bbpy\.data\.libraries\.load|\bbpy\.data\.texts',re.M)
+BUILD_PROMPT=('\nTASK TYPE: Blender production. Your modeling script is executed headless in Blender 5.1.1 by a protected harness '
+    'inside a sandbox, then saved, exported and rendered by the harness, and checked by a protected validator.\n'
+    'Script contract (violations are rejected before running):\n'
+    '- Plain bpy/bmesh/mathutils/math/random only. No file I/O, no os/subprocess/network, no saving, exporting, importing or rendering.\n'
+    '- Starts from an empty scene; builds every object into a collection named exactly "Miasma" linked to the scene.\n'
+    '- Units are metres. Total height 1.8-2.2 m, lowest point at z=0, centred on the origin, character faces -Y.\n'
+    '- Separate mesh objects named "Miasma_<Part>[_L|_R]": Torso, Head, Mask/Respirator, Lens, Filter, Hair, Arm_Upper/Arm_Lower, '
+    'Hand (gloves), Leg_Upper/Leg_Lower, Boot, Apron, Belt, Bandolier, at least 3 chest Canister objects and 2 back Tank objects, Hose. '
+    'Origins at sensible joint pivots for later rigging.\n'
+    '- Chunky stylized low-poly Roblox proportions: big head and hands, thick limbs and boots, simplified forms, bevelled boxes '
+    'and low-segment cylinders; about 2,000-20,000 triangles in total.\n'
+    '- Apply rotation and scale on every object (scale exactly 1). Every mesh has a material: set material.diffuse_color (used by the '
+    'preview renderer) and the Principled BSDF Base Color to the same colour; glowing parts may also set Emission.\n'
+    '- Deterministic and idempotent: if a "Miasma" collection exists, remove only its objects first.\n'
+    'Validator checks: required parts, valid meshes, scale applied, materials, triangle budget, height/ground/centring, chunky width, '
+    'FBX re-import scale and mesh count, and that front/side/three-quarter previews show the model.\n'
+    'Images attached: (1) the approved character lineup (Miasma is third from the left), then, if present, the previous build\'s '
+    'front, side and three-quarter previews. Match the approved chunky Roblox style and Miasma\'s reference look (mustard-yellow '
+    'protective suit with black and grey panels, black full-face respirator with large round green lenses and side filters, dark '
+    'hair, bandolier of glowing lime-green canisters across the chest, hazard apron, dark gloves and boots) while keeping it an '
+    'original design per the brief: distinct back-tank arrangement and hoses, asymmetric details, no copying of any existing '
+    'commercial character. Fix every validation failure and review point listed in the task feedback.\n')
+BUILD_REVIEW_PROMPT=('Review only; do not execute commands or edit files. Phase 1 Blender production milestone. Images: (1) the approved '
+    'lineup reference (Miasma third from left), then the front, side and three-quarter renders of the generated model. Judge: does '
+    'the model read as a complete chunky low-poly Roblox-style Miasma with separate body parts, mask, canisters and tanks; match the '
+    'reference style and proportions; stay original rather than copying protected game characters; and is the script clean, '
+    'deterministic and rig-ready. The validator already passed; consider its stats. Use "pass" if it is a sound blockout for human '
+    'review, "changes_requested" with concrete modelling fixes otherwise. No merge authorization.\n')
+
+def sandbox_profile(out_dir):
+    """macOS sandbox for agent-written Blender code: no network, no reads of
+    credential stores, writes only to out_dir and temp folders."""
+    home=Path.home(); q=lambda p: json.dumps(str(p))
+    deny_read=' '.join([f'(subpath {q(home/d)})' for d in SECRET_DIRS]+[f'(literal {q(home/f)})' for f in SECRET_FILES])
+    return ('(version 1)\n(allow default)\n(deny network*)\n(allow network* (local unix-socket))\n(deny file-write*)\n'
+            f'(allow file-write* (subpath {q(Path(out_dir).resolve())}) (subpath "/private/tmp") (subpath "/private/var/folders") '
+            '(literal "/dev/null") (literal "/dev/stdout") (literal "/dev/stderr") (regex #"^/dev/tty"))\n'
+            f'(deny file-read* {deny_read})\n')
+
+def run_blender(c,tool,tool_args,out_dir,log):
+    """Run a protected Blender tool sandboxed. Returns (ok, output tail)."""
+    out_dir.mkdir(parents=True,exist_ok=True)
+    profile=STATE/'logs'/'blender-sandbox.sb'; profile.write_text(sandbox_profile(out_dir))
+    args=['/usr/bin/sandbox-exec','-f',str(profile),c.get('blender_path') or DEFAULT['blender_path'],'-b','--factory-startup',
+          '--python-exit-code','1','--python',str(BLENDER_TOOLS/tool),'--',*tool_args]
+    try: output,ok=run(args,cwd=out_dir,timeout=c.get('blender_timeout_seconds',900),env=scheduler_env(),with_stderr=True),True
+    except CommandError as e: output,ok=e.stdout+'\n'+e.stderr,False
+    except subprocess.TimeoutExpired: output,ok=f'Blender timed out after {c.get("blender_timeout_seconds",900)} s',False
+    output=redact(output); log.write_text(output)
+    return ok,output[-3000:]
+
+def check_script(text):
+    m=FORBIDDEN_SCRIPT_RE.search(text)
+    if m: raise ValueError(f'Modeling script uses a forbidden construct: {m.group(0).strip()!r} (see script contract)')
+
+def reference_image():
+    """Downscaled JPEG copy of the approved reference for agent image input."""
+    src=ROOT/REFERENCE_IMAGE; dst=STATE/'refcache'/'character-lineup.jpg'
+    if src.is_file() and (not dst.exists() or dst.stat().st_mtime<src.stat().st_mtime):
+        dst.parent.mkdir(exist_ok=True)
+        run(['/usr/bin/sips','-s','format','jpeg','-Z','1600',str(src),'--out',str(dst)])
+    return dst if dst.exists() else None
+
+def build_base(c,t):
+    """Base ref: the dependency task's pushed branch when it finished, else base_branch."""
+    dep=STATE/'tasks'/f"{t.get('depends_on')}.json"
+    if t.get('depends_on') and dep.exists():
+        d=read(dep)
+        if d['status'] in ('awaiting_human_approval','review_limit_reached') and d.get('pr_url'):
+            git_remote(c,['fetch','origin',d['branch']]); t['pr_base']=d['branch']
+            return 'origin/'+d['branch']
+    git_remote(c,['fetch','origin',c['base_branch']])
+    return 'origin/'+c['base_branch']
+
+def process_build(c,t):
+    work=STATE/'worktrees'/t['id']
+    resume_review=t.get('stage')=='review'
+    if not resume_review: t['cycle']+=1
+    if not work.exists():
+        base=build_base(c,t)
+        t['base_sha']=run(['git','rev-parse',base]).strip()
+        run(['git','worktree','add','-b',t['branch'],str(work),t['base_sha']])
+    out=work/ASSET_DIR; script=t['allowed_paths'][0]
+    specs={name:(ROOT/name).read_text() for name in ('MASTER_PLAN.md','AGENTS.md','CLAUDE.md','COLLABORATION.md','DECISIONS.md')}
+    ref=reference_image(); log_base=STATE/'logs'/f"{t['id']}-{t['cycle']:02}"
+    if not resume_review:
+        if run(['git','status','--porcelain'],cwd=work).strip(): raise RuntimeError('Worktree is dirty; inspect manually')
+        contexts={name:(work/name).read_text() if (work/name).exists() else '(new file)' for name in t['allowed_paths']}
+        prompt=PHASE1_PROMPT+BUILD_PROMPT+json.dumps(dict(task=t,files=contexts,specs=specs))
+        result=call_agent(c,t,'claude',prompt,work,images=[ref,*[out/p for p in PREVIEWS]] if ref else [])
+        apply_files(work,t,result); message(t,'claude',result)
+        for name in ASSET_FILES: (out/name).unlink(missing_ok=True)
+        try:
+            check_script((work/script).read_text())
+            ok,tail=run_blender(c,'harness.py',['--script',str(work/script),'--out-dir',str(out)],out,log_base.with_suffix('.blender-build.log'))
+            if ok:
+                run_blender(c,'validate.py',['--dir',str(out),'--report',str(out/'validation.json')],out,log_base.with_suffix('.blender-validate.log'))
+                report=read(out/'validation.json') if (out/'validation.json').exists() else {'passed':False,'failures':['validator produced no report']}
+            else: report={'passed':False,'failures':['Blender build failed:\n'+tail[-2500:]]}
+        except ValueError as e: report={'passed':False,'failures':[str(e)]}
+        if not (out/'validation.json').exists(): write(out/'validation.json',report)
+        t['last_validation']={'passed':report['passed'],'failures':report.get('failures',[])[:20],'stats':{k:v for k,v in report.get('stats',{}).items() if k!='parts'}}
+        produced=[f'{ASSET_DIR}/{n}' for n in ASSET_FILES if (out/n).exists()] if report['passed'] else [f'{ASSET_DIR}/validation.json']
+        run(['git','add','--',*t['allowed_paths'],*produced],cwd=work)
+        if run(['git','diff','--cached','--name-only'],cwd=work).strip():
+            run(['git','-c','core.hooksPath=/dev/null','commit','-m',f"phase1: Miasma build cycle {t['cycle']} — validation {'passed' if report['passed'] else 'failed'} ({t['id']})"],cwd=work)
+        if not report['passed']:
+            # No Codex call for a failed build: the validator's findings are the feedback.
+            t['feedback']='Automated Blender build/validation FAILED. Fix all of these:\n- '+'\n- '.join(report.get('failures',[]))
+            message(t,'validator',report)
+            t['status']='pending' if t['cycle']<BUILD_MAX_CYCLES else 'build_failed'
+            t['head_sha']=run(['git','rev-parse','HEAD'],cwd=work).strip()
+            publish(c,t,work,f"Build cycle {t['cycle']} at {t['head_sha']}: validation FAILED\n\n{t['feedback'][:6000]}\n")
+            return
+        mirror=ROOT/MIRROR_DIR
+        for name in ASSET_FILES:
+            (mirror/name).parent.mkdir(parents=True,exist_ok=True); shutil.copy2(out/name,mirror/name)
+        event(f"{t['id']} validation passed; assets in {out} and {mirror}")
+        t['stage']='review'
+    head=run(['git','rev-parse','HEAD'],cwd=work).strip(); t['head_sha']=head
+    diff=run(['git','diff',t['base_sha'],head,'--',*t['allowed_paths']],cwd=work)
+    review_dir=STATE/'review-input'; review_dir.mkdir(exist_ok=True)
+    review=call_agent(c,t,'codex',BUILD_REVIEW_PROMPT+json.dumps(dict(task=t,validation=read(out/'validation.json'),script_diff=diff[-150000:])),
+                      review_dir,images=[ref,*[out/p for p in PREVIEWS]] if ref else [out/p for p in PREVIEWS])
+    t.pop('stage',None)
+    if review.get('verdict') not in ('pass','changes_requested','blocked') or not isinstance(review.get('feedback'),str):
+        raise ValueError('Invalid reviewer response')
+    message(t,'codex',review); t['feedback']=review['feedback']
+    if review['verdict']=='pass': t['status']='awaiting_human_approval'
+    elif review['verdict']=='blocked': t['status']='blocked'
+    elif t['cycle']>=BUILD_MAX_CYCLES: t['status']='review_limit_reached'
+    else: t['status']='pending'
+    publish(c,t,work,f"Build cycle {t['cycle']} at {head}: validation PASSED; Codex review: {review['verdict']}\n\n{review['feedback']}\n\n"
+            f"Assets: `{ASSET_DIR}/` (Miasma.blend, Miasma.fbx, previews/). Human approval required; no automatic merge.\n")
+
+def task_cycle_cap(c,t): return BUILD_MAX_CYCLES if t.get('kind')=='blender_build' else min(3,c['max_review_cycles'])
 
 def tick(dry):
     with locked():
@@ -360,14 +550,17 @@ def tick(dry):
             if t['status']=='running':
                 t['status']='blocked'; t['error']='Interrupted run: inspect worktree and logs; no automatic retry'; write(path,t)
             if t['status']!='pending' or t['dry_run']!=dry: continue
-            if t['cycle']>=min(3,c['max_review_cycles']) and t.get('stage')!='review':
+            if t.get('depends_on') and (dep:=STATE/'tasks'/f"{t['depends_on']}.json").exists() and read(dep)['status'] in ('pending','running'):
+                continue  # wait for the dependency (e.g. the blockout script task) to finish
+            if t['cycle']>=task_cycle_cap(c,t) and t.get('stage')!='review':
                 t['status']='review_limit_reached'; write(path,t); continue
+            if t.get('kind')=='blender_build' and dry: continue
             if not dry:
                 try: check_auth(c)
                 except Halt as e: halt(e); return
             t['status']='running'; write(path,t)
             event(f"{t['id']} {'resumed review of' if t.get('stage')=='review' else 'started'} cycle {t['cycle']+(0 if t.get('stage')=='review' else 1)}")
-            try: process(c,t,dry)
+            try: (process_build(c,t) if t.get('kind')=='blender_build' else process(c,t,dry))
             except UsageLimit as e:
                 # Not the task's fault: undo the cycle count unless Claude's work
                 # was already committed, and retry the same step after the pause.
@@ -408,13 +601,18 @@ def main():
     for name in ('tick','start'):
         s=sub.add_parser(name); s.add_argument('--dry-run',action='store_true')
     a=sub.add_parser('add'); a.add_argument('title'); a.add_argument('--description',required=True); a.add_argument('--allow',action='append',required=True); a.add_argument('--dry-run',action='store_true'); a.add_argument('--simulate',choices=['pass','changes'],default='pass')
+    a.add_argument('--kind',choices=['docs','blender_build'],default='docs',help='blender_build: first --allow is the modeling script run in sandboxed Blender')
+    a.add_argument('--depends-on',help='task id that must finish first; a blender_build bases on its branch')
     args=p.parse_args(); init()
     if args.cmd=='init': print(STATE/'config.json')
     elif args.cmd=='add':
         with locked():
             allowed=[safe_path(x) for x in args.allow]
+            if args.kind=='blender_build' and not (allowed[0].startswith('blender/scripts/') and allowed[0].endswith('.py')):
+                raise ValueError('blender_build: first --allow must be a blender/scripts/*.py modeling script')
+            if args.depends_on and not (STATE/'tasks'/f'{args.depends_on}.json').exists(): raise ValueError('Unknown --depends-on task')
             ident=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d%H%M%S')+'-'+uuid.uuid4().hex[:8]
-            t=dict(id=ident,title=args.title,description=args.description,allowed_paths=allowed,status='pending',cycle=0,runtime_seconds=0,dry_run=args.dry_run,simulation=args.simulate,branch='claude/task-'+ident,created_at=now())
+            t=dict(id=ident,title=args.title,description=args.description,allowed_paths=allowed,status='pending',cycle=0,runtime_seconds=0,dry_run=args.dry_run,simulation=args.simulate,branch='claude/task-'+ident,created_at=now(),kind=args.kind,depends_on=args.depends_on)
             write(STATE/'tasks'/f'{ident}.json',t); event(f'{ident} queued'); print(ident)
     elif args.cmd=='resume':
         with locked():
