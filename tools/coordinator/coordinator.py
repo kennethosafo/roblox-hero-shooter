@@ -624,7 +624,7 @@ def main():
     else:
         print('Config:',json.dumps(init(),indent=2))
         for file in sorted((STATE/'tasks').glob('*.json')):
-            t=read(file); print(t['id'],t['status'],f"cycles={t['cycle']}/3",'dry-run' if t['dry_run'] else 'live',t.get('pr_url',''),t.get('error',''))
+            t=read(file); print(t['id'],t['status'],f"cycles={t['cycle']}/{task_cycle_cap(init(),t)}",'dry-run' if t['dry_run'] else 'live',t.get('pr_url',''),t.get('error',''))
         if (STATE/'halt.json').exists(): print('HALTED:',read(STATE/'halt.json')['reason'],'\n  Fix the cause, then run: ./collab resume')
         if (p:=pause_state()): print('PAUSED until',p['until'],'-',p['reason'][:200])
         r=subprocess.run(['launchctl','print',f'gui/{os.getuid()}/{LABEL}'],capture_output=True,text=True)
