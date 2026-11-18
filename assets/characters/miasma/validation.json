@@ -75,12 +75,12 @@
     {
       "name": "triangle_budget",
       "ok": true,
-      "detail": "3212 triangles (allowed (800, 30000))"
+      "detail": "3564 triangles (allowed (800, 30000))"
     },
     {
       "name": "height",
       "ok": true,
-      "detail": "1.971 m (allowed (1.6, 2.6))"
+      "detail": "2.240 m (allowed (1.6, 2.6))"
     },
     {
       "name": "feet_on_ground",
@@ -90,12 +90,12 @@
     {
       "name": "centered",
       "ok": true,
-      "detail": "center x=0.000, y=0.069"
+      "detail": "center x=0.000, y=0.031"
     },
     {
       "name": "chunky_proportions",
       "ok": true,
-      "detail": "width/height=0.55 (need >= 0.30), depth=0.88 m"
+      "detail": "width/height=0.48 (need >= 0.30), depth=0.96 m"
     },
     {
       "name": "fbx_exists",
@@ -130,7 +130,7 @@
     {
       "name": "preview_front_visible",
       "ok": true,
-      "detail": "model covers 27.9% of frame, std 0.099"
+      "detail": "model covers 21.6% of frame, std 0.093"
     },
     {
       "name": "preview_side_exists",
@@ -145,7 +145,7 @@
     {
       "name": "preview_side_visible",
       "ok": true,
-      "detail": "model covers 18.3% of frame, std 0.087"
+      "detail": "model covers 15.8% of frame, std 0.085"
     },
     {
       "name": "preview_three_quarter_exists",
@@ -160,17 +160,17 @@
     {
       "name": "preview_three_quarter_visible",
       "ok": true,
-      "detail": "model covers 26.1% of frame, std 0.122"
+      "detail": "model covers 21.2% of frame, std 0.116"
     }
   ],
   "stats": {
     "objects": 45,
-    "triangles": 3212,
+    "triangles": 3564,
     "ngons_over_8": 0,
-    "height_m": 1.971,
+    "height_m": 2.24,
     "width_m": 1.08,
-    "depth_m": 0.884,
-    "roblox_studs_if_imported_as_meters": 7.04,
+    "depth_m": 0.96,
+    "roblox_studs_if_imported_as_meters": 8.0,
     "materials": 10,
     "parts": [
       "Miasma_Apron",
@@ -219,10 +219,10 @@
       "Miasma_Tank_Strap_R",
       "Miasma_Torso"
     ],
-    "fbx_bytes": 183484,
-    "preview_front_coverage": 0.279,
-    "preview_side_coverage": 0.183,
-    "preview_three_quarter_coverage": 0.261,
+    "fbx_bytes": 188044,
+    "preview_front_coverage": 0.216,
+    "preview_side_coverage": 0.158,
+    "preview_three_quarter_coverage": 0.212,
     "blender": "5.1.1"
   }
 }
