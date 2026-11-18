@@ -1,26 +1,28 @@
 # Progress
 
-## Status: Phase 0 — planning and handoff
-- GitHub repository `kennyyyyyyyyy/roblox-hero-shooter`, private, `main`, initial README commit; Claude reported remote reachable and clean.
-- Blender 5.1.1 installed; app/MCP scene connection still needs activation.
-- Roblox Studio 0.747 installed; connector reachable, but no confirmed open place.
-- Rojo, Wally, Selene, StyLua and tool version manager not yet installed.
-- Approved character lineup image supplied; stored in this handoff under `references/character-lineup.png`.
-- Eight working hero concepts and visual style documented in MASTER_PLAN.md.
+## Status: Phase 0 — documentation review corrections prepared
+- Branch: `codex/phase-0-collaboration`; reviewed commit: `9cc76d5e8b0917491408699f9242da949e586d9a`.
+- Local `main` remains at `23a2a90ef9094cce9e87aa8d745d2c9121a8e33a`.
+- The eight Phase 0 files and approved image are committed. Cached remote branch matches; Claude reports push and live GitHub verification succeeded. Codex has not independently repeated live verification.
+- Current status corrections and review notes are uncommitted follow-up changes.
+- Exact PNG is present at `references/character-lineup.png`: 1774×887, 3,304,775 bytes. SHA-256 independently verified by Codex: `970ecc27452e11c09a2438f311f12b211dd6470cc81d136fffca647435cfb127`.
+- No PR or merge reported. No branch protection configured by Codex.
 
-## Not started
-No Blender models, rigs, animations, Roblox systems, or asset imports have been authorized or created for this project.
+## Authorization
+Planning only. No modeling, rigs, animations, gameplay implementation, asset imports into Studio, or tool installations authorized or performed by Codex.
+
+## Environment evidence
+Earlier Blender 5.1.1, Studio 0.747, connector, and tool-installation statements came from the original handoff and have not been independently verified in this review. Earlier Codex Git write restrictions were session limitations; Claude subsequently created and pushed the branch successfully.
 
 ## Next action
-Import the exact approved image to references/character-lineup.png, then review Phase 0. No implementation until explicit approval.
+Commit the documentation corrections, then review that exact commit through a Phase 0 PR. Before any Phase 1 authorization, prepare a written originality checklist and resolve camera/rig requirements. Camera, match format, final kits, names, performance targets, and lore remain open.
 
-## Repository inspection — 2026-11-18
-- Observed initial tracked state: README.md only, clean main, commit 23a2a90; cached origin/main matches.
-- Remote: https://github.com/kennyyyyyyyyy/roblox-hero-shooter.git. Live fetch blocked by filesystem permissions; current GitHub state and privacy not independently verified.
-- Imported the four saved handoff Markdown documents; added collaboration protocol and agent instructions. These changes are uncommitted.
-- Branch creation blocked by restricted .git writes; still on main. No commit, push, merge, or branch protection configuration performed.
-- Approved image is visible in the conversation but its bytes are not yet in this checkout. The earlier image-storage statement describes the handoff package, not the current repository.
-- Earlier Blender/Studio/tool installation statements are historical handoff claims, not independently checked in this inspection.
+## Remaining provenance limitation
+Markdown specifications were recovered from the saved handoff documents. Full ZIP inventory comparison has not been performed; this does not imply the image is missing.
 
-## Handoff format
-Date / milestone / files changed / tests / blockers / next task / ChatGPT review request.
+## Local coordinator — 2026-11-18
+- Added a five-minute launchd scheduler, persistent file queue, isolated Git worktrees, three-cycle maximum, conservative budget reservations, timeouts and manual-only merges. Scope is allowlisted Markdown documentation.
+- All 15 automated dry-run and temporary-Git integration tests pass; no paid agent calls or real PR creation performed.
+- Current environment: Claude Code 2.1.197 logged out; Codex CLI 0.155.1 logged in via ChatGPT; gh authentication reports invalid token.
+- Dry-run smoke task completed. Scheduler bootstrap was attempted and rejected by launchctl with error 5 in this host; scheduler is not loaded. Run the documented start command from macOS Terminal after authenticating and setting live safeguards.
+- Live execution defaults disabled. No modeling or gameplay started.

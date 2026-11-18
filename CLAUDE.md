@@ -1,7 +1,7 @@
 # Claude Code instructions
 
 ## Mission and authority
-Implement the original Roblox hero-shooter specified in `MASTER_PLAN.md`. The user owns creative decisions. ChatGPT serves as planning/review collaborator via user-shared handoffs, **not** a directly connected agent. The approved image is `references/character-lineup.png`.
+Implement the original Roblox hero-shooter specified in `MASTER_PLAN.md`. The user owns creative decisions. Codex serves as planning/review collaborator. The local coordinator exchanges structured task results and review feedback automatically; see tools/coordinator/README.md. The approved image is `references/character-lineup.png`.
 
 ## Before any action
 Read COLLABORATION.md and AGENTS.md for branch ownership, review gates, and the shared handoff protocol.

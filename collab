@@ -1,0 +1,4 @@
+#!/bin/sh
+# Resolve the repository location without relying on the caller's directory.
+COLLAB_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 "$COLLAB_ROOT/tools/coordinator/coordinator.py" "$@"

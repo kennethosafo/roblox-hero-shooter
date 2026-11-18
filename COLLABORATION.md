@@ -1,7 +1,7 @@
 # Collaboration protocol
 
 ## Ownership and shared specifications
-The user owns scope, creative decisions, and milestone approval. Codex is architect, reviewer, and coordinator. Claude Code implements authorized milestones. Communication happens through Git documents and concise handoffs; no direct agent connection is configured.
+The user owns scope, creative decisions, and milestone approval. Codex is architect, reviewer, and coordinator. Claude Code implements authorized milestones. Communication happens through Git documents and concise handoffs. The user-authorized local coordinator now exchanges structured results and feedback through an ignored file queue; see tools/coordinator/README.md. It can process bounded documentation tasks only.
 
 Read MASTER_PLAN.md, DECISIONS.md, PROGRESS.md, this file, and the approved image before planning work. MASTER_PLAN.md defines scope; DECISIONS.md records approved changes; PROGRESS.md records observed status. Proposed changes must be labeled proposed until approved. Resolve conflicts explicitly rather than silently changing specifications.
 
