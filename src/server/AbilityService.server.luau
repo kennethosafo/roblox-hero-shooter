@@ -86,21 +86,38 @@ end
 -- Validates, rate-limits and resolves one activation request. All gameplay
 -- decisions happen here against server-held state; the client only ever
 -- supplies which slot it would like to activate.
+--
+-- The rate-limit floor is checked first, before the slot is even inspected,
+-- so malformed and well-formed requests share the same throttle and neither
+-- can flood past it by exploiting the other's code path. Requests that hit
+-- the floor are dropped silently (no remote fire at all), so a request
+-- flood cannot be used to generate unbounded remote traffic back to the
+-- client either.
 local function onActivationRequested(player: Player, rawSlot: any)
-	if typeof(rawSlot) ~= "string" or not isValidSlot(rawSlot) then
-		sendResult(player, tostring(rawSlot), false, "InvalidSlot", nil)
-		return
-	end
-	local slot = rawSlot :: Types.AbilitySlot
-
 	local playerState = getPlayerState(player)
 
 	local now = os.clock()
 	if now - playerState.lastRequestTime < MIN_SECONDS_BETWEEN_REQUESTS then
-		sendResult(player, slot, false, "RateLimited", nil)
 		return
 	end
 	playerState.lastRequestTime = now
+
+	-- "Unknown" is a fixed diagnostic value, not the client's raw input.
+	-- Arbitrary client-supplied strings are never echoed back over the
+	-- remote.
+	if typeof(rawSlot) ~= "string" or not isValidSlot(rawSlot) then
+		sendResult(player, "Unknown", false, "InvalidSlot", nil)
+		return
+	end
+	local slot = rawSlot :: Types.AbilitySlot
+
+	-- Passive abilities are server-owned (triggered by server-side
+	-- lifecycle hooks, not player input) and must never be activatable by a
+	-- forged client request, independent of whether a key is bound to it.
+	if slot == "Passive" then
+		sendResult(player, slot, false, "PassiveNotClientActivatable", nil)
+		return
+	end
 
 	local hero = HeroRegistry.GetHero(playerState.heroId)
 	if hero == nil then
@@ -121,12 +138,7 @@ local function onActivationRequested(player: Player, rawSlot: any)
 	runtimeState = AbilityStateMachine.Tick(runtimeState, now)
 	playerState.slots[slot] = runtimeState
 
-	if not AbilityStateMachine.CanActivate(runtimeState) then
-		sendResult(player, slot, false, "NotReady", runtimeState.state)
-		return
-	end
-
-	local nextState, activated = AbilityStateMachine.Activate(
+	local nextState, outcome = AbilityStateMachine.Activate(
 		runtimeState,
 		now,
 		abilityDefinition.activeDurationSeconds,
@@ -134,8 +146,13 @@ local function onActivationRequested(player: Player, rawSlot: any)
 	)
 	playerState.slots[slot] = nextState
 
-	if not activated then
-		sendResult(player, slot, false, "ActivationRejected", nextState.state)
+	if outcome == "NotReady" then
+		sendResult(player, slot, false, "NotReady", nextState.state)
+		return
+	end
+
+	if outcome == "NotConfigured" then
+		sendResult(player, slot, false, "NotConfigured", nextState.state)
 		return
 	end
 

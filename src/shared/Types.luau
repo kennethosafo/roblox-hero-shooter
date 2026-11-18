@@ -18,7 +18,10 @@ export type AbilityDefinition = {
 	description: string,
 	tuningStatus: TuningStatus,
 	-- Both durations are optional on purpose: leaving them nil means "not yet
-	-- designed" rather than implying a default of zero seconds.
+	-- designed" rather than implying a default of zero seconds. A nil value
+	-- on either field makes the ability un-activatable (AbilityStateMachine
+	-- rejects it with "NotConfigured") rather than falling back to any
+	-- implicit timing.
 	activeDurationSeconds: number?,
 	cooldownSeconds: number?,
 }
@@ -47,8 +50,10 @@ export type AbilityRuntimeState = {
 export type AbilityStateMap = { [AbilitySlot]: AbilityRuntimeState }
 
 -- Payload sent server -> client on the single ability RemoteEvent. "slot" is
--- a plain string (not AbilitySlot) so invalid client input can still be
--- echoed back for diagnostics without a type error.
+-- a plain string (not AbilitySlot) because invalid requests report a fixed
+-- diagnostic value ("Unknown") instead of a real slot name; valid requests
+-- still carry their real AbilitySlot value here. Arbitrary client-supplied
+-- input is never echoed back over this payload.
 export type AbilityActivationResult = {
 	slot: string,
 	success: boolean,

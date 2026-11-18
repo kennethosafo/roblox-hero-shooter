@@ -14,8 +14,9 @@ local heroes: { [string]: Types.HeroDefinition } = {}
 -- placeholder used to validate the data-driven hero/ability pipeline end to
 -- end. None of this is approved gameplay design. Durations are left nil
 -- (not zero) because no cooldown/duration values have been designed yet;
--- AbilityStateMachine applies a conservative architecture-only fallback when
--- it encounters nil durations.
+-- AbilityStateMachine rejects activation of a nil-duration ability with an
+-- explicit "NotConfigured" result rather than running it on any fallback
+-- timing.
 local miasma: Types.HeroDefinition = {
 	id = "Miasma",
 	displayName = "Miasma",

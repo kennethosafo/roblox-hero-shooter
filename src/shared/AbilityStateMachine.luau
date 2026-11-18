@@ -2,17 +2,15 @@
 
 -- Pure, testable ability state machine: Ready / Active / Cooldown / Disabled.
 -- Every exported function takes a state record and returns a new one; none
--- of them mutate their input or touch any Roblox services, so this module
--- can be unit tested without a running game.
+-- of them mutate their input or touch any Roblox services. See
+-- docs/architecture/abilities.md for the current, honest state of how this
+-- module has actually been verified.
 
 local Types = require(script.Parent.Types)
 
 local AbilityStateMachine = {}
 
--- Architecture safety net only. Used when an ability definition has not yet
--- been given a real cooldown (cooldownSeconds == nil). This is not a tuned
--- gameplay value and must never be treated as an approved number.
-local FALLBACK_COOLDOWN_SECONDS = 1
+export type ActivationOutcome = "Activated" | "NotReady" | "NotConfigured"
 
 function AbilityStateMachine.CreateInitialState(): Types.AbilityRuntimeState
 	return {
@@ -23,68 +21,70 @@ function AbilityStateMachine.CreateInitialState(): Types.AbilityRuntimeState
 end
 
 -- Advances a state record to reflect elapsed time (Active -> Cooldown,
--- Cooldown -> Ready) without any side effects. Safe to call every frame or
--- lazily right before a decision is made.
+-- Cooldown -> Ready) without any side effects. Applies every transition
+-- that has already expired by `now` within a single call: an Active state
+-- whose activeEndTime AND cooldownEndTime have both already passed by `now`
+-- becomes Ready immediately, not Cooldown. See docs/architecture/abilities.md
+-- for a worked example of this boundary.
 function AbilityStateMachine.Tick(stateRecord: Types.AbilityRuntimeState, now: number): Types.AbilityRuntimeState
-	if stateRecord.state == "Active" then
-		if stateRecord.activeEndTime ~= nil and now >= stateRecord.activeEndTime then
-			return {
-				state = "Cooldown",
-				activeEndTime = nil,
-				cooldownEndTime = stateRecord.cooldownEndTime,
-			}
-		end
-		return stateRecord
+	local result = stateRecord
+
+	if result.state == "Active" and result.activeEndTime ~= nil and now >= result.activeEndTime then
+		result = {
+			state = "Cooldown",
+			activeEndTime = nil,
+			cooldownEndTime = result.cooldownEndTime,
+		}
 	end
 
-	if stateRecord.state == "Cooldown" then
-		if stateRecord.cooldownEndTime ~= nil and now >= stateRecord.cooldownEndTime then
-			return {
-				state = "Ready",
-				activeEndTime = nil,
-				cooldownEndTime = nil,
-			}
-		end
-		return stateRecord
+	if result.state == "Cooldown" and result.cooldownEndTime ~= nil and now >= result.cooldownEndTime then
+		result = {
+			state = "Ready",
+			activeEndTime = nil,
+			cooldownEndTime = nil,
+		}
 	end
 
-	return stateRecord
+	return result
 end
 
 function AbilityStateMachine.CanActivate(stateRecord: Types.AbilityRuntimeState): boolean
 	return stateRecord.state == "Ready"
 end
 
--- Returns the resulting state and whether activation succeeded. Durations of
--- nil fall back to conservative architecture defaults rather than any
--- approved gameplay tuning; callers should treat nil durations as "not yet
--- designed", not "instant with no cooldown".
+-- Attempts to activate a Ready ability. Both durations must already be
+-- configured (non-nil): there is no fallback cooldown and no implicit
+-- zero-duration default, since either would be an undocumented gameplay
+-- number. An ability whose durations have not been designed yet rejects
+-- activation with "NotConfigured", leaving the state record unchanged,
+-- rather than silently running on a placeholder timing.
 function AbilityStateMachine.Activate(
 	stateRecord: Types.AbilityRuntimeState,
 	now: number,
 	activeDurationSeconds: number?,
 	cooldownSeconds: number?
-): (Types.AbilityRuntimeState, boolean)
+): (Types.AbilityRuntimeState, ActivationOutcome)
 	if not AbilityStateMachine.CanActivate(stateRecord) then
-		return stateRecord, false
+		return stateRecord, "NotReady"
 	end
 
-	local resolvedCooldown = cooldownSeconds or FALLBACK_COOLDOWN_SECONDS
-	local resolvedActiveDuration = activeDurationSeconds or 0
+	if activeDurationSeconds == nil or cooldownSeconds == nil then
+		return stateRecord, "NotConfigured"
+	end
 
-	if resolvedActiveDuration > 0 then
+	if activeDurationSeconds > 0 then
 		return {
 			state = "Active",
-			activeEndTime = now + resolvedActiveDuration,
-			cooldownEndTime = now + resolvedActiveDuration + resolvedCooldown,
-		}, true
+			activeEndTime = now + activeDurationSeconds,
+			cooldownEndTime = now + activeDurationSeconds + cooldownSeconds,
+		}, "Activated"
 	end
 
 	return {
 		state = "Cooldown",
 		activeEndTime = nil,
-		cooldownEndTime = now + resolvedCooldown,
-	}, true
+		cooldownEndTime = now + cooldownSeconds,
+	}, "Activated"
 end
 
 function AbilityStateMachine.Disable(_stateRecord: Types.AbilityRuntimeState): Types.AbilityRuntimeState
