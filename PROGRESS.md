@@ -5,7 +5,7 @@
 - Development branch: `codex/phase-0-collaboration`. Coordinator tasks branch from it and open draft PRs against it; nothing merges automatically and `main` is untouched.
 - Resolved blockers: Claude CLI subscription login works under the scheduler (missing `USER` was the cause); Codex uses ChatGPT login; gh/git authenticate in the scheduler environment; launchd registration works from the logged-in GUI session (earlier error 5 came from Codex's sandbox); user confirmed Claude paid Extra Usage and ChatGPT paid credits/auto-reload are off.
 - Coordinator now: subscription-only agent environments (API-key variables stripped), auth/billing errors halt, subscription limits pause and retry the same step, redacted error logs, Phase 1 text-file permissions, 33 tests passing. Usage caps are estimates of plan usage, not charges.
-- Live collaboration cycle and scheduler activation: see "Overnight activation" below.
+- Overnight development is **active**: launchd scheduler registered and running unattended; see "Overnight activation" below.
 
 ## Phase 0 status (historical): documentation review corrections prepared
 - Branch: `codex/phase-0-collaboration`; reviewed commit: `9cc76d5e8b0917491408699f9242da949e586d9a`.
@@ -47,3 +47,6 @@ Markdown specifications were recovered from the saved handoff documents. Full ZI
 - Local usage controls (`.coordinator/config.json`, not committed): 40 calls/day, 3 estimated units per Claude call, 2 per Codex review, 600 s per call, 3600 s per task. Estimates, not money.
 - Agents cannot run Blender or Studio. Blender scripts and Luau produced overnight are reviewed statically by Codex and still need a supervised run/import validation.
 - Progress log: `./collab status` and `.coordinator/events.log`; each task's draft PR carries Codex review comments.
+- Live cycles (2026-11-18 UTC): Miasma design brief ran 3 Claude→Codex cycles (two manual ticks, one by launchd). Cycle 1 exposed a CLI structured-output bug (placeholder "test" content); fixed in 8e43c4d with delimited text output. Cycles 2–3 produced a real brief; Codex feedback flowed back automatically. Ended at `review_limit_reached` with one small requested correction (mark "terrain control rather than burst damage" as a proposal). Draft PR #1 → `codex/phase-0-collaboration`, three review comments. Visual comparison with the approved lineup is still required before modeling from it.
+- Scheduler: `./collab start` from the logged-in session at 03:41 UTC; run 1 exited 0 after cycle 3; run 2 started automatically at 03:54 UTC on the next task. Run 1 waited ~7 min before starting, most likely on a one-time macOS Desktop-folder access prompt for python3; later runs start immediately.
+- Queued Phase 1 tasks (each ends as a draft PR for human review, never merged automatically): Blender→Roblox validate/export pipeline; rig and animation conventions proposal; Miasma procedural blockout script; Luau character/ability architecture with Rojo project.
