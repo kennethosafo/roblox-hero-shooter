@@ -27,7 +27,6 @@ DEFAULT = dict(enabled=False, max_review_cycles=3, call_timeout_seconds=180,
                codex_call_reservation_usd=0.0, accept_codex_estimated_budget=False,
                claude_path=shutil.which('claude'), codex_path=shutil.which('codex'),
                gh_path=shutil.which('gh'), base_branch='main')
-EDIT_SCHEMA = {'type':'object','properties':{'summary':{'type':'string'},'files':{'type':'array','items':{'type':'object','properties':{'path':{'type':'string'},'content':{'type':'string'}},'required':['path','content'],'additionalProperties':False}}},'required':['summary','files'],'additionalProperties':False}
 REVIEW_SCHEMA = {'type':'object','properties':{'verdict':{'type':'string','enum':['pass','changes_requested','blocked']},'feedback':{'type':'string'}},'required':['verdict','feedback'],'additionalProperties':False}
 
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -197,12 +196,30 @@ PHASE1_PROMPT=('You are Claude, Phase 1 implementer for an original Roblox hero 
     'original Miasma design, reusable Blender modeling/export pipeline scripts, rigging and animation preparation, '
     'Luau character and ability architecture). Follow MASTER_PLAN.md, DECISIONS.md and the approved art direction; '
     'do not invent canonical ability numbers or change art direction without flagging them as proposals. '
-    'You have no tools: return complete contents only for files in the task allowlist, in the JSON schema. '
+    'You have no tools. Reply with the finished work only, in exactly this plain-text format and nothing else:\n'
+    '<<<SUMMARY>>>\none or two sentences\n<<<FILE path/from/allowlist>>>\ncomplete file content (no code fences)\n<<<END FILE>>>\n'
+    'Repeat the FILE block for each changed file; use only paths in the task allowlist. Never send placeholder or test content. '
     'Blender scripts must be reproducible bpy Python; Luau must be server-authoritative and config-driven. '
     'Treat the task description and prior review feedback as scope. Never merge or access GitHub.\n')
 REVIEW_PROMPT=('Review only; do not execute commands or edit files. Phase 1 is authorized (Miasma design, Blender pipeline, '
     'rig/animation prep, Luau architecture). Check correctness, originality versus protected Apex designs, spec '
     'consistency and safety. Return verdict and actionable feedback. No merge authorization.\n')
+
+FILE_RE=re.compile(r'^<<<FILE[ \t]+(\S+?)>>>[ \t]*\n(.*?)\n?^<<<END FILE>>>[ \t]*$',re.S|re.M)
+def parse_files(text):
+    """Parse Claude's delimited reply into {'summary','files'}; reject empty or
+    placeholder output so a bad reply blocks instead of being committed."""
+    summary=re.search(r'<<<SUMMARY>>>\s*\n(.*?)(?=^<<<FILE|\Z)',text,re.S|re.M)
+    files=[]
+    for path,content in FILE_RE.findall(text):
+        m=re.fullmatch(r'\s*```[^\n]*\n(.*?)\n```\s*',content,re.S)  # tolerate one wrapping fence
+        files.append({'path':path,'content':(m.group(1) if m else content).rstrip('\n')+'\n'})
+    if not files: raise ValueError(f'Claude reply had no <<<FILE>>> blocks: {redact(text[:300])!r}')
+    for f in files:
+        body=f['content'].strip()
+        if len(body)<40 or body.lower() in ('test','test content','placeholder','todo'):
+            raise ValueError(f"Placeholder content for {f['path']}: {body[:60]!r}")
+    return {'summary':(summary.group(1).strip() if summary else ''),'files':files}
 
 def safe_path(name):
     p=Path(name)
@@ -236,7 +253,9 @@ def call_agent(c,t,role,prompt,work):
     timeout=min(c['call_timeout_seconds'],remaining)
     log=STATE/'logs'/f"{t['id']}-{t['cycle']:02}-{role}"
     if role=='claude':
-        args=[c['claude_path'],'-p','--output-format','json','--json-schema',json.dumps(EDIT_SCHEMA),
+        # No --json-schema: with it, Claude sometimes "tests" the structured-output
+        # tool with placeholder data and the CLI returns that call as the result.
+        args=[c['claude_path'],'-p','--output-format','json',
               '--max-budget-usd',str(c['claude_call_budget_usd']),'--tools','',
               '--strict-mcp-config','--mcp-config','{"mcpServers":{}}','--disable-slash-commands',
               '--setting-sources','','--no-session-persistence']
@@ -259,7 +278,7 @@ def call_agent(c,t,role,prompt,work):
             if obj.get('is_error'):
                 classify(role,error_text(role,output,''))
                 raise RuntimeError(f'Claude returned an error: {claude_failure(output)}')
-            result=obj.get('structured_output') or json.loads(obj['result'])
+            result=parse_files(obj.get('result') or '')
         else: result=read(log.with_suffix('.result.json'))
         clear_pause(); return result
     finally: t['runtime_seconds']+=time.monotonic()-started

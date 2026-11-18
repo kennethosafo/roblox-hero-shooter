@@ -164,7 +164,7 @@ class CoordinatorTests(unittest.TestCase):
         t=self.task(dry=False)
         config=dict(c.DEFAULT,enabled=True,accept_codex_estimated_budget=True,daily_call_limit=1,daily_budget_usd=1,claude_call_budget_usd=.5)
         (c.STATE/'logs').mkdir(exist_ok=True)
-        reply=json.dumps({'is_error':False,'structured_output':{'summary':'x','files':[]}})
+        reply=json.dumps({'is_error':False,'result':'<<<SUMMARY>>>\nx\n<<<FILE docs/test.md>>>\n'+'Real content line for the brief.\n'*3+'<<<END FILE>>>\n'})
         with patch.dict(os.environ,{'ANTHROPIC_API_KEY':'should-not-pass'}),patch.object(c,'run',return_value=reply) as external:
             c.call_agent(config,t,'claude','test',self.root)
         env=external.call_args.kwargs['env']
@@ -188,6 +188,16 @@ class CoordinatorTests(unittest.TestCase):
         auth=json.loads(out.stdout)
         self.assertTrue(auth.get('loggedIn'),'Claude CLI not logged in under scheduler env')
         self.assertEqual(auth.get('authMethod'),'claude.ai')
+    def test_parse_delimited_files(self):
+        text=('<<<SUMMARY>>>\nAdded brief.\n<<<FILE docs/a.md>>>\n# Miasma\n\nRole fantasy: area denial strategist.\n<<<END FILE>>>\n'
+              '<<<FILE src/shared/A.luau>>>\n```lua\nlocal A = {}\n-- ability registry module for testing\nreturn A\n```\n<<<END FILE>>>')
+        r=c.parse_files(text)
+        self.assertEqual(r['summary'],'Added brief.')
+        self.assertEqual([f['path'] for f in r['files']],['docs/a.md','src/shared/A.luau'])
+        self.assertEqual(r['files'][1]['content'],'local A = {}\n-- ability registry module for testing\nreturn A\n')
+    def test_parse_rejects_placeholder_or_missing_files(self):
+        with self.assertRaises(ValueError): c.parse_files('{"summary":"test","files":[]}')
+        with self.assertRaises(ValueError): c.parse_files('<<<FILE docs/a.md>>>\ntest content\n<<<END FILE>>>')
     def test_failed_command_keeps_redacted_stdout(self):
         secret='sk-ant-api03-'+'x'*40
         script=f'echo \'{{"subtype":"error_max_budget_usd","token":"{secret}"}}\'; echo "auth ghp_{"y"*36}" >&2; exit 1'
