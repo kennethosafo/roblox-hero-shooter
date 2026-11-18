@@ -18,13 +18,19 @@ README_miasma_blockout.md), e.g.:
 
 Re-running the script only ever removes and rebuilds the "Miasma_Blockout"
 collection and reuses/updates its own "Miasma_Mat_*" placeholder materials.
-Every object and material this script creates is tagged with an internal
-owner marker; if the collection or any of those material names already
-exist but are NOT tagged as owned by this script (e.g. a name collision
-with unrelated scene content, or an object/material shared with something
-else), the script raises an error and aborts instead of deleting or
-mutating that content. This is a safety check, not an absolute guarantee:
-always inspect the error message if a run aborts.
+Every object, mesh datablock, and material this script creates is tagged
+with an internal owner marker. Before mutating anything, a rebuild
+preflights: whether the collection has foreign child collections, is
+linked into other collections/scenes, or is used as a Collection
+Instance; whether every owned object is single-user, untouched by
+external parenting/constraints/modifiers, and (for meshes) owns its own
+single-user mesh data; and whether any of this script's material names
+are assigned anywhere else -- on any object type via its material slots,
+or on any mesh/curve/metaball/grease-pencil datablock, used or unused.
+If any of this reveals content this script doesn't own, the rebuild
+raises and aborts instead of deleting or mutating it. This is a safety
+check, not an absolute guarantee: always inspect the error message if a
+run aborts.
 
 All proportions and colors below are PROPOSALS for blockout purposes only.
 They are starting points for a human to compare against
@@ -42,10 +48,16 @@ from mathutils import Matrix, Vector
 
 COLLECTION_NAME = "Miasma_Blockout"
 
-# Custom-property marker written onto every collection/object/material this
-# script creates, so re-runs can tell "mine, safe to replace" apart from
-# "foreign, must not touch" before deleting or mutating anything.
+# Custom-property marker written onto every collection/object/mesh/material
+# this script creates, so re-runs can tell "mine, safe to replace" apart
+# from "foreign, must not touch" before deleting or mutating anything.
 OWNER_TAG = "miasma_blockout_owned"
+
+# Datablock collections (besides meshes) that can hold a .materials list,
+# checked during the material-ownership preflight so placeholder materials
+# can never silently start driving the look of unrelated curve/text/
+# metaball/grease-pencil content.
+_MATERIAL_HOLDING_DATA_COLLECTIONS = ("curves", "metaballs", "grease_pencils")
 
 # ---------------------------------------------------------------------------
 # PROPOSALS -- NOT approved canonical specs. Tune only after visual
@@ -102,21 +114,28 @@ PROPOSED_LAYOUT = {
     "mask_filter_side_bias": 0.6,
 }
 
-MATERIAL_SPECS = {
-    "suit_primary": ("Miasma_Mat_SuitPrimary", PROPOSED_COLORS["suit_primary"]),
-    "suit_secondary": ("Miasma_Mat_SuitSecondary", PROPOSED_COLORS["suit_secondary"]),
-    "mask_body": ("Miasma_Mat_MaskBody", PROPOSED_COLORS["mask_body"]),
-    "mask_lens": ("Miasma_Mat_MaskLens", PROPOSED_COLORS["mask_lens"]),
-    "tank_metal": ("Miasma_Mat_TankMetal", PROPOSED_COLORS["tank_metal"]),
-    "tank_warning": ("Miasma_Mat_TankWarning", PROPOSED_COLORS["tank_warning"]),
-    "harness": ("Miasma_Mat_Harness", PROPOSED_COLORS["harness"]),
+# Maps logical material keys to the placeholder material names this script
+# owns. Colors are intentionally NOT captured here -- they are resolved
+# from PROPOSED_COLORS at build time (see build_miasma_blockout()) so
+# editing PROPOSED_COLORS and calling build_miasma_blockout() again
+# actually changes the result, instead of reusing stale values baked in
+# at module import time.
+MATERIAL_NAMES = {
+    "suit_primary": "Miasma_Mat_SuitPrimary",
+    "suit_secondary": "Miasma_Mat_SuitSecondary",
+    "mask_body": "Miasma_Mat_MaskBody",
+    "mask_lens": "Miasma_Mat_MaskLens",
+    "tank_metal": "Miasma_Mat_TankMetal",
+    "tank_warning": "Miasma_Mat_TankWarning",
+    "harness": "Miasma_Mat_Harness",
 }
 
 
 def assert_collection_owned_or_absent(name):
     """Return the existing collection if it is safe to rebuild, or None if
-    it doesn't exist yet. Raises if it (or anything inside it) was not
-    created by this script, so a rebuild never deletes foreign content.
+    it doesn't exist yet. Raises if it, anything inside it, or anything
+    referencing it was not created by / is not exclusively owned by this
+    script, so a rebuild never deletes or disrupts foreign content.
     """
     coll = bpy.data.collections.get(name)
     if coll is None:
@@ -128,7 +147,46 @@ def assert_collection_owned_or_absent(name):
             f"'{OWNER_TAG}' marker). Investigate/rename it before "
             "re-running; rebuilding would otherwise delete its contents."
         )
-    for obj in coll.objects:
+    if len(coll.children) > 0:
+        raise RuntimeError(
+            f"Refusing to rebuild: '{name}' contains nested child "
+            f"collection(s) ({[c.name for c in coll.children]}), which "
+            "this script never creates and does not know how to safely "
+            "remove. Investigate before re-running."
+        )
+    parent_collections = [
+        c.name for c in bpy.data.collections if name in c.children.keys()
+    ]
+    if parent_collections:
+        raise RuntimeError(
+            f"Refusing to rebuild: '{name}' is linked as a child of other "
+            f"collection(s) ({parent_collections}), not only the scene "
+            "root. Investigate before re-running."
+        )
+    linking_scenes = [
+        s.name for s in bpy.data.scenes if name in s.collection.children.keys()
+    ]
+    if linking_scenes and linking_scenes != [bpy.context.scene.name]:
+        raise RuntimeError(
+            f"Refusing to rebuild: '{name}' is linked into scene(s) "
+            f"{linking_scenes}, not only the current scene "
+            f"'{bpy.context.scene.name}'. Investigate before re-running."
+        )
+    instancing_objects = [
+        obj.name
+        for obj in bpy.data.objects
+        if obj.instance_type == "COLLECTION" and obj.instance_collection == coll
+    ]
+    if instancing_objects:
+        raise RuntimeError(
+            f"Refusing to rebuild: '{name}' is used as a Collection "
+            f"Instance by object(s) {instancing_objects}. Removing its "
+            "contents would break that instance. Investigate before "
+            "re-running."
+        )
+
+    owned_objects = set(coll.objects)
+    for obj in owned_objects:
         if not obj.get(OWNER_TAG):
             raise RuntimeError(
                 f"Refusing to rebuild: object '{obj.name}' in '{name}' is "
@@ -142,13 +200,73 @@ def assert_collection_owned_or_absent(name):
                 f"'{name}' ({[c.name for c in obj.users_collection]}); "
                 "deleting it would also affect those collections."
             )
+        if obj.users > 1:
+            raise RuntimeError(
+                f"Refusing to rebuild: object '{obj.name}' has "
+                f"{obj.users} users (e.g. linked into more than one "
+                "scene/collection elsewhere). Investigate before "
+                "re-running."
+            )
+        if obj.children:
+            raise RuntimeError(
+                "Refusing to rebuild: external object(s) "
+                f"{[c.name for c in obj.children]} are parented to owned "
+                f"object '{obj.name}'. Removing it would change their "
+                "transforms. Investigate before re-running."
+            )
+        if obj.type == "MESH" and obj.data is not None:
+            mesh = obj.data
+            if not mesh.get(OWNER_TAG):
+                raise RuntimeError(
+                    f"Refusing to rebuild: mesh data '{mesh.name}' on "
+                    f"owned object '{obj.name}' was not created by this "
+                    "script (its mesh data may have been reassigned to "
+                    "unrelated data). Investigate before re-running."
+                )
+            if mesh.users > 1:
+                raise RuntimeError(
+                    f"Refusing to rebuild: mesh data '{mesh.name}' used "
+                    f"by '{obj.name}' has {mesh.users} users; removing "
+                    f"'{obj.name}' could delete data still used "
+                    "elsewhere. Investigate before re-running."
+                )
+
+    for obj in bpy.data.objects:
+        if obj in owned_objects:
+            continue
+        if obj.parent is not None and obj.parent in owned_objects:
+            raise RuntimeError(
+                f"Refusing to rebuild: external object '{obj.name}' is "
+                f"parented to owned object '{obj.parent.name}'. Removing "
+                "the parent would change its transform. Investigate "
+                "before re-running."
+            )
+        for constraint in obj.constraints:
+            target = getattr(constraint, "target", None)
+            if target is not None and target in owned_objects:
+                raise RuntimeError(
+                    f"Refusing to rebuild: external object '{obj.name}' "
+                    "has a constraint targeting owned object "
+                    f"'{target.name}'. Investigate before re-running."
+                )
+        for modifier in obj.modifiers:
+            target = getattr(modifier, "object", None)
+            if target is not None and target in owned_objects:
+                raise RuntimeError(
+                    f"Refusing to rebuild: external object '{obj.name}' "
+                    "has a modifier targeting owned object "
+                    f"'{target.name}'. Investigate before re-running."
+                )
     return coll
 
 
 def assert_material_safe_to_reuse(name, old_collection):
     """Raise if a material with this name exists but either wasn't created
-    by this script, or is assigned to a mesh object outside the collection
-    that's about to be rebuilt (i.e. would mutate someone else's object).
+    by this script, or is assigned anywhere -- on any object's material
+    slots (data-linked or object-linked, any object type), or on any
+    mesh/curve/metaball/grease-pencil datablock whether or not it's
+    currently linked to an object -- outside the collection that's about
+    to be rebuilt.
     """
     mat = bpy.data.materials.get(name)
     if mat is None:
@@ -161,16 +279,42 @@ def assert_material_safe_to_reuse(name, old_collection):
             "collision before re-running."
         )
     owned_objects = set(old_collection.objects) if old_collection is not None else set()
+
     for obj in bpy.data.objects:
-        if obj.type != "MESH" or obj.data is None or obj in owned_objects:
+        if obj in owned_objects:
             continue
-        if name in obj.data.materials.keys():
+        for slot in obj.material_slots:
+            if slot.material == mat:
+                raise RuntimeError(
+                    f"Refusing to modify material '{name}': it is also "
+                    f"assigned to '{obj.name}' (object type {obj.type}), "
+                    f"which is outside '{COLLECTION_NAME}'. Modifying it "
+                    "would change that object's appearance too."
+                )
+
+    owned_mesh_data = {
+        obj.data for obj in owned_objects if obj.type == "MESH" and obj.data is not None
+    }
+    for mesh in bpy.data.meshes:
+        if mesh in owned_mesh_data:
+            continue
+        if name in mesh.materials.keys():
             raise RuntimeError(
                 f"Refusing to modify material '{name}': it is also "
-                f"assigned to '{obj.name}', which is outside "
-                f"'{COLLECTION_NAME}'. Modifying it would change that "
-                "object's appearance too."
+                f"referenced by mesh datablock '{mesh.name}' "
+                f"(users={mesh.users}), which is not owned by this "
+                "script's collection. Investigate before re-running."
             )
+    for attr_name in _MATERIAL_HOLDING_DATA_COLLECTIONS:
+        for datablock in getattr(bpy.data, attr_name):
+            if name in datablock.materials.keys():
+                raise RuntimeError(
+                    f"Refusing to modify material '{name}': it is also "
+                    f"referenced by {attr_name[:-1]} datablock "
+                    f"'{datablock.name}' (users={datablock.users}), which "
+                    "is not owned by this script. Investigate before "
+                    "re-running."
+                )
 
 
 def clear_collection(name):
@@ -180,7 +324,7 @@ def clear_collection(name):
     for obj in list(coll.objects):
         mesh = obj.data if obj.type == "MESH" else None
         bpy.data.objects.remove(obj, do_unlink=True)
-        if mesh is not None and mesh.users == 0:
+        if mesh is not None and mesh.users == 0 and mesh.get(OWNER_TAG):
             bpy.data.meshes.remove(mesh)
     scene_root = bpy.context.scene.collection
     if coll.name in scene_root.children:
@@ -221,6 +365,7 @@ def apply_transform(obj):
 
 def finalize_and_link(bm, name, collection, location, rotation, material):
     mesh = bpy.data.meshes.new(f"{name}_Mesh")
+    mesh[OWNER_TAG] = True
     bm.to_mesh(mesh)
     bm.free()
     mesh.update()
@@ -331,7 +476,7 @@ def save_blockout_output(filepath, overwrite=False):
 
 def build_miasma_blockout():
     existing_coll = assert_collection_owned_or_absent(COLLECTION_NAME)
-    for mat_name, _ in MATERIAL_SPECS.values():
+    for mat_name in MATERIAL_NAMES.values():
         assert_material_safe_to_reuse(mat_name, existing_coll)
 
     clear_collection(COLLECTION_NAME)
@@ -342,9 +487,12 @@ def build_miasma_blockout():
     p = PROPOSED_PROPORTIONS
     lay = PROPOSED_LAYOUT
 
+    # Colors are resolved from PROPOSED_COLORS here, at build time, so
+    # editing PROPOSED_COLORS and calling build_miasma_blockout() again
+    # picks up the new values instead of stale ones captured at import.
     mats = {
-        key: get_or_create_material(mat_name, color)
-        for key, (mat_name, color) in MATERIAL_SPECS.items()
+        key: get_or_create_material(mat_name, PROPOSED_COLORS[key])
+        for key, mat_name in MATERIAL_NAMES.items()
     }
 
     # Vertical stack, feet at z = 0.
@@ -424,6 +572,14 @@ def build_miasma_blockout():
     tank_center_offset = p["tank_radius"] + p["tank_gap"] / 2.0
     tank_y = -(p["torso_depth"] / 2.0 + p["tank_back_offset"])
     tank_z = z_hip_bottom + p["tank_height"] / 2.0 + 0.1
+
+    # Strap centerline sits above the torso's top surface rather than
+    # buried near it, so the visible exposed portion is a deliberate
+    # majority of the strap radius (attachment overlap stays intentional
+    # but small), instead of only a sliver poking through.
+    torso_top_z = z_torso_bottom + p["torso_height"]
+    strap_centerline_z = torso_top_z + p["harness_strap_radius"] * 0.5
+
     for sign, side in ((-1.0, "L"), (1.0, "R")):
         tank_x = sign * tank_center_offset
         make_cylinder(collection, f"Miasma_Tank_{side}", p["tank_radius"], p["tank_height"],
@@ -438,11 +594,9 @@ def build_miasma_blockout():
         # midline to the back edge, then down the back to the tank's cap,
         # instead of a single straight line that would cut through the
         # torso's interior.
-        shoulder_top = Vector((sign * p["torso_width"] * 0.42, 0.0,
-                                z_torso_bottom + p["torso_height"] * 0.98))
+        shoulder_top = Vector((sign * p["torso_width"] * 0.42, 0.0, strap_centerline_z))
         back_shoulder = Vector((sign * p["torso_width"] * 0.42,
-                                 -p["torso_depth"] / 2.0,
-                                 z_torso_bottom + p["torso_height"] * 0.98))
+                                 -p["torso_depth"] / 2.0, strap_centerline_z))
         tank_top = Vector((tank_x, tank_y, tank_z + p["tank_height"] / 2.0))
 
         for seg_name, seg_start, seg_end in (
