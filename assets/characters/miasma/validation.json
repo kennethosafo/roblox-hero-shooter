@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "failures": [
+    "Modeling script uses a forbidden construct: 'exec(' (see script contract)"
+  ]
+}
