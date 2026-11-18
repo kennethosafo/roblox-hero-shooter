@@ -1,0 +1,41 @@
+{
+  "description": "Validation rules and FBX export settings for blender/scripts/validate_and_export.py. Edit this file to tune the pipeline; do not hardcode values in the script.",
+  "scale_convention": "Default assumes 1 Blender unit = 1 Roblox stud (model characters directly at stud scale). If modeling in real-world meters instead, change fbx_export_settings.global_scale accordingly (approximately 3.5714 for 1 meter = 1 stud / 0.28m). Verify the result on first Roblox Studio import and adjust here if scale or orientation is off; this has not yet been empirically confirmed in Studio.",
+  "validation": {
+    "required_name_pattern": "^[A-Za-z0-9_]+$",
+    "bone_name_pattern": "^[A-Za-z0-9_]+$",
+    "require_applied_transforms": true,
+    "require_uv_map": true,
+    "flag_ngons": true,
+    "report_triangle_count": true,
+    "report_material_count": true
+  },
+  "fbx_export_settings": {
+    "global_scale": 1.0,
+    "apply_unit_scale": true,
+    "apply_scale_options": "FBX_SCALE_ALL",
+    "axis_forward": "-Z",
+    "axis_up": "Y",
+    "object_types": ["MESH", "ARMATURE", "EMPTY"],
+    "use_mesh_modifiers": true,
+    "mesh_smooth_type": "FACE",
+    "use_tspace": false,
+    "use_triangles": false,
+    "add_leaf_bones": false,
+    "primary_bone_axis": "X",
+    "secondary_bone_axis": "Y",
+    "use_armature_deform_only": true,
+    "armature_nodetype": "NULL",
+    "bake_anim": true,
+    "bake_anim_use_all_bones": true,
+    "bake_anim_use_nla_strips": false,
+    "bake_anim_use_all_actions": false,
+    "bake_anim_force_startend_keying": true,
+    "bake_anim_step": 1.0,
+    "bake_anim_simplify_factor": 1.0,
+    "path_mode": "AUTO",
+    "embed_textures": false,
+    "batch_mode": "OFF",
+    "use_metadata": true
+  }
+}
