@@ -56,3 +56,10 @@ Markdown specifications were recovered from the saved handoff documents. Full ZI
 - New task kind `blender_build`: Claude revises the modeling script (seeing the approved lineup and the previous previews), the coordinator runs it in headless Blender 5.1.1 under a macOS sandbox (no network, no credential-store reads, writes only to the asset folder), a protected harness saves `Miasma.blend`, exports `Miasma.fbx` and renders front/side/three-quarter previews, and a protected validator checks parts, mesh validity, scale, proportions, triangle budget, FBX re-import and previews. Failures feed back to Claude automatically; at most 5 cycles. Codex reviews the script, report and renders when validation passes.
 - Queued after the Miasma blockout script task and building on its branch. Validated assets are committed under `assets/characters/miasma/` on the task branch and copied to `overnight-output/miasma/` in this checkout. Daily usage cap raised to 50 calls (plan-usage control, not spending).
 - The model is complete only if the build task's validation passes; check `./collab status` and `assets/characters/miasma/validation.json`.
+
+### Morning check — 2026-11-18 (Claude Code)
+- Overnight: PRs #1, #2, #4, #5 reached the 3-cycle review limit; PR #3 awaits approval.
+- The Miasma build (82b2394f) **did not produce a model**. Cycle 1 blocked when the Claude call hit the 600 s per-call timeout while rewriting the 663-line blockout script. The image input path was verified separately (10 s).
+- Fix: build tasks now use a 1800 s per-call and 14400 s per-task limit (regression test added; 45 tests pass). The task was requeued at cycle 0.
+- No Miasma.blend, FBX or previews exist yet.
+

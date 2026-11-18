@@ -380,5 +380,19 @@ class BlenderBuildTests(unittest.TestCase):
     def test_build_cycle_cap_is_five(self):
         self.assertEqual(c.task_cycle_cap(c.DEFAULT,{'kind':'blender_build'}),5)
         self.assertEqual(c.task_cycle_cap(dict(c.DEFAULT,max_review_cycles=9),{}),3)
+    def test_build_tasks_get_longer_call_timeout(self):
+        # Regression: the first live build cycle timed out at the 600 s docs call limit
+        # while Claude rewrote a ~30 KB Blender script.
+        cfg=dict(c.DEFAULT,call_timeout_seconds=600,task_runtime_seconds=3600)
+        self.assertEqual(c.task_runtime_limit(cfg,{'kind':'blender_build'}),14400)
+        self.assertEqual(c.task_runtime_limit(cfg,{'kind':'docs'}),3600)
+        seen={}
+        def fake_run(args,**kw):
+            seen['timeout']=kw.get('timeout'); raise RuntimeError('stop')
+        for kind,expected in (('blender_build',1800),('docs',600)):
+            t={'id':'x','cycle':1,'runtime_seconds':0,'kind':kind}
+            with patch.object(c,'reserve'),patch.object(c,'run',side_effect=fake_run):
+                with self.assertRaises(Exception): c.call_agent(cfg,t,'claude','p',self.root)
+            self.assertEqual(seen['timeout'],expected,kind)
 
 if __name__=='__main__': unittest.main()

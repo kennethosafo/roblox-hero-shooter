@@ -28,7 +28,8 @@ DEFAULT = dict(enabled=False, max_review_cycles=3, call_timeout_seconds=180,
                codex_call_reservation_usd=0.0, accept_codex_estimated_budget=False,
                claude_path=shutil.which('claude'), codex_path=shutil.which('codex'),
                gh_path=shutil.which('gh'), base_branch='main',
-               blender_path='/Applications/Blender.app/Contents/MacOS/Blender', blender_timeout_seconds=900)
+               blender_path='/Applications/Blender.app/Contents/MacOS/Blender', blender_timeout_seconds=900,
+               build_call_timeout_seconds=1800, build_task_runtime_seconds=14400)
 REVIEW_SCHEMA = {'type':'object','properties':{'verdict':{'type':'string','enum':['pass','changes_requested','blocked']},'feedback':{'type':'string'}},'required':['verdict','feedback'],'additionalProperties':False}
 
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -267,11 +268,16 @@ def claude_message(prompt,images):
     content.append({'type':'text','text':prompt})
     return json.dumps({'type':'user','message':{'role':'user','content':content}})+'\n'
 
+def task_runtime_limit(c,t):
+    return c['build_task_runtime_seconds'] if t.get('kind')=='blender_build' else c['task_runtime_seconds']
+
 def call_agent(c,t,role,prompt,work,images=()):
     reserve(c,role)
-    remaining=c['task_runtime_seconds']-t['runtime_seconds']
+    remaining=task_runtime_limit(c,t)-t['runtime_seconds']
     if remaining<=0: raise RuntimeError('Task runtime limit reached')
-    timeout=min(c['call_timeout_seconds'],remaining)
+    # Build-script rewrites are long (a full Blender script), so build tasks get their own limits.
+    call_limit=c['build_call_timeout_seconds'] if t.get('kind')=='blender_build' else c['call_timeout_seconds']
+    timeout=min(call_limit,remaining)
     log=STATE/'logs'/f"{t['id']}-{t['cycle']:02}-{role}"
     images=[str(p) for p in images if Path(p).is_file()]
     if role=='claude':
