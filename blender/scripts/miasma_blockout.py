@@ -4,14 +4,15 @@ Run headless by the production harness:
     blender --background --python blender/scripts/miasma_blockout.py
 
 Builds every part as a separate mesh object into a collection named
-exactly "Miasma", linked to the scene. Uses only bpy/bmesh/mathutils.
+exactly "Miasma", linked to the scene. Uses only bpy/bmesh/mathutils/math.
 Nothing is saved, exported, imported, or rendered by this script; the
 harness owns those steps.
 
 Character faces -Y (front = -Y, back = +Y, up = +Z). Re-running this
 script is idempotent: if a "Miasma" collection already exists, only the
-objects inside it are removed before rebuilding, per the script
-contract.
+objects inside it are removed before rebuilding (and only deleted from
+Blender entirely if they are not linked into any other collection), per
+the script contract.
 
 All proportions and colors below are PROPOSALS for this blockout pass,
 not approved canonical specs. They concretize MASTER_PLAN.md's
@@ -20,47 +21,58 @@ human visual sign-off (see README_miasma_blockout.md) before being
 treated as final.
 """
 
+import math
+
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 COLLECTION_NAME = "Miasma"
 
 PROPOSED_PROPORTIONS = {
-    "boot_h": 0.20,
-    "boot_w": 0.26,
-    "boot_len": 0.42,
-    "leg_lower_len": 0.40,
-    "leg_lower_radius": 0.11,
-    "leg_upper_len": 0.44,
-    "leg_upper_radius": 0.13,
-    "hip_x": 0.17,
-    "torso_w": 0.56,
-    "torso_d": 0.34,
-    "torso_h": 0.60,
-    "head_radius": 0.22,
-    "mask_w": 0.34,
-    "mask_depth": 0.20,
-    "mask_h": 0.34,
-    "lens_x": 0.09,
-    "lens_radius": 0.07,
-    "lens_protrusion": 0.05,
-    "filter_x": 0.17,
-    "filter_radius": 0.055,
-    "filter_len": 0.14,
-    "hair_w": 0.20,
-    "hair_d": 0.14,
-    "hair_h": 0.16,
-    "shoulder_x": 0.34,
-    "shoulder_drop": 0.06,
-    "arm_upper_len": 0.40,
-    "arm_upper_radius": 0.10,
-    "arm_lower_len": 0.36,
-    "arm_lower_radius": 0.085,
-    "hand_dims": (0.24, 0.15, 0.24),
-    "tank_x": 0.15,
-    "tank_radius": 0.11,
-    "tank_len_l": 0.42,
+    "boot_h": 0.22,
+    "boot_w": 0.30,
+    "boot_len": 0.46,
+    "leg_lower_len": 0.34,
+    "leg_lower_radius": 0.135,
+    "leg_upper_len": 0.36,
+    "leg_upper_radius": 0.165,
+    "hip_x": 0.19,
+    "torso_w": 0.70,
+    "torso_d": 0.42,
+    "torso_h": 0.58,
+    "head_radius": 0.23,
+    "mask_upper_w": 0.34,
+    "mask_upper_d": 0.18,
+    "mask_upper_h": 0.16,
+    "mask_lower_w": 0.28,
+    "mask_lower_d": 0.24,
+    "mask_lower_h": 0.17,
+    "lens_x": 0.095,
+    "lens_radius": 0.075,
+    "lens_protrusion": 0.06,
+    "lens_socket_radius": 0.095,
+    "lens_socket_depth": 0.03,
+    "filter_x": 0.16,
+    "filter_radius": 0.06,
+    "filter_len": 0.12,
+    "filter_cap_radius": 0.075,
+    "filter_cap_len": 0.035,
+    "hair_crown_dims": (0.26, 0.26, 0.10),
+    "hair_tuft_dims": (0.11, 0.10, 0.15),
+    "shoulder_x": 0.40,
+    "shoulder_drop": 0.08,
+    "shoulder_panel_dims": (0.24, 0.24, 0.15),
+    "arm_upper_len": 0.30,
+    "arm_upper_radius": 0.135,
+    "arm_lower_len": 0.26,
+    "arm_lower_radius": 0.115,
+    "forearm_panel_dims": (0.19, 0.21, 0.15),
+    "hand_dims": (0.28, 0.17, 0.26),
+    "shin_panel_dims": (0.20, 0.18, 0.17),
+    "tank_x": 0.17,
+    "tank_radius": 0.12,
+    "tank_len_l": 0.40,
     "tank_len_r": 0.30,
 }
 
@@ -86,9 +98,11 @@ def get_or_create_collection():
         return coll
     for obj in list(coll.objects):
         mesh = obj.data if obj.type == "MESH" else None
-        bpy.data.objects.remove(obj, do_unlink=True)
-        if mesh is not None and mesh.users == 0:
-            bpy.data.meshes.remove(mesh)
+        coll.objects.unlink(obj)
+        if not obj.users_collection:
+            bpy.data.objects.remove(obj, do_unlink=True)
+            if mesh is not None and mesh.users == 0:
+                bpy.data.meshes.remove(mesh)
     return coll
 
 
@@ -124,10 +138,13 @@ def build_materials():
 
 
 def append_box(bm, dims, local_offset=(0.0, 0.0, 0.0), bevel=True,
-                bevel_ratio=0.12, bevel_max=0.025, bevel_segments=3):
+                bevel_ratio=0.12, bevel_max=0.025, bevel_segments=3, rotate=None):
     result = bmesh.ops.create_cube(bm, size=1.0)
     verts = result["verts"]
     bmesh.ops.scale(bm, vec=Vector(dims), verts=verts)
+    if rotate is not None:
+        rot_matrix = Euler(rotate, "XYZ").to_matrix().to_4x4()
+        bmesh.ops.transform(bm, matrix=rot_matrix, verts=verts)
     bmesh.ops.translate(bm, vec=Vector(local_offset), verts=verts)
     if bevel:
         vertset = set(verts)
@@ -202,6 +219,10 @@ def build_miasma():
         finalize_object(bm, f"Miasma_Leg_Lower_{side}", collection, (x, 0.0, z_knee), mats["suit"])
 
         bm = bmesh.new()
+        append_box(bm, p["shin_panel_dims"], local_offset=(0.0, -0.03, -0.08))
+        finalize_object(bm, f"Miasma_Shin_Panel_{side}", collection, (x, 0.0, z_knee), mats["dark"])
+
+        bm = bmesh.new()
         append_cylinder(bm, p["leg_upper_radius"], (0, 0, 0), (0, 0, -p["leg_upper_len"]))
         finalize_object(bm, f"Miasma_Leg_Upper_{side}", collection, (x, 0.0, z_hip), mats["suit"])
 
@@ -213,34 +234,47 @@ def build_miasma():
     append_sphere(bm, p["head_radius"], local_offset=(0.0, 0.0, p["head_radius"]))
     finalize_object(bm, "Miasma_Head", collection, (0.0, 0.0, z_shoulder_base), mats["skin"])
 
-    mask_offset = (0.0, -(p["head_radius"] * 0.95), 0.0)
-    bm = bmesh.new()
-    append_box(bm, (p["mask_w"], p["mask_depth"], p["mask_h"]), local_offset=mask_offset)
-    finalize_object(bm, "Miasma_Mask", collection, head_center, mats["mask"])
+    mask_upper_offset = (0.0, -(p["head_radius"] * 0.85), 0.03)
+    mask_upper_front_y = mask_upper_offset[1] - p["mask_upper_d"] / 2.0
+    mask_lower_offset = (0.0, -(p["head_radius"] * 0.95 + 0.02), -0.14)
 
-    mask_front_y = mask_offset[1] - p["mask_depth"] / 2.0
+    bm = bmesh.new()
+    append_box(bm, (p["mask_upper_w"], p["mask_upper_d"], p["mask_upper_h"]), local_offset=mask_upper_offset)
+    append_box(bm, (p["mask_lower_w"], p["mask_lower_d"], p["mask_lower_h"]), local_offset=mask_lower_offset)
+    for sign in (-1.0, 1.0):
+        socket_start = (sign * p["lens_x"], mask_upper_front_y, mask_upper_offset[2])
+        socket_end = (sign * p["lens_x"], mask_upper_front_y - p["lens_socket_depth"], mask_upper_offset[2])
+        append_cylinder(bm, p["lens_socket_radius"], socket_start, socket_end, segments=10)
+    finalize_object(bm, "Miasma_Mask", collection, head_center, mats["mask"])
 
     for sign, side in ((-1.0, "L"), (1.0, "R")):
         bm = bmesh.new()
-        lens_start = (sign * p["lens_x"], mask_front_y, -0.02)
-        lens_end = (sign * p["lens_x"], mask_front_y - p["lens_protrusion"], -0.02)
+        lens_start = (sign * p["lens_x"], mask_upper_front_y - 0.01, mask_upper_offset[2])
+        lens_end = (sign * p["lens_x"], mask_upper_front_y - 0.01 - p["lens_protrusion"], mask_upper_offset[2])
         append_cylinder(bm, p["lens_radius"], lens_start, lens_end, segments=10)
         finalize_object(bm, f"Miasma_Lens_{side}", collection, head_center, mats["lens"])
 
         bm = bmesh.new()
-        filter_start = (sign * p["filter_x"], -p["head_radius"] * 0.35, -p["head_radius"] * 0.25)
-        filter_end = (sign * (p["filter_x"] + p["filter_len"]), -p["head_radius"] * 0.35, -p["head_radius"] * 0.25)
+        filter_start = (sign * p["filter_x"], mask_lower_offset[1], mask_lower_offset[2])
+        filter_end = (sign * (p["filter_x"] + p["filter_len"]), mask_lower_offset[1], mask_lower_offset[2])
         append_cylinder(bm, p["filter_radius"], filter_start, filter_end, segments=8)
+        cap_end = (sign * (p["filter_x"] + p["filter_len"] + p["filter_cap_len"]),
+                   mask_lower_offset[1], mask_lower_offset[2])
+        append_cylinder(bm, p["filter_cap_radius"], filter_end, cap_end, segments=8)
         finalize_object(bm, f"Miasma_Filter_{side}", collection, head_center, mats["mask"])
 
     bm = bmesh.new()
-    append_box(bm, (p["hair_w"], p["hair_d"], p["hair_h"]),
-               local_offset=(0.0, p["head_radius"] * 0.55, p["head_radius"] * 0.5))
+    append_box(bm, p["hair_crown_dims"], local_offset=(0.0, p["head_radius"] * 0.12, p["head_radius"] * 0.80))
+    append_box(bm, p["hair_tuft_dims"], local_offset=(-0.09, -(p["head_radius"] * 0.5), p["head_radius"] * 0.72))
     finalize_object(bm, "Miasma_Hair", collection, head_center, mats["hair"])
 
     for sign, side in ((-1.0, "L"), (1.0, "R")):
         sx = sign * p["shoulder_x"]
         shoulder = Vector((sx, 0.0, shoulder_z))
+
+        bm = bmesh.new()
+        append_box(bm, p["shoulder_panel_dims"], local_offset=(0.0, -0.02, -0.03))
+        finalize_object(bm, f"Miasma_Shoulder_{side}", collection, shoulder, mats["dark"])
 
         bm = bmesh.new()
         append_cylinder(bm, p["arm_upper_radius"], (0, 0, 0), (0, 0, -p["arm_upper_len"]))
@@ -251,6 +285,10 @@ def build_miasma():
         append_cylinder(bm, p["arm_lower_radius"], (0, 0, 0), (0, 0, -p["arm_lower_len"]))
         finalize_object(bm, f"Miasma_Arm_Lower_{side}", collection, (sx, 0.0, elbow_z), mats["suit"])
 
+        bm = bmesh.new()
+        append_box(bm, p["forearm_panel_dims"], local_offset=(0.0, -0.01, -0.07))
+        finalize_object(bm, f"Miasma_Forearm_Panel_{side}", collection, (sx, 0.0, elbow_z), mats["dark"])
+
         wrist_z = elbow_z - p["arm_lower_len"]
         bm = bmesh.new()
         append_box(bm, p["hand_dims"], local_offset=(0.0, 0.0, -p["hand_dims"][2] / 2.0))
@@ -258,52 +296,91 @@ def build_miasma():
 
     front_y = -(p["torso_d"] / 2.0 + 0.08)
     bm = bmesh.new()
-    append_box(bm, (0.34, 0.08, 0.28), local_offset=(-0.02, front_y, -0.14))
-    append_box(bm, (0.16, 0.07, 0.42), local_offset=(-0.20, front_y + 0.01, -0.22))
+    append_box(bm, (0.38, 0.09, 0.22), local_offset=(-0.02, front_y, -0.06))
+    append_box(bm, (0.26, 0.08, 0.20), local_offset=(-0.02, front_y + 0.005, -0.28))
+    append_box(bm, (0.17, 0.07, 0.40), local_offset=(-0.23, front_y + 0.01, -0.24))
     finalize_object(bm, "Miasma_Apron", collection, (0.0, 0.0, z_hip), mats["apron"])
 
     bm = bmesh.new()
-    append_box(bm, (p["torso_w"] * 0.92, p["torso_d"] * 1.1, 0.09), local_offset=(0.0, 0.0, 0.0))
+    append_box(bm, (0.11, 0.025, 0.11), local_offset=(0.0, front_y - 0.07, -0.06),
+               bevel=False, rotate=(0.0, math.radians(45.0), 0.0))
+    finalize_object(bm, "Miasma_Apron_Marking", collection, (0.0, 0.0, z_hip), mats["dark"])
+
+    bm = bmesh.new()
+    append_box(bm, (p["torso_w"] * 0.95, p["torso_d"] * 1.1, 0.10), local_offset=(0.0, 0.0, 0.0))
     finalize_object(bm, "Miasma_Belt", collection, (0.0, 0.0, z_hip), mats["dark"])
 
     shoulder_front = Vector((-p["shoulder_x"] * 0.55, -(p["torso_d"] / 2.0 + 0.03), shoulder_z + 0.03))
     hip_front = Vector((p["hip_x"] * 0.9, -(p["torso_d"] / 2.0 + 0.01), z_hip + 0.12))
+    bandolier_dir = (hip_front - shoulder_front).normalized()
     bm = bmesh.new()
     append_cylinder(bm, 0.045, (0, 0, 0), hip_front - shoulder_front, segments=8)
     finalize_object(bm, "Miasma_Bandolier", collection, shoulder_front, mats["dark"])
 
     canister_specs = [
-        (0.15, 0.05, 0.16),
-        (0.40, 0.065, 0.20),
-        (0.62, 0.055, 0.14),
-        (0.85, 0.07, 0.22),
+        (0.12, 0.052, 0.17),
+        (0.34, 0.066, 0.21),
+        (0.58, 0.058, 0.15),
+        (0.80, 0.072, 0.23),
     ]
     for i, (t, radius, length) in enumerate(canister_specs, start=1):
-        pos = shoulder_front.lerp(hip_front, t) + Vector((0.0, -0.05, 0.0))
+        center = shoulder_front.lerp(hip_front, t) + Vector((0.0, -0.06, 0.0))
+        half = bandolier_dir * (length / 2.0)
         bm = bmesh.new()
-        append_cylinder(bm, radius, (0, 0, 0), (0.0, -length, 0.0), segments=8)
-        finalize_object(bm, f"Miasma_Canister_{i}", collection, pos, mats["canister"])
+        append_cylinder(bm, radius, -half, half, segments=8)
+        finalize_object(bm, f"Miasma_Canister_{i}", collection, center, mats["canister"])
+
+        cap_pos = center + half + bandolier_dir * 0.015
+        bm = bmesh.new()
+        append_cylinder(bm, radius * 1.25, (0.0, 0.0, 0.0), bandolier_dir * 0.03, segments=8)
+        finalize_object(bm, f"Miasma_Canister_Cap_{i}", collection, cap_pos, mats["dark"])
 
     tank_mount_y = p["torso_d"] / 2.0 + 0.09
     tank_mount_z = shoulder_z - 0.02
     tank_l_origin = Vector((-p["tank_x"], tank_mount_y, tank_mount_z))
     tank_r_origin = Vector((p["tank_x"], tank_mount_y, tank_mount_z))
+    tank_r_radius = p["tank_radius"] * 0.9
 
     bm = bmesh.new()
     append_cylinder(bm, p["tank_radius"], (0, 0, 0), (0, 0, -p["tank_len_l"]), segments=10)
     finalize_object(bm, "Miasma_Tank_L", collection, tank_l_origin, mats["tank"])
 
-    tank_r_end = (0.07, 0.11, -p["tank_len_r"])
     bm = bmesh.new()
-    append_cylinder(bm, p["tank_radius"] * 0.9, (0, 0, 0), tank_r_end, segments=10)
+    append_box(bm, (p["tank_radius"] * 2.2, 0.05, 0.05), local_offset=(0.0, 0.0, 0.0))
+    finalize_object(bm, "Miasma_Tank_Strap_L", collection, tank_l_origin + Vector((0.0, 0.0, -0.07)), mats["dark"])
+
+    bm = bmesh.new()
+    append_box(bm, (p["tank_radius"] * 1.6, 0.07, 0.06), local_offset=(0.0, 0.0, 0.0))
+    finalize_object(bm, "Miasma_Tank_Bracket_L", collection,
+                     tank_l_origin + Vector((0.0, 0.0, -p["tank_len_l"] + 0.06)), mats["dark"])
+
+    tank_r_end = Vector((0.07, 0.11, -p["tank_len_r"]))
+    bm = bmesh.new()
+    append_cylinder(bm, tank_r_radius, (0, 0, 0), tank_r_end, segments=10)
     finalize_object(bm, "Miasma_Tank_R", collection, tank_r_origin, mats["tank"])
 
-    filter_r_world = head_center + Vector(
-        (p["filter_x"] + p["filter_len"], -p["head_radius"] * 0.35, -p["head_radius"] * 0.25))
+    bm = bmesh.new()
+    append_box(bm, (tank_r_radius * 2.2, 0.05, 0.05), local_offset=(0.0, 0.0, 0.0))
+    finalize_object(bm, "Miasma_Tank_Strap_R", collection, tank_r_origin + Vector((0.0, 0.0, -0.06)), mats["dark"])
+
+    bm = bmesh.new()
+    append_box(bm, (tank_r_radius * 1.5, 0.06, 0.06), local_offset=(0.0, 0.0, 0.0))
+    finalize_object(bm, "Miasma_Tank_Bracket_R", collection,
+                     tank_r_origin + tank_r_end * 0.85, mats["dark"])
+
+    filter_r_world = head_center + Vector((
+        p["filter_x"] + p["filter_len"] + p["filter_cap_len"],
+        mask_lower_offset[1],
+        mask_lower_offset[2],
+    ))
     hose_mid = tank_r_origin + Vector((0.09, -0.05, 0.14))
     bm = bmesh.new()
-    append_cylinder(bm, 0.04, (0, 0, 0), hose_mid - tank_r_origin, segments=8)
+    append_cylinder(bm, 0.07, (0.0, 0.0, 0.0), (0.0, 0.0, -0.04), segments=8)
+    append_cylinder(bm, 0.04, (0.0, 0.0, 0.0), hose_mid - tank_r_origin, segments=8)
     append_cylinder(bm, 0.04, hose_mid - tank_r_origin, filter_r_world - tank_r_origin, segments=8)
+    end_local = filter_r_world - tank_r_origin
+    approach_dir = (end_local - (hose_mid - tank_r_origin)).normalized()
+    append_cylinder(bm, 0.065, end_local, end_local + approach_dir * 0.04, segments=8)
     finalize_object(bm, "Miasma_Hose", collection, tank_r_origin, mats["hose"])
 
     total_height = z_head_center + p["head_radius"]

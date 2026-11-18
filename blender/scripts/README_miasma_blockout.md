@@ -5,8 +5,8 @@ protected production harness. It builds a complete, chunky, low-poly
 Miasma hero blockout directly into a collection named exactly `Miasma`,
 then the harness saves `Miasma.blend`, exports `Miasma.fbx`, and renders
 front/side/three-quarter previews. The script itself never touches disk
-(no save/export/render/import calls) and only uses `bpy`, `bmesh`, and
-`mathutils`.
+(no save/export/render/import calls) and only uses `bpy`, `bmesh`,
+`mathutils`, and `math`.
 
 ## Running it manually
 
@@ -15,8 +15,11 @@ blender --background --python blender/scripts/miasma_blockout.py
 ```
 
 Re-running is safe: if a `Miasma` collection already exists, the script
-removes only the objects inside it (and their now-unused mesh data)
-before rebuilding, so it never touches unrelated scene content.
+unlinks only the objects inside it from that collection, and only
+permanently deletes an object (and its now-unused mesh data) if it isn't
+linked into any other collection. This avoids removing objects that
+might also belong to some other scene collection, so the script never
+touches unrelated scene content.
 
 ## Orientation
 
@@ -34,25 +37,32 @@ Emission Color/Strength for the glow):
 
 | Part | Object name(s) | Notes |
 |---|---|---|
-| Torso | `Miasma_Torso` | beveled box, mustard suit material |
+| Torso | `Miasma_Torso` | wide, deep beveled box, mustard suit material |
 | Head | `Miasma_Head` | sphere, skin-tone, mostly covered by the mask |
-| Mask/Respirator | `Miasma_Mask` | beveled box covering most of the front of the head |
-| Lens | `Miasma_Lens_L`, `_R` | short fat glowing-green cylinders, proud of the mask surface |
-| Filter | `Miasma_Filter_L`, `_R` | cylinders on the mask cheeks, pointing outward |
-| Hair | `Miasma_Hair` | dark tuft at the top-back of the head |
-| Arm_Upper / Arm_Lower | `Miasma_Arm_Upper_{L,R}`, `Miasma_Arm_Lower_{L,R}` | straight limb chain, shoulder/elbow/wrist pivots |
+| Mask/Respirator | `Miasma_Mask` | two-piece fitted respirator: an upper goggle section with recessed eye sockets, and a separate, deeper, lower breathing section that reads as a distinct snout |
+| Lens | `Miasma_Lens_L`, `_R` | glowing-green cylinders seated in the mask's eye sockets and protruding proud of the mask surface |
+| Filter | `Miasma_Filter_L`, `_R` | cylinders mounted on the lower breathing section with a flared end cap for readability |
+| Hair | `Miasma_Hair` | a crown cap sitting visibly above the scalp plus a small asymmetric forward-swept tuft |
+| Arm_Upper / Arm_Lower | `Miasma_Arm_Upper_{L,R}`, `Miasma_Arm_Lower_{L,R}` | thick, shortened limb chain, shoulder/elbow/wrist pivots |
 | Hand | `Miasma_Hand_L`, `_R` | oversized glove box at the wrist |
-| Leg_Upper / Leg_Lower | `Miasma_Leg_Upper_{L,R}`, `Miasma_Leg_Lower_{L,R}` | thigh/shin cylinders |
+| Leg_Upper / Leg_Lower | `Miasma_Leg_Upper_{L,R}`, `Miasma_Leg_Lower_{L,R}` | thick, shortened thigh/shin cylinders |
 | Boot | `Miasma_Boot_L`, `_R` | sharp-edged (unbeveled) box so the model's lowest point stays exactly at z=0 |
-| Apron | `Miasma_Apron` | main front panel plus a longer flap on the left side |
+| Apron | `Miasma_Apron` | tapered two-tier bib (wide chest panel over a narrower lower panel) plus a longer flap on the left side |
 | Belt | `Miasma_Belt` | waist band box |
 | Bandolier | `Miasma_Bandolier` | single diagonal strap, left shoulder to right hip |
-| Canister | `Miasma_Canister_1`..`4` | glowing lime-green, uneven radii/lengths/spacing along the bandolier |
+| Canister | `Miasma_Canister_1`..`4` | cylinders oriented along the bandolier's diagonal (not projecting outward as pegs), uneven radii/lengths/spacing |
+| Shoulder | `Miasma_Shoulder_L`, `_R` | dark pauldron panel capping each shoulder joint |
+| Forearm_Panel | `Miasma_Forearm_Panel_L`, `_R` | dark armor panel on the upper forearm |
+| Shin_Panel | `Miasma_Shin_Panel_L`, `_R` | dark armor panel on the upper shin |
+| Canister_Cap | `Miasma_Canister_Cap_1`..`4` | dark end cap on each canister so the glowing bodies read as capped chemical containers |
 | Tank | `Miasma_Tank_L`, `_R` | asymmetric mounting: left tank vertical, right tank shorter and angled outward/back |
-| Hose | `Miasma_Hose` | two-segment pipe from the right tank's valve, over the shoulder, to the right filter |
+| Tank_Strap / Tank_Bracket | `Miasma_Tank_Strap_{L,R}`, `Miasma_Tank_Bracket_{L,R}` | dark strap near the top and mounting bracket near the base of each tank, making the attachment read as deliberate |
+| Hose | `Miasma_Hose` | multi-segment pipe from the right tank's valve (with a connector nub), over the shoulder, to a connector nub at the right filter |
+| Apron_Marking | `Miasma_Apron_Marking` | dark diamond badge proud of the apron surface, an original hazard mark |
 
-Total height is ~2.08 m (feet at z = 0, head top at z ≈ 2.08), within
-the 1.8–2.2 m contract range.
+Total height is ~1.96 m (feet at z = 0, head top at z ≈ 1.96), within
+the 1.8–2.2 m contract range, with broadened shoulders/torso/limbs and
+shortened limb lengths compared to earlier passes for a chunkier read.
 
 ## Rigging notes
 
@@ -67,15 +77,18 @@ creation/weighting is out of scope for this task.
 
 ## Roblox import notes
 
-- When bringing the harness-exported `Miasma.fbx` into Roblox Studio,
-  verify the import scale lands at 1 Blender metre ≈ 1 Roblox stud using
-  Studio's own measurement tools, and correct the importer's scale
-  factor if it does not.
+- Roblox's standard world scale is **1 stud ≈ 0.28 metres**, not 1:1.
+  At the current ~1.96 m total height, that corresponds to roughly
+  1.96 / 0.28 ≈ **7 Studio studs**, noticeably taller than the ~5-stud
+  default R15 rig. When importing the harness-exported `Miasma.fbx`,
+  measure the result with Studio's own measuring tool and apply an
+  explicit import/model scale (roughly 0.7–0.8x as a starting point)
+  rather than assuming 1 Blender metre lands as 1 stud.
 - Keep the `Miasma_` prefix and part names intact through import so
   parts stay identifiable for a later rigging/skinning pass.
 - This is still a blockout: expect to re-topologize/clean up overlapping
-  geometry (e.g. apron vs. legs, canisters vs. apron) once a real rig
-  and skin weights are in place.
+  geometry (e.g. apron vs. legs, canisters vs. apron, straps vs. tanks)
+  once a real rig and skin weights are in place.
 
 ## PROPOSAL values
 
@@ -92,17 +105,28 @@ against generic "toxic trooper" tropes, to support originality review:
 
 - The bandolier is a single diagonal strap from the left shoulder to the
   right hip with unevenly sized, unevenly spaced canisters, not a
-  uniform symmetric row across the chest.
+  uniform symmetric row across the chest; the canisters' own long axis
+  follows that diagonal strap line instead of pointing straight out from
+  the chest.
 - The two back tanks are mounted asymmetrically: the left tank hangs
-  straight down, the right tank is shorter and angled outward/backward,
+  straight down with its own strap and bracket, the right tank is
+  shorter and angled outward/backward with its own strap and bracket,
   and only the right tank feeds the hose.
-- The hose is a single two-segment pipe from the right tank's valve,
-  over the shoulder, to the right mask filter — not a pair of symmetric
-  hoses or a hose running down the spine.
-- The mask has two separate angled filter cylinders on the cheeks rather
-  than a single centered snout/trunk filter.
-- The apron has an asymmetric longer flap on the left side rather than a
-  uniform symmetric skirt.
+- The hose is a single multi-segment pipe (with distinct connector nubs
+  at both ends) from the right tank's valve, over the shoulder, to the
+  right mask filter — not a pair of symmetric hoses or a hose running
+  down the spine.
+- The mask is built as two stacked, differently-proportioned sections (a
+  narrower upper goggle band with recessed eye sockets, and a deeper,
+  wider lower breathing section) rather than a single flat plate, with
+  two separate flared filter cylinders on the lower section rather than
+  a single centered snout/trunk filter.
+- The apron is a tapered two-tier bib with an asymmetric longer flap on
+  the left side, plus a small original diamond hazard badge, rather than
+  a uniform symmetric skirt with no markings.
+- Shoulder, forearm and shin armor panels are dark-contrast accents
+  distinct from the mustard suit base, breaking up the silhouette into
+  readable protective sections.
 
 Record any further distinguishing decisions made during follow-up
 modeling passes in DECISIONS.md so this list stays current.
@@ -117,15 +141,21 @@ basis for rigging or final modeling, a human should:
 
 1. Review the harness's rendered front/side/three-quarter previews
    against `references/character-lineup.png` for silhouette weight,
-   chunkiness, and overall Roblox-style readability.
-2. Confirm the mask reads clearly as a toxic/chemical respirator (lens
-   visibly proud of the mask surface, filters readable) and is distinct
-   from any specific third-party design.
-3. Confirm the back-tank/hose arrangement reads as deliberately
-   asymmetric rather than as a misplaced-geometry glitch.
-4. Confirm the bandolier/canisters read as glowing chemical canisters
-   and don't clip distractingly through the apron or arms.
+   chunkiness, and overall Roblox-style readability, and confirm the
+   broadened torso/shoulders/limbs and panel accents now read as chunky
+   armor rather than a slender mannequin.
+2. Confirm the two-piece mask reads clearly as a toxic/chemical
+   respirator (lens visibly proud of the mask surface and seated in a
+   socket, filters readable on the lower section) and is distinct from
+   any specific third-party design.
+3. Confirm the back-tank/hose arrangement (with visible straps and
+   brackets) reads as deliberately asymmetric rather than as a
+   misplaced-geometry glitch.
+4. Confirm the re-oriented bandolier/canisters read as glowing chemical
+   containers with caps, lying along the chest, and don't clip
+   distractingly through the apron or arms.
 5. Confirm the palette direction (mustard suit, black/grey panels, green
-   glow accents) before treating `PROPOSED_COLORS` as final.
+   glow accents) and the new apron hazard marking before treating
+   `PROPOSED_COLORS` as final.
 6. Record approval or requested changes in DECISIONS.md/PROGRESS.md per
    COLLABORATION.md before this build is used as the basis for rigging.

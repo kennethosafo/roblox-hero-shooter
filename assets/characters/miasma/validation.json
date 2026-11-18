@@ -15,7 +15,7 @@
     {
       "name": "object_count",
       "ok": true,
-      "detail": "30 mesh objects (need >= 12 separate parts)"
+      "detail": "45 mesh objects (need >= 12 separate parts)"
     },
     {
       "name": "part_torso",
@@ -35,12 +35,12 @@
     {
       "name": "part_tanks_or_canisters",
       "ok": true,
-      "detail": "6 found (need 2; name keywords ('tank', 'canister', 'vial'))"
+      "detail": "14 found (need 2; name keywords ('tank', 'canister', 'vial'))"
     },
     {
       "name": "part_arms",
       "ok": true,
-      "detail": "4 found (need 2; name keywords ('arm',))"
+      "detail": "6 found (need 2; name keywords ('arm',))"
     },
     {
       "name": "part_hands",
@@ -50,7 +50,7 @@
     {
       "name": "part_legs",
       "ok": true,
-      "detail": "4 found (need 2; name keywords ('leg', 'thigh', 'shin'))"
+      "detail": "6 found (need 2; name keywords ('leg', 'thigh', 'shin'))"
     },
     {
       "name": "part_feet",
@@ -75,12 +75,12 @@
     {
       "name": "triangle_budget",
       "ok": true,
-      "detail": "1668 triangles (allowed (800, 30000))"
+      "detail": "3212 triangles (allowed (800, 30000))"
     },
     {
       "name": "height",
       "ok": true,
-      "detail": "2.080 m (allowed (1.6, 2.6))"
+      "detail": "1.971 m (allowed (1.6, 2.6))"
     },
     {
       "name": "feet_on_ground",
@@ -90,12 +90,12 @@
     {
       "name": "centered",
       "ok": true,
-      "detail": "center x=0.000, y=0.005"
+      "detail": "center x=0.000, y=0.069"
     },
     {
       "name": "chunky_proportions",
       "ok": true,
-      "detail": "width/height=0.44 (need >= 0.30), depth=0.92 m"
+      "detail": "width/height=0.55 (need >= 0.30), depth=0.88 m"
     },
     {
       "name": "fbx_exists",
@@ -105,12 +105,12 @@
     {
       "name": "fbx_import",
       "ok": true,
-      "detail": "30 meshes re-imported"
+      "detail": "45 meshes re-imported"
     },
     {
       "name": "fbx_mesh_count",
       "ok": true,
-      "detail": "30 in FBX vs 30 in .blend"
+      "detail": "45 in FBX vs 45 in .blend"
     },
     {
       "name": "fbx_scale",
@@ -130,7 +130,7 @@
     {
       "name": "preview_front_visible",
       "ok": true,
-      "detail": "model covers 21.4% of frame, std 0.087"
+      "detail": "model covers 27.9% of frame, std 0.099"
     },
     {
       "name": "preview_side_exists",
@@ -145,7 +145,7 @@
     {
       "name": "preview_side_visible",
       "ok": true,
-      "detail": "model covers 15.1% of frame, std 0.078"
+      "detail": "model covers 18.3% of frame, std 0.087"
     },
     {
       "name": "preview_three_quarter_exists",
@@ -160,20 +160,21 @@
     {
       "name": "preview_three_quarter_visible",
       "ok": true,
-      "detail": "model covers 20.7% of frame, std 0.105"
+      "detail": "model covers 26.1% of frame, std 0.122"
     }
   ],
   "stats": {
-    "objects": 30,
-    "triangles": 1668,
+    "objects": 45,
+    "triangles": 3212,
     "ngons_over_8": 0,
-    "height_m": 2.08,
-    "width_m": 0.92,
-    "depth_m": 0.916,
-    "roblox_studs_if_imported_as_meters": 7.43,
+    "height_m": 1.971,
+    "width_m": 1.08,
+    "depth_m": 0.884,
+    "roblox_studs_if_imported_as_meters": 7.04,
     "materials": 10,
     "parts": [
       "Miasma_Apron",
+      "Miasma_Apron_Marking",
       "Miasma_Arm_Lower_L",
       "Miasma_Arm_Lower_R",
       "Miasma_Arm_Upper_L",
@@ -186,8 +187,14 @@
       "Miasma_Canister_2",
       "Miasma_Canister_3",
       "Miasma_Canister_4",
+      "Miasma_Canister_Cap_1",
+      "Miasma_Canister_Cap_2",
+      "Miasma_Canister_Cap_3",
+      "Miasma_Canister_Cap_4",
       "Miasma_Filter_L",
       "Miasma_Filter_R",
+      "Miasma_Forearm_Panel_L",
+      "Miasma_Forearm_Panel_R",
       "Miasma_Hair",
       "Miasma_Hand_L",
       "Miasma_Hand_R",
@@ -200,14 +207,22 @@
       "Miasma_Lens_L",
       "Miasma_Lens_R",
       "Miasma_Mask",
+      "Miasma_Shin_Panel_L",
+      "Miasma_Shin_Panel_R",
+      "Miasma_Shoulder_L",
+      "Miasma_Shoulder_R",
+      "Miasma_Tank_Bracket_L",
+      "Miasma_Tank_Bracket_R",
       "Miasma_Tank_L",
       "Miasma_Tank_R",
+      "Miasma_Tank_Strap_L",
+      "Miasma_Tank_Strap_R",
       "Miasma_Torso"
     ],
-    "fbx_bytes": 119996,
-    "preview_front_coverage": 0.214,
-    "preview_side_coverage": 0.151,
-    "preview_three_quarter_coverage": 0.207,
+    "fbx_bytes": 183484,
+    "preview_front_coverage": 0.279,
+    "preview_side_coverage": 0.183,
+    "preview_three_quarter_coverage": 0.261,
     "blender": "5.1.1"
   }
 }
