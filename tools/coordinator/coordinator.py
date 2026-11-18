@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import pwd
+import re
 import shutil
 import signal
 import subprocess
@@ -20,9 +22,9 @@ ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / '.coordinator'
 LABEL = 'org.roblox-hero-shooter.coordinator'
 DEFAULT = dict(enabled=False, max_review_cycles=3, call_timeout_seconds=180,
-               task_runtime_seconds=1200, daily_call_limit=12,
-               daily_budget_usd=6.0, claude_call_budget_usd=0.5,
-               codex_call_reservation_usd=0.5, accept_codex_estimated_budget=False,
+               task_runtime_seconds=1200, daily_call_limit=0,
+               daily_budget_usd=0.0, claude_call_budget_usd=0.0,
+               codex_call_reservation_usd=0.0, accept_codex_estimated_budget=False,
                claude_path=shutil.which('claude'), codex_path=shutil.which('codex'),
                gh_path=shutil.which('gh'), base_branch='main')
 EDIT_SCHEMA = {'type':'object','properties':{'summary':{'type':'string'},'files':{'type':'array','items':{'type':'object','properties':{'path':{'type':'string'},'content':{'type':'string'}},'required':['path','content'],'additionalProperties':False}}},'required':['summary','files'],'additionalProperties':False}
@@ -49,15 +51,59 @@ def locked():
         except BlockingIOError: raise RuntimeError('Another coordinator command is active')
         yield
 
-def run(args,cwd=None,timeout=30,input=None):
+# Variables that would switch Claude Code from subscription (claude.ai) login to
+# API-key billing or another provider. Never forwarded to Claude processes.
+PAID_AUTH_VARS = ('ANTHROPIC_API_KEY','ANTHROPIC_AUTH_TOKEN','CLAUDE_CODE_OAUTH_TOKEN',
+                  'CLAUDE_CODE_USE_BEDROCK','CLAUDE_CODE_USE_VERTEX','CLAUDE_CODE_USE_FOUNDRY',
+                  'OPENAI_API_KEY','CODEX_API_KEY')
+def scheduler_env():
+    """Minimal environment for launchd and agent subprocesses (Claude and Codex).
+
+    Built from scratch, so none of PAID_AUTH_VARS can leak in from the caller.
+
+    Claude Code finds its subscription login in the macOS login Keychain by
+    account name, so USER/LOGNAME are required; without them `claude auth status`
+    reports loggedIn=false. The name comes from the OS account database rather
+    than the caller's environment, which launchd does not guarantee."""
+    user=pwd.getpwuid(os.getuid()).pw_name
+    return {'PATH':os.environ.get('PATH','/usr/bin:/bin'),'HOME':str(Path.home()),'USER':user,'LOGNAME':user}
+
+SECRET_RE = re.compile(r'sk-ant-[A-Za-z0-9_-]+|sk-(?:proj-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}'
+                       r'|github_pat_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+'
+                       r'|(?i:bearer)\s+[A-Za-z0-9._~+/=-]{8,}')
+def redact(text): return SECRET_RE.sub('<redacted>',text or '')
+
+class CommandError(RuntimeError):
+    """Non-zero exit. Keeps redacted stdout too: Claude -p reports failures
+    (budget cap, auth, rate limit) as JSON on stdout with an empty stderr."""
+    def __init__(self,name,code,out,err):
+        self.name,self.code,self.stdout,self.stderr=name,code,redact(out),redact(err)
+        super().__init__(f'{name} exited {code}: stderr: {self.stderr[-2000:].strip() or "(empty)"}'
+                         f' | stdout: {self.stdout[-2000:].strip() or "(empty)"}')
+
+def run(args,cwd=None,timeout=30,input=None,env=None,with_stderr=False):
     cwd = ROOT if cwd is None else cwd
     # Kill the entire process group on timeout, including agent children.
-    p=subprocess.Popen(args,cwd=cwd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+    p=subprocess.Popen(args,cwd=cwd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True,env=env)
     try: out,err=p.communicate(input,timeout=timeout)
     except BaseException:
         os.killpg(p.pid,signal.SIGKILL); p.communicate(); raise
-    if p.returncode: raise RuntimeError(f'{Path(args[0]).name} exited {p.returncode}: {err[-2000:]}')
-    return out
+    if p.returncode: raise CommandError(Path(args[0]).name,p.returncode,out,err)
+    return out+err if with_stderr else out
+
+def git_remote(c,args,cwd=None):
+    """Network git (fetch/push) authenticated via the gh CLI login, never prompting.
+
+    Under launchd the osxkeychain helper can block on a Keychain approval dialog
+    (e.g. when /usr/bin/git resolves to Xcode's git), so it is disabled here."""
+    helper='!'+json.dumps(c['gh_path'])+' auth git-credential'
+    return run(['git','-c','credential.helper=','-c','credential.helper='+helper,*args],cwd=cwd,
+               env=dict(scheduler_env(),GIT_TERMINAL_PROMPT='0'))
+
+def claude_failure(stdout):
+    try: o=json.loads(stdout)
+    except (ValueError,TypeError): return 'unparseable Claude output'
+    return redact(f"subtype={o.get('subtype')} errors={o.get('errors')} result={str(o.get('result'))[:500]}")
 
 def safe_path(name):
     p=Path(name)
@@ -102,11 +148,15 @@ def call_agent(c,t,role,prompt,work):
               '--output-last-message',str(log.with_suffix('.result.json')),'-']
     started=time.monotonic()
     try:
-        output=run(args,cwd=work,timeout=timeout,input=prompt)
-        log.with_suffix('.log').write_text(output)
+        try: output=run(args,cwd=work,timeout=timeout,input=prompt,env=scheduler_env())
+        except CommandError as e:
+            log.with_suffix('.log').write_text(f'exit {e.code}\n--- stdout ---\n{e.stdout}\n--- stderr ---\n{e.stderr}\n')
+            detail=claude_failure(e.stdout) if role=='claude' else (e.stderr or e.stdout)[-1000:].strip()
+            raise RuntimeError(f'{role} call failed (exit {e.code}): {detail}; see {log.with_suffix(".log")}') from None
+        log.with_suffix('.log').write_text(redact(output))
         if role=='claude':
             obj=json.loads(output)
-            if obj.get('is_error'): raise RuntimeError('Claude returned an error; see call log')
+            if obj.get('is_error'): raise RuntimeError(f'Claude returned an error: {claude_failure(output)}')
             return obj.get('structured_output') or json.loads(obj['result'])
         return read(log.with_suffix('.result.json'))
     finally: t['runtime_seconds']+=time.monotonic()-started
@@ -134,7 +184,7 @@ def process(c,t,dry=False):
         review={'verdict':verdict,'feedback':'Simulated review; no CLI, Git, network or file edits'}
     else:
         if not work.exists():
-            run(['git','fetch','origin',c['base_branch']])
+            git_remote(c,['fetch','origin',c['base_branch']])
             t['base_sha']=run(['git','rev-parse','origin/'+c['base_branch']]).strip()
             run(['git','worktree','add','-b',t['branch'],str(work),t['base_sha']])
         if run(['git','status','--porcelain'],cwd=work).strip(): raise RuntimeError('Worktree is dirty; inspect manually')
@@ -159,7 +209,7 @@ def process(c,t,dry=False):
     elif t['cycle']>=min(3,c['max_review_cycles']): t['status']='review_limit_reached'
     else: t['status']='pending'
     if not dry:
-        run(['git','push','-u','origin',t['branch']],cwd=work)
+        git_remote(c,['push','-u','origin',t['branch']],cwd=work)
         existing=run([c['gh_path'],'pr','list','--head',t['branch'],'--base',c['base_branch'],'--state','open','--json','url'],cwd=work)
         prs=json.loads(existing)
         if prs: t['pr_url']=prs[0]['url']
@@ -193,15 +243,20 @@ def scheduler(action,dry):
     if action=='start' and not dry:
         if not config['enabled'] or not config['accept_codex_estimated_budget']:
             raise RuntimeError('Enable live mode and accept estimated Codex budgeting in .coordinator/config.json first')
-        run([config['gh_path'],'auth','status'])
-        auth=json.loads(run([config['claude_path'],'auth','status']))
+        # Check every login in the same environment launchd will provide, and
+        # require subscription logins (claude.ai / ChatGPT) rather than API keys.
+        env=scheduler_env()
+        run([config['gh_path'],'auth','status'],env=env)
+        auth=json.loads(run([config['claude_path'],'auth','status'],env=env))
         if not auth.get('loggedIn'): raise RuntimeError('Claude authentication required: claude auth login')
-        run([config['codex_path'],'login','status'])
+        if auth.get('authMethod')!='claude.ai': raise RuntimeError(f"Claude must use subscription login, not {auth.get('authMethod')}")
+        codex=run([config['codex_path'],'login','status'],env=env,with_stderr=True)
+        if 'Logged in using ChatGPT' not in codex: raise RuntimeError(f'Codex must use ChatGPT subscription login: {redact(codex).strip()}')
     if action=='stop':
         # bootout waits for launchd to stop the job. No merge or cleanup occurs.
         p=subprocess.run(['launchctl','bootout',service],capture_output=True,text=True)
         print(p.stderr.strip() or 'Scheduler stopped'); return
-    env={'PATH':os.environ.get('PATH','/usr/bin:/bin'),'HOME':str(Path.home())}
+    env=scheduler_env()
     plist=dict(Label=LABEL,ProgramArguments=[sys.executable,str(Path(__file__).resolve()),'tick']+(['--dry-run'] if dry else []),
                StartInterval=300,RunAtLoad=True,WorkingDirectory=str(ROOT),EnvironmentVariables=env,
                StandardOutPath=str(STATE/'scheduler.log'),StandardErrorPath=str(STATE/'scheduler-error.log'))

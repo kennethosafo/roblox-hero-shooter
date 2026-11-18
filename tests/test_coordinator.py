@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -51,12 +52,23 @@ class CoordinatorTests(unittest.TestCase):
         t=self.task(); work=self.root/'work'; work.mkdir(); (work/'docs').symlink_to(self.root,target_is_directory=True)
         with self.assertRaises(ValueError):c.apply_files(work,t,{'summary':'x','files':[{'path':'docs/test.md','content':'no'}]})
     def test_budget_and_calls_persist(self):
-        config=dict(c.DEFAULT,accept_codex_estimated_budget=True,daily_call_limit=1)
+        config=dict(c.DEFAULT,accept_codex_estimated_budget=True,daily_call_limit=1,
+                    daily_budget_usd=1,claude_call_budget_usd=.5,codex_call_reservation_usd=.5)
         c.reserve(config,'claude')
         with self.assertRaises(RuntimeError):c.reserve(config,'codex')
         self.assertEqual(c.read(c.STATE/'usage.json')['calls'],1)
     def test_budget_consent_required(self):
         with self.assertRaises(RuntimeError):c.reserve(c.DEFAULT,'codex')
+    def test_zero_spend_defaults_block_even_with_budget_acknowledged(self):
+        config=dict(c.DEFAULT,enabled=True,accept_codex_estimated_budget=True)
+        for role in ('claude','codex'):
+            with self.assertRaises(RuntimeError):c.reserve(config,role)
+        self.assertFalse((c.STATE/'usage.json').exists())
+    def test_no_model_process_when_zero_spend(self):
+        t=self.task(dry=False)
+        config=dict(c.DEFAULT,enabled=True,accept_codex_estimated_budget=True)
+        with patch.object(c,'run',side_effect=AssertionError('model process must not start')):
+            with self.assertRaises(RuntimeError):c.call_agent(config,t,'claude','test',self.root)
     def test_timeout(self):
         with self.assertRaises(subprocess.TimeoutExpired):c.run(['/bin/sleep','2'],timeout=.05)
     def test_scheduler_interval_and_dry_run(self):
@@ -68,6 +80,90 @@ class CoordinatorTests(unittest.TestCase):
         self.assertTrue(plist['RunAtLoad'])
         self.assertEqual(plist['ProgramArguments'][-1],'--dry-run')
         self.assertEqual(external.call_args.args[0][1],'bootstrap')
+    def test_scheduler_env_has_keychain_identity_and_no_paid_auth(self):
+        # Regression: launchd env lacked USER, so Claude's Keychain-stored
+        # subscription login was invisible and auth status said loggedIn=false.
+        import os,plistlib,pwd
+        user=pwd.getpwuid(os.getuid()).pw_name
+        leaked={name:'should-not-pass' for name in c.PAID_AUTH_VARS}
+        with patch.dict(os.environ,leaked),patch.dict(os.environ,{'USER':'someone-else'}),patch.object(c,'run',return_value=''):
+            env=c.scheduler_env(); c.scheduler('start',True)
+        plist_env=plistlib.loads((c.STATE/'scheduler.plist').read_bytes())['EnvironmentVariables']
+        for e in (env,plist_env):
+            self.assertEqual(e['USER'],user); self.assertEqual(e['LOGNAME'],user); self.assertIn('HOME',e)
+            for name in c.PAID_AUTH_VARS: self.assertNotIn(name,e)
+    def test_claude_call_uses_scheduler_env(self):
+        import os
+        t=self.task(dry=False)
+        config=dict(c.DEFAULT,enabled=True,accept_codex_estimated_budget=True,daily_call_limit=1,daily_budget_usd=1,claude_call_budget_usd=.5)
+        (c.STATE/'logs').mkdir(exist_ok=True)
+        reply=json.dumps({'is_error':False,'structured_output':{'summary':'x','files':[]}})
+        with patch.dict(os.environ,{'ANTHROPIC_API_KEY':'should-not-pass'}),patch.object(c,'run',return_value=reply) as external:
+            c.call_agent(config,t,'claude','test',self.root)
+        env=external.call_args.kwargs['env']
+        self.assertEqual(env,c.scheduler_env()); self.assertNotIn('ANTHROPIC_API_KEY',env)
+    def test_live_start_checks_subscription_auth_in_scheduler_env(self):
+        config=dict(c.read(c.STATE/'config.json'),enabled=True,accept_codex_estimated_budget=True,claude_path='fake-claude',gh_path='fake-gh',codex_path='fake-codex')
+        c.write(c.STATE/'config.json',config); calls=[]
+        def external(args,**kwargs):
+            calls.append((args,kwargs))
+            if args[0]=='fake-claude': return json.dumps({'loggedIn':True,'authMethod':'api_key'})
+            return ''
+        with patch.object(c,'run',side_effect=external):
+            with self.assertRaisesRegex(RuntimeError,'subscription'):c.scheduler('start',False)
+        claude=[k for a,k in calls if a[0]=='fake-claude'][0]
+        self.assertEqual(claude['env'],c.scheduler_env())
+        self.assertFalse(any(a[1]=='bootstrap' for a,_ in calls))
+    @unittest.skipUnless(shutil.which('claude'),'Claude CLI not installed')
+    def test_real_claude_subscription_auth_in_scheduler_env(self):
+        # Local check: auth status reads stored login only (no inference/usage).
+        out=subprocess.run([shutil.which('claude'),'auth','status'],env=c.scheduler_env(),capture_output=True,text=True,timeout=30)
+        auth=json.loads(out.stdout)
+        self.assertTrue(auth.get('loggedIn'),'Claude CLI not logged in under scheduler env')
+        self.assertEqual(auth.get('authMethod'),'claude.ai')
+    def test_failed_command_keeps_redacted_stdout(self):
+        secret='sk-ant-api03-'+'x'*40
+        script=f'echo \'{{"subtype":"error_max_budget_usd","token":"{secret}"}}\'; echo "auth ghp_{"y"*36}" >&2; exit 1'
+        with self.assertRaises(c.CommandError) as caught: c.run(['/bin/sh','-c',script])
+        message=str(caught.exception)
+        self.assertIn('error_max_budget_usd',message); self.assertIn('<redacted>',message)
+        self.assertNotIn(secret,message); self.assertNotIn('y'*36,message)
+    def test_failed_claude_call_reports_reason_and_keeps_log(self):
+        t=self.task(dry=False)
+        config=dict(c.DEFAULT,enabled=True,accept_codex_estimated_budget=True,daily_call_limit=1,daily_budget_usd=1,claude_call_budget_usd=.5)
+        (c.STATE/'logs').mkdir(exist_ok=True)
+        stdout=json.dumps({'type':'result','subtype':'error_max_budget_usd','is_error':True,'errors':['Reached maximum budget'],'session':'Bearer abcdefghijklmnop'})
+        with patch.object(c,'run',side_effect=c.CommandError('claude',1,stdout,'')):
+            with self.assertRaisesRegex(RuntimeError,'error_max_budget_usd.*Reached maximum budget'):c.call_agent(config,t,'claude','test',self.root)
+        log=(c.STATE/'logs/test-00-claude.log').read_text()
+        self.assertIn('error_max_budget_usd',log); self.assertNotIn('abcdefghijklmnop',log)
+    def test_codex_call_uses_scheduler_env(self):
+        import os
+        t=self.task(dry=False)
+        config=dict(c.DEFAULT,enabled=True,accept_codex_estimated_budget=True,daily_call_limit=1,daily_budget_usd=1,codex_call_reservation_usd=.5,codex_path='fake-codex')
+        (c.STATE/'logs').mkdir(exist_ok=True); c.write(c.STATE/'logs/test-00-codex.result.json',{'verdict':'pass','feedback':'ok'})
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'should-not-pass','CODEX_API_KEY':'should-not-pass'}),patch.object(c,'run',return_value='') as external:
+            c.call_agent(config,t,'codex','test',self.root)
+        env=external.call_args.kwargs['env']
+        self.assertEqual(env,c.scheduler_env()); self.assertNotIn('OPENAI_API_KEY',env); self.assertNotIn('CODEX_API_KEY',env)
+    def test_live_start_requires_codex_chatgpt_login(self):
+        config=dict(c.read(c.STATE/'config.json'),enabled=True,accept_codex_estimated_budget=True,claude_path='fake-claude',gh_path='fake-gh',codex_path='fake-codex')
+        c.write(c.STATE/'config.json',config); calls=[]
+        def external(args,**kwargs):
+            calls.append(args)
+            if args[0]=='fake-claude': return json.dumps({'loggedIn':True,'authMethod':'claude.ai'})
+            if args[0]=='fake-codex': return 'Logged in using an API key - sk-proj-'+'z'*30
+            return ''
+        with patch.object(c,'run',side_effect=external):
+            with self.assertRaisesRegex(RuntimeError,'ChatGPT subscription') as caught:c.scheduler('start',False)
+        self.assertNotIn('z'*30,str(caught.exception))
+        self.assertFalse(any(a[1]=='bootstrap' for a in calls))
+    def test_git_remote_uses_gh_credentials_without_prompts(self):
+        with patch.object(c,'run',return_value='') as external:
+            c.git_remote(dict(c.DEFAULT,gh_path='/opt/gh dir/gh'),['push','-u','origin','b'])
+        args=external.call_args.args[0]; env=external.call_args.kwargs['env']
+        self.assertEqual(args[:5],['git','-c','credential.helper=','-c','credential.helper=!"/opt/gh dir/gh" auth git-credential'])
+        self.assertEqual(args[5:],['push','-u','origin','b']); self.assertEqual(env['GIT_TERMINAL_PROMPT'],'0')
     def test_live_start_requires_safeguards(self):
         with patch.object(c,'run',side_effect=AssertionError('external call')):
             with self.assertRaises(RuntimeError):c.scheduler('start',False)

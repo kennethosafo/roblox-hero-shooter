@@ -1,5 +1,12 @@
 # Local Claude + Codex coordinator
 
+## Current overnight policy: no additional charges
+
+Live execution is blocked. The user prohibits API billing, paid credits, upgrades and paid overages. Defaults are now disabled with zero calls and zero dollar allowances. The earlier estimated-budget workflow below is historical and does **not** authorize enabling it. Do not raise these limits to work around this block. A subscription-only execution adapter and account-level proof that paid usage/auto-reload are disabled must be verified before unattended inference. Neither desktop subscription access nor CLI login status proves this.
+
+Claude authentication, GitHub authentication, billing verification and approval of the next roadmap milestone remain unresolved. A scheduler alone cannot resolve these. No subscription reset timestamp has been verified; do not guess a cooldown or continuously retry inference. Stop on this verification failure. Rate-limit pause/resume is not implemented in the current coordinator; it requires verified provider signals and tests before activation.
+
+
 A serial file queue checked by a macOS launchd user agent every 300 seconds while logged in and awake. Claude proposes documentation changes; the coordinator applies them in a task-specific Git branch/worktree. Codex reviews the exact committed diff. Feedback is automatically included in Claude's next attempt. A draft PR and review comments expose progress. There is no merge command or automatic PR approval.
 
 ## Current authorization
@@ -36,7 +43,7 @@ Edit `.coordinator/config.json`:
 
 - Set `enabled` to `true`.
 - Read the budget limitations below, then set `accept_codex_estimated_budget` to `true`.
-- Choose your call/runtime/budget limits. Defaults: three review cycles (hard maximum), 180 seconds per AI invocation, 1200 cumulative AI seconds per task, 12 calls/day, $6/day reserved allowance, $0.50 per Claude call, $0.50 reserved per Codex review.
+- Choose your call/runtime/budget limits. Defaults: three review cycles (hard maximum), 180 seconds per AI invocation, 1200 cumulative AI seconds per task, zero live calls and zero dollar allowances. The earlier 12-call/$6 reservation example is superseded by the no-additional-charges policy.
 - CLI paths were resolved during init. Update them if installations move. `base_branch` defaults to `main`.
 
 Then assign a bounded task:
