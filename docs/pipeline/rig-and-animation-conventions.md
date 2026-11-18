@@ -2,121 +2,159 @@
 
 Status: **PROPOSAL, PENDING USER APPROVAL.** Nothing in this document is an approved decision. It exists so the user can review and approve (or redirect) the conventions before any Blender rigging work begins, per `MASTER_PLAN.md` pipeline step 2. No ability numbers, timings, or final art changes are implied here.
 
-Scope: establishes a single shared "master humanoid rig" definition intended to be reused across all human-form heroes (Vanguard, Tracker, Miasma, Bastion, Pulse, Echo, Rift), with Miasma as the first vertical slice per `DECISIONS.md`. Vector is called out separately because it is a robot and likely needs a distinct skeleton (see Dependencies below).
+Scope: establishes a single shared "master humanoid rig" definition intended to be reused across all human-form heroes (Vanguard, Tracker, Miasma, Bastion, Pulse, Echo, Rift), with Miasma as the first vertical slice per `DECISIONS.md`. Vector is called out separately because it is a robot and likely needs a distinct skeleton (see Section 1).
 
 ---
 
-## 1. Open blocking dependencies
+## 1. Scope boundary and open dependencies
 
-These must be resolved before this document can move from proposal to approved convention:
+This document's conventions — terminology, naming, rest-pose/scale methodology, attachment vocabulary, clip naming — are drafted camera-agnostically and can be reviewed/approved on their own. Per `COLLABORATION.md` ("decide camera and rig requirements before authorizing dependent asset production; camera-agnostic proposals may continue"), the distinction is:
 
-1. **Camera model (first-person vs third-person vs hybrid)** — unresolved per `MASTER_PLAN.md` Open Decisions. This affects:
-   - Whether a first-person arms/weapon rig variant is needed in addition to the third-person body rig.
-   - How much head/neck/spine articulation and look-IK fidelity is required (hybrid and third-person need more readable head aim than a pure first-person game would).
-   - Whether the root motion policy (Section 5) needs to stay strictly in sync with a first-person camera offset.
-2. **Vector's skeleton** — Vector is a mobility-scout robot, not a standard human proportioned hero. It likely cannot share the master humanoid rig's bone count/proportions directly. Options to resolve later: (a) a divergent robot skeleton with its own convention doc, or (b) a "stretched/relinked" variant of the master rig if Vector's final design keeps roughly humanoid proportions with robotic accessory pieces. This document assumes Vector is **out of scope** until the user approves Vector's final silhouette.
-3. **Final hero proportions** — this proposal assumes "chunky, readable, stylized" proportions consistent with `references/character-lineup.png`, but exact per-hero sizing (e.g., Bastion's bulk vs Rift's leanness) is not yet modeled. The master rig must tolerate moderate proportion variance (height, limb thickness) without breaking shared animations — see Section 4 (scale) and Section 7 (retargeting notes).
+- **Not blocked:** approving this document's conventions in the abstract.
+- **Blocked until the camera decision (first-person vs third-person vs hybrid) is made:** actually building the rig and any dependent asset production (Section 9's locomotion set, Miasma's modeling/rigging pass). The camera model determines whether a separate first-person arms/weapon rig variant is needed, how much head/neck/spine articulation and look-IK fidelity the body rig requires, and whether a camera-coupled visual effect (Section 6) needs to be designed alongside the body rig. There is no camera-agnostic version of "build the final rig" — only of "agree on naming/pose/attachment conventions."
+
+Other open dependencies:
+
+1. **Vector's skeleton** — Vector is a mobility-scout robot, not standard human proportions. It likely cannot share the master humanoid rig's bone count/proportions directly. Options to resolve later: (a) a divergent robot skeleton with its own convention doc, or (b) a "stretched/relinked" variant of the master rig if Vector's final design keeps roughly humanoid proportions with robotic accessory pieces. Vector is **out of scope** until the user approves Vector's final silhouette.
+2. **Final hero proportions** — this proposal assumes "chunky, readable, stylized" proportions consistent with `references/character-lineup.png`, but exact per-hero sizing (e.g., Bastion's bulk vs Rift's leanness) is not yet modeled. See Section 5 for how proportion variance should be validated rather than assumed.
 
 ---
 
-## 2. Rig approach options
+## 2. Terminology (to avoid conflating distinct Roblox concepts)
 
-### Option A — Roblox R15-compatible skinned rig
-Build the master rig on Roblox's stock R15 bone hierarchy (`HumanoidRootPart`, `LowerTorso`, `UpperTorso`, `Head`, `LeftUpperArm`/`LeftLowerArm`/`LeftHand`, `RightUpperArm`/.../`RightHand`, `LeftUpperLeg`/`LeftLowerLeg`/`LeftFoot`, `RightUpperLeg`/.../`RightFoot`, plus optional `Neck`/accessory attachments), using Motor6D joints and Roblox's native Animation Editor/KeyframeSequence pipeline.
+- **R15 body parts**: the `BasePart` instances in Roblox's stock humanoid hierarchy (`HumanoidRootPart`, `LowerTorso`, `UpperTorso`, `Head`, arm/leg segments). These are rigid pieces, not a deforming skin.
+- **Motor6D joints**: rigid joint objects that connect two `BasePart`s (e.g., connecting `UpperTorso` to `LeftUpperArm`) and are rotated by `Animator`/`Humanoid` playback. Used by both R15 and traditional custom "Motor6D rigs." A Motor6D joint does not deform a mesh — it rotates one rigid part relative to another.
+- **Deforming/skinning bones**: `Bone` instances arranged in a bone hierarchy that drive smooth vertex deformation of a `SkinnedMeshPart` (or mesh region), independent of `BasePart` segmentation and independent of Motor6D. Roblox Studio supports importing a skinned mesh with its bone hierarchy and animating those bones directly with the standard `Animator`/`KeyframeSequence` pipeline — this does **not** require Motor6D joints and does **not** require a custom Luau retargeting layer to play back. A custom-named bone hierarchy is a first-class, natively supported Roblox rig type, not an unsupported format that needs conversion.
 
-**Pros**
-- Directly compatible with Roblox's built-in `Animator`, `Humanoid`, default R15 animation retargeting (walk/run/jump/fall placeholders can be swapped in immediately).
-- Avoids building a custom import/retarget pipeline in Luau; animations authored in Blender and exported as R15 KeyframeSequences load with minimal glue code.
-- Well-documented community tooling (Blender-to-Roblox R15 exporters, Moon Animator compatibility) reduces pipeline risk for a small team.
-- Deformation (skinning) can still be custom per-part mesh as long as joint pivots match R15 conventions — compatible with stylized, chunky proportions.
+A custom skeleton (arbitrary bone names/count) only needs a custom retargeting/translation layer if it must also drive, or be driven by, an R15/Motor6D rig (a hybrid). If a hero is built purely as a Bone-driven `SkinnedMeshPart` from authoring through in-game playback, no retargeter is required.
 
-**Cons**
-- R15's 15-part rigid hierarchy is not a true smooth-skinned deformable mesh; it's segmented rigid parts connected by joints, which limits cloth-like or heavy muscle deformation at joints (acceptable for a stylized low-poly-ish look, but worth confirming against the reference image's smoothness).
-- Less flexible for non-standard anatomy (e.g., larger shoulder pauldrons, bulky tanks) without extra accessory parts/attachments layered on top.
-- Some stylization work (e.g., exaggerated proportions, extra bend joints) requires extending R15 with extra accessory rigging rather than true additional bones.
+---
 
-### Option B — Custom skeleton with retargeting layer
-Build the master rig as a fully custom Blender armature (arbitrary bone count/naming, true skinned mesh deformation, extra joints such as spine3, clavicles, bend-correction bones), then write a retargeting step (Blender export script + Luau/Studio import tooling) that maps the custom skeleton onto Roblox's animation/rig system (either driving an R15 rig via bone-to-Motor6D mapping, or using a fully custom `Motor6D` rig with non-standard part names).
+## 3. Rig approach options
+
+### Option A — R15 BaseParts + Motor6D (rigid segmented rig)
+Build the master rig on Roblox's stock R15 `BasePart` hierarchy, connected by Motor6D joints, using Roblox's native Animation Editor / `KeyframeSequence` pipeline. Each rigid part can carry its own mesh (including its own small internal bones for part-local detail), but the body only bends at the fifteen rigid joints — there is no smooth cross-joint deformation.
 
 **Pros**
-- Full creative and technical control over deformation quality, proportions, and extra joints needed for stylized chunky anatomy or Vector's eventual robot skeleton.
-- One skeleton definition can better accommodate per-hero proportion variance (tall/short, bulky/lean) via consistent bone naming even if part dimensions differ.
-- Decouples "how the animation was authored" from "Roblox's native rig assumptions," useful if we later want smoother skinned meshes instead of rigid R15 parts.
+- Directly compatible with Roblox's built-in `Animator`, `Humanoid`, and default R15 placeholder animations.
+- Avoids building any custom import/animation-playback pipeline; animations authored in Blender and exported as R15 `KeyframeSequence`s load with minimal glue code.
+- Mature, well-documented community tooling (Blender-to-Roblox R15 exporters, Moon Animator) reduces pipeline risk for a small team.
+- Segmented rigid joints are a reasonable fit for a stylized, chunky look (acceptable visual pinching at joints is common in this style), pending the deformation check in Section 5.
 
 **Cons**
-- Requires building and maintaining a custom export/import/retarget pipeline (Blender script + Studio-side rig builder) before any animation work is usable in-game — meaningfully more upfront engineering risk and time than Option A.
-- Native Roblox Animation Editor and most community Roblox animation tooling assume R15/R6 conventions, so tooling compatibility drops.
-- Harder to verify quickly in Studio; more custom code paths to debug during the Phase 1 vertical slice.
+- No smooth skin deformation across joints — only rigid rotation at fixed pivots. Larger shoulder pauldrons, bulky tanks, or soft-body-looking silhouettes need extra accessory parts layered on, not true deformation.
+- Extending beyond fifteen standard joints (extra spine bend, clavicle roll) is not supported without non-standard accessory rigging.
+
+### Option B — Custom skeleton with native Bone-driven skinning
+Build a fully custom Blender armature (arbitrary bone count/naming, true smooth-skinned mesh deformation, extra joints such as spine segments, clavicles, bend-correction bones), export the skinned mesh with its bone hierarchy, and import it into Studio as one or more `SkinnedMeshPart`s with their `Bone` hierarchy. Animate directly with Roblox's standard `Animator`/`KeyframeSequence` pipeline targeting bones — no Motor6D, and no custom Luau retargeter required for basic playback.
+
+**Pros**
+- Smooth, continuous deformation at joints; full control over bone count and placement for stylized anatomy, non-uniform proportions, or eventual robot (Vector) needs.
+- No fixed fifteen-joint ceiling; can add bend-correction or extra spine bones where the art needs them.
+
+**Cons**
+- The Blender→Roblox skinned-mesh export/import workflow is less mature and far less documented in the Roblox community than the R15 Motor6D workflow (fewer tutorials, fewer tested exporters, open questions around skinning-method compatibility such as linear vs dual-quaternion blending surviving export).
+- Native Roblox Animation Editor and most community animation tooling assume R15/Motor6D conventions, so tooling support drops for a from-scratch bone rig.
+- Multi-part/multi-SkinnedMeshPart performance at scale (many heroes, many bones) has not been profiled.
+- More upfront validation needed before any animation work is usable in-game, even though no custom retargeter code is strictly required.
 
 ### Recommendation (non-binding, pending approval)
-Given Phase 1 is explicitly a proof-of-concept vertical slice (Miasma) under time/tooling constraints, and per `MASTER_PLAN.md` quality gates emphasizing "successful Roblox import" and "no blocking script errors" early, **Option A (R15-compatible skinned rig) is the lower-risk starting point**, with the master rig's bone naming (Section 3) and attachment convention (Section 6) designed so a future migration to Option B (if smoother deformation is later required, e.g., for Vector or higher-fidelity capes/cloth) does not require renaming or re-authoring existing animation clips. This is a recommendation only — the user should confirm before any rig is built.
+Given Phase 1 is explicitly a proof-of-concept vertical slice (Miasma) under time/tooling constraints, and `MASTER_PLAN.md`'s quality gates emphasize "successful Roblox import" and "no blocking script errors" early, **Option A is the lower-risk starting point**. This is a recommendation only.
+
+If Option A is approved now and a hero or feature later needs Option B's deformation quality (e.g., Vector, or higher-fidelity cloth), that migration should be treated as a reauthoring pass with its own validation, not an automatic conversion: Options A and B differ in hierarchy, joint/bone orientation conventions, and bind-pose transforms, so matching segment names across the two systems (Section 4) reduces translation friction but does not guarantee that existing animation data maps 1:1 or ports without re-timing/re-posing work.
 
 ---
 
-## 3. Recommended bone / part naming
+## 4. Hierarchy and naming
 
-To stay interoperable with Roblox's native R15 system (Option A) while keeping names predictable for any future custom retarget (Option B), propose reusing R15's canonical part names exactly, with no renaming:
-
+### Option A: BaseParts and Motor6D joint names (proposed, pending validation against the actual default R15 rig in Studio)
 ```
 HumanoidRootPart
-LowerTorso
-UpperTorso
-Head
-LeftUpperArm, LeftLowerArm, LeftHand
-RightUpperArm, RightLowerArm, RightHand
-LeftUpperLeg, LeftLowerLeg, LeftFoot
-RightUpperLeg, RightLowerLeg, RightFoot
+└─ LowerTorso            (joint "Root")
+   └─ UpperTorso          (joint "Waist")
+      ├─ Head              (joint "Neck")
+      ├─ LeftUpperArm       (joint "LeftShoulder")
+      │  └─ LeftLowerArm     (joint "LeftElbow")
+      │     └─ LeftHand       (joint "LeftWrist")
+      ├─ RightUpperArm      (joint "RightShoulder")
+      │  └─ RightLowerArm    (joint "RightElbow")
+      │     └─ RightHand      (joint "RightWrist")
+      ├─ LeftUpperLeg       (joint "LeftHip")
+      │  └─ LeftLowerLeg      (joint "LeftKnee")
+      │     └─ LeftFoot         (joint "LeftAnkle")
+      └─ RightUpperLeg      (joint "RightHip")
+         └─ RightLowerLeg     (joint "RightKnee")
+            └─ RightFoot         (joint "RightAnkle")
 ```
+Part names reuse R15's canonical names exactly. Joint names are the proposed Motor6D object names; both must be confirmed against an actual R15 rig instance pulled from Studio before being treated as final (see Section 5 — no values here are asserted as verified facts).
 
-Attachments (see Section 6) should use Roblox's existing R15 attachment naming where one already exists (e.g., `RightGripAttachment`, `NeckRigAttachment`, `WaistFrontAttachment`, `BodyFrontAttachment`, `BodyBackAttachment`), and new project-specific attachments should follow the pattern `<Part><Purpose>Attachment` (e.g., `HeadMaskAttachment`, `UpperTorsoTankAttachment`) to avoid colliding with Roblox-reserved names.
+### Option B: Bone hierarchy (proposed, distinct from the above)
+If Option B is approved, propose a bone hierarchy that mirrors the same body segments but is explicitly a different kind of object (bones, not parts, not joints):
+```
+Root
+└─ Pelvis
+   └─ Spine1 → Spine2 → Chest
+      ├─ Neck → Head
+      ├─ Clavicle_L → UpperArm_L → Forearm_L → Hand_L
+      ├─ Clavicle_R → UpperArm_R → Forearm_R → Hand_R
+      ├─ Thigh_L → Shin_L → Foot_L
+      └─ Thigh_R → Shin_R → Foot_R
+```
+Note the extra `Spine1/Spine2/Chest` and `Clavicle_L/R` bones that Option A's fifteen-part hierarchy does not have — this is one of Option B's deformation advantages, not something that can be 1:1 mapped back onto Option A.
 
-If the user later approves Option B, propose keeping the same part/segment names as bone names in the custom armature (rather than inventing a parallel Blender-only naming scheme), so exported KeyframeSequence data can be mapped 1:1 without a translation table.
-
----
-
-## 4. Rest pose and scale
-
-Proposed conventions (pending approval):
-
-- **Rest pose:** Roblox's standard R15 "T-pose-adjacent" bind pose (arms at roughly 45° from the body, not a full horizontal T-pose) — this is what Roblox's default R15 rig and most community export tooling assume, and keeps compatibility with stock animation retargeting if needed as a fallback.
-- **Scale:** Use Roblox's default R15 proportions (~5 "studs" tall for an average adult rig) as the baseline grid, then apply each hero's stylized proportion multipliers (bulkier for Bastion, leaner for Rift, etc.) as uniform or near-uniform scaling on top of that baseline, rather than redefining the base rig's stud scale per hero. This keeps joint pivot ratios consistent so shared animation clips don't need per-hero retiming.
-- Exact per-hero height/bulk multipliers are not decided and depend on final character model sheets (Phase 1 step 1 in `MASTER_PLAN.md`); this section only proposes the method of scaling, not specific numbers.
-
----
-
-## 5. Root motion policy
-
-Two sub-questions, both open:
-
-1. **Root motion source:** Should locomotion clips (walk, sprint, slide, mantle) carry baked root translation in the animation itself ("root motion" authored in Blender), or should all translation stay driven purely by the server-authoritative movement controller (per `MASTER_PLAN.md` architecture goals: "shared modular movement controller... server authority") with animations played in-place and only visually blended?
-
-   **Proposed default:** In-place animation with server/controller-driven translation, since `MASTER_PLAN.md` explicitly requires server-authoritative movement and client prediction; baked root motion risks desyncing from server-corrected positions and complicates anti-exploit validation. Baked root motion would only be considered for non-networked, cosmetic-only moments (e.g., emotes) if ever added.
-
-2. **Root part behavior:** `HumanoidRootPart` (Option A) stays kinematically driven by the movement controller every frame; animation clips should not key `HumanoidRootPart`'s CFrame directly, only the body parts beneath it, to avoid conflicting authority over position.
-
-This policy should be re-confirmed once the camera decision (first/third/hybrid) is resolved, since first-person games sometimes want subtle camera-coupled root bob that a pure "no root motion" policy would need to special-case.
+**Compatibility caveat:** reusing analogous names between Option A and Option B (or renaming Option B's bones to match Option A's part names) only reduces translation friction when authoring. It does not by itself guarantee that an animation clip plays correctly across the two systems. Compatibility additionally depends on hierarchy depth/parenting order, joint or bone local-axis orientation conventions, bind-pose transforms, and proportions matching between the source and target rig. Any future migration between options should be budgeted as a reauthoring/retiming pass with visual validation, not assumed to be automatic.
 
 ---
 
-## 6. Attachment points for modular gear
+## 5. Rest pose, reference rig, scale, and required validation
 
-Miasma's design requires a modular respirator mask and chemical tanks (`MASTER_PLAN.md` asset pipeline step 3); other heroes will need comparable modular attachment slots (Pulse's medic drone, Echo's holographic emitters, Bastion's shield hardware, etc.), so the master rig should define a small reusable set of attachment points rather than one-off bolt-ons per hero:
+No specific rest-pose angle or stud height is asserted here as a known fact; the following is a proposed *process* for arriving at and validating those numbers, not the numbers themselves.
 
-| Attachment name | Part | Proposed purpose |
+- **Reference rig:** before finalizing any bind-pose angle or height number, pull an actual default R15 rig from Studio's Rig Builder as the ground-truth reference and measure it directly (joint positions, default pose, default height in studs). Do not carry forward assumed figures from outside documentation.
+- **Proposed bind pose for Blender authoring:** a relaxed near-A-pose (arms lowered close to the body with a small abduction angle) rather than a full horizontal T-pose, because it is closer to common default-rig conventions and reduces shoulder-deformation artifacts at rest — but the exact angle is **pending validation** against the reference rig pulled above, not a stated standard.
+- **Axis orientation:** propose Blender's Z-up / -Y-forward authoring space, converted on export to Roblox's Y-up / -Z-forward convention via a documented, scripted step (not manual per-asset correction). For Option B in particular, per-bone local-axis orientation must be verified to survive export/import, since axis errors there cause visible skew that rigid Motor6D joints would mask but skinned bones will not.
+- **Blender-to-stud conversion:** propose a single documented unit-scale constant inside the Blender export script (e.g., "1 Blender meter = N studs"), rather than relying on default FBX/OBJ unit assumptions. The exact value of N is **pending** a validation import of a known-dimension reference block into Studio to confirm a correct round-trip, not decided here.
+- **Height vs. bulk:** uniform scaling of one base rig cannot independently satisfy both a hero's target height and target bulk (girth, limb thickness, clearance for mask/tank gear) — those are two different proportion axes. Propose per-hero non-uniform scaling (independent axis or per-bone scale adjustments) plus manual proportion sculpting, rather than deriving a hero's full proportions from a single scale multiplier.
+- **Required validation gates before any hero's rig is considered final** (none performed yet — these are proposed pipeline checks, not completed results):
+  1. Deformation check across a representative range of poses (arm raise, crouch, slide extremes) for visible pinching/stretching at joints.
+  2. Foot-contact/ground-plane check so feet neither clip through nor float above the floor across the proportion range used for different heroes.
+  3. Gear-clearance check so modular attachments (mask, tanks, and future hero-specific gear) don't interpenetrate the body mesh across that same proportion range.
+
+---
+
+## 6. Root motion and the movement/animation boundary
+
+Proposed animation-authoring convention only — this section does not decide movement architecture:
+
+- Locomotion clips (`loco_walk_*`, `loco_sprint_*`, `loco_crouch_*`, `loco_slide`, `loco_mantle`) are authored **in-place**, with no baked root translation. The intent is that whatever displacement the player sees is controlled by the movement system, not baked into the clip, so animation and server-authoritative movement don't fight over position.
+- This is an authoring convention, not an implementation decision. Whether `HumanoidRootPart` is moved kinematically every frame, through Roblox's `Humanoid`/`CharacterController`, through physics-based movement, or some other mechanism — and how client prediction and server reconciliation are structured — are movement-architecture decisions that belong to the Phase 2 movement controller design, not to this rig/animation document.
+- **Mantle is a visual presentation only.** The mantle clip must not be able to move the character and must not be treated as authorization for a mantle action. The movement/ability system remains solely responsible for validating whether a mantle is legal (reachable surface, cooldown, etc.) and for performing any resulting displacement; the animation plays to match the already-validated outcome, never the reverse.
+- **Camera bob is a separate concern.** If a later camera decision wants subtle footstep-synced camera motion (e.g., first-person view bob), that should be implemented as a separate client-side visual camera effect layered on top of the animation/movement system — not as root motion baked into a locomotion clip, and not as anything that moves the character's actual simulated position.
+
+---
+
+## 7. Attachment points for modular gear
+
+Miasma's design requires a modular respirator mask and chemical tanks (`MASTER_PLAN.md` asset pipeline step 3); other heroes will need comparable modular attachment slots, so the master rig should define a small reusable set of attachment points rather than one-off bolt-ons per hero.
+
+**General orientation convention:** unless noted otherwise, an attachment's local forward (+Z) points away from the body surface along the outward normal at that location, and local up (+Y) follows the parent part's up axis — so a modular gear mesh can be authored once with a consistent default facing and reused across attachment points of the same type. For paired Left/Right attachments, the Right-side orientation is the mirror of the Left-side orientation across the character's local X axis, rather than independently authored, so a single canister/gauntlet mesh can be reused on both sides without a separate mirrored model.
+
+| Attachment name | Parent part | Purpose |
 |---|---|---|
 | `HeadMaskAttachment` | `Head` | Respirator/mask pieces (Miasma), goggles, visors |
 | `HeadGearTopAttachment` | `Head` | Helmets, hats, antennae |
-| `UpperTorsoTankAttachment` (x2, Left/Right or Back) | `UpperTorso` | Miasma's chemical canisters; also usable for Pulse's drone pack, Bastion's shield generator |
-| `UpperTorsoFrontAttachment` / `UpperTorsoBackAttachment` | `UpperTorso` | Chest rigs, capes, back-mounted gear |
+| `BackTankLeftAttachment` | `UpperTorso` | Left chemical canister (Miasma); also reusable for Pulse's drone pack or Bastion's shield generator mount |
+| `BackTankRightAttachment` | `UpperTorso` | Right chemical canister (Miasma); mirrors `BackTankLeftAttachment` per the general orientation convention above |
+| `UpperTorsoFrontAttachment` / `UpperTorsoBackAttachment` | `UpperTorso` | Chest rigs, capes, other back-mounted gear |
 | `WaistAttachment` (reuse R15 `WaistFrontAttachment`/`WaistBackAttachment`) | `LowerTorso` | Belts, pouches, holsters |
 | `LeftGripAttachment` / `RightGripAttachment` (reuse R15 names) | `LeftHand` / `RightHand` | Held weapons/tools |
 | `LeftForearmAttachment` / `RightForearmAttachment` | `LeftLowerArm` / `RightLowerArm` | Bracers, gauntlet gadgets (e.g., Vector's or Tracker's gear) |
 
-Exact per-hero gear-to-attachment mapping is not decided; this table only proposes a shared vocabulary of slots so modular accessory meshes can be authored once per slot type and reused/adjusted across heroes, consistent with `MASTER_PLAN.md`'s "modular mask, canisters and clothing" goal for Miasma and the broader shared-pipeline goal for Phase 4.
+Exact per-hero gear-to-attachment mapping is not decided; this table only proposes a shared vocabulary of slots so modular accessory meshes can be authored once per slot type and adjusted across heroes, consistent with `MASTER_PLAN.md`'s "modular mask, canisters and clothing" goal for Miasma.
 
 ---
 
-## 7. Animation clip naming
+## 8. Animation clip naming
 
 Proposed naming scheme: `loco_<clipname>` for shared locomotion, `ability_<hero>_<abilityslot>_<clipname>` for hero-specific ability animations, `combat_<clipname>` for shared weapon-handling animations (fire, reload, equip), e.g.:
 
@@ -140,12 +178,12 @@ This keeps shared locomotion/combat clips hero-agnostic and reusable, while uniq
 
 ---
 
-## 8. Shared locomotion set (first pass)
+## 9. Shared locomotion set (first pass)
 
 Minimum shared clip list proposed for the vertical slice and later reuse, per `MASTER_PLAN.md` pipeline step 4 ("shared locomotion animation set"):
 
 - `loco_idle`
-- `loco_walk_forward` (and strafe/back variants if needed once movement controller is built in Phase 2)
+- `loco_walk_forward` (and strafe/back variants if needed once the movement controller is built in Phase 2)
 - `loco_sprint_forward`
 - `loco_crouch_idle`
 - `loco_crouch_walk`
@@ -153,17 +191,23 @@ Minimum shared clip list proposed for the vertical slice and later reuse, per `M
 - `loco_jump_start`, `loco_jump_fall`, `loco_jump_land`
 - `loco_mantle`
 
-Whether strafe/backward walk variants are separate clips or driven by a blend space is an animation-graph decision for Phase 2 ("core movement vertical slice") and is not resolved here. This list is a starting proposal; exact count and blending strategy should be revisited once real movement-feel testing begins per `MASTER_PLAN.md` Gameplay Pillar 1.
+Whether strafe/backward walk variants are separate clips or driven by a blend space is an animation-graph decision for Phase 2 and is not resolved here. One clarification: a blend space is a runtime technique that smoothly combines multiple already-authored source clips (e.g., walk-forward, left-strafe, right-strafe, walk-back) based on input direction — it does not remove the need to author that directional source data. If only `loco_walk_forward` is produced for the vertical slice, a strafe/backward blend space is not usable until the corresponding directional clips exist; that authoring scope is still open and should be decided before assuming a blend space solves it for free. This list is a starting proposal and should be revisited once real movement-feel testing begins per `MASTER_PLAN.md` Gameplay Pillar 1.
 
 ---
 
-## 9. Open questions for the user
+## 10. Originality requirement
 
-1. Approve or redirect the rig approach: Option A (R15-compatible) as recommended, Option B (custom + retarget), or a hybrid not described here?
-2. Should the camera decision (first/third/hybrid) be resolved before or in parallel with building the master rig? This document assumes the rig can be built in a camera-agnostic way, but first-person arm rigs (if needed) are not scoped here.
+All rig poses, bind-pose silhouette, animation timing/curves, and gear attachment arrangement produced under this convention — for Miasma and every subsequent hero — must be independently originated for this project. No Apex Legends rig, animation timing, pose reference, or gear placement should be used, traced, or copied as source material during modeling, rigging, or animation work. This document is text-only and does not itself contain any visual asset, so visual originality cannot be assessed here; it must be verified against `references/character-lineup.png` and the project's own original design decisions once actual meshes/rigs/animations are produced.
+
+---
+
+## 11. Open questions for the user
+
+1. Approve or redirect the rig approach: Option A (R15 BaseParts + Motor6D, as recommended), Option B (custom Bone-driven skinning), or a hybrid not described here?
+2. Confirm the scope boundary in Section 1: this document's conventions may be approved camera-agnostically, but actual rig construction and Miasma's modeling/rigging pass wait for the camera decision (first/third/hybrid). Agreed, or should the camera decision be resolved first in all cases?
 3. Is Vector confirmed to need a fully separate robot skeleton, or might Vector's final design stay humanoid enough to reuse the master rig with heavier proportion scaling? (Blocks Vector-specific rig work; does not block Miasma.)
-4. Does the proposed attachment slot vocabulary (Section 6) cover the gear needs you anticipate for all eight heroes, or are there known gear types (e.g., Echo's holographic emitters, Rift's portal device) that need a new slot type called out now rather than discovered later?
-5. Any objection to the root motion policy default (server-driven translation, in-place animation) given the server-authoritative movement architecture in `MASTER_PLAN.md`?
-6. Any preference on strafe/backward locomotion clips vs a blend-space approach, or should that be deferred to Phase 2 as proposed?
+4. Does the proposed attachment slot vocabulary (Section 7) cover the gear needs you anticipate for all eight heroes, or are there known gear types (e.g., Echo's holographic emitters, Rift's portal device) that need a new slot type called out now rather than discovered later?
+5. Any objection to treating root motion, mantle validation ownership, and camera bob as described in Section 6 (in-place clips; movement/ability system owns displacement and mantle legality; camera bob is a separate visual effect), given that the movement architecture itself is deferred to Phase 2?
+6. Any preference on authoring strafe/backward locomotion clips now vs. deferring that scope (and any blend-space decision) to Phase 2 as proposed in Section 9?
 
 No rigging, modeling, or animation work will begin on this basis until these are resolved and the user approves this document (or an amended version).
