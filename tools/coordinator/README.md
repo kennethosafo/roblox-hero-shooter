@@ -1,18 +1,20 @@
 # Local Claude + Codex coordinator
 
-## Current overnight policy: no additional charges
+## Current overnight policy: subscription only, no additional charges
 
-Live execution is blocked. The user prohibits API billing, paid credits, upgrades and paid overages. Defaults are now disabled with zero calls and zero dollar allowances. The earlier estimated-budget workflow below is historical and does **not** authorize enabling it. Do not raise these limits to work around this block. A subscription-only execution adapter and account-level proof that paid usage/auto-reload are disabled must be verified before unattended inference. Neither desktop subscription access nor CLI login status proves this.
+The user prohibits API billing, paid credits, upgrades and paid overages. On 2026-11-18 the user confirmed Claude paid Extra Usage and ChatGPT paid credits/auto-reload are **off**, and authorized subscription-only live operation.
 
-Claude authentication, GitHub authentication, billing verification and approval of the next roadmap milestone remain unresolved. A scheduler alone cannot resolve these. No subscription reset timestamp has been verified; do not guess a cooldown or continuously retry inference. Stop on this verification failure. Rate-limit pause/resume is not implemented in the current coordinator; it requires verified provider signals and tests before activation.
-
+- **Subscription logins only.** Claude must report `authMethod: claude.ai`, Codex `Logged in using ChatGPT`. Agents run with an environment built from scratch, so `ANTHROPIC_*`, `OPENAI_API_KEY`, `CODEX_API_KEY` and alternative-provider variables can never reach them. There is no API-key fallback.
+- **Auth/billing errors halt.** Login status is checked (no inference) before each live tick. An authentication or billing/credit error writes `.coordinator/halt.json`; nothing runs until the user fixes the cause and runs `./collab resume`.
+- **Usage limits pause.** A subscription usage/rate-limit message from either agent pauses all work until the reset time the provider states (+3 min), or, if none is stated, 30 min doubling to a 5 h maximum. The same step is retried afterwards: a usage-limit failure never consumes a review cycle, and if Codex hits the limit after Claude's commit, only the review is retried.
+- **Estimated-cost fields are usage controls, not money.** `*_usd` settings and Claude's reported `total_cost_usd` are token-equivalent estimates. Subscription use is not billed per token; the caps only bound how much of the plan allowance one call or day may use. Local limits (not committed, `.coordinator/config.json`): 40 calls/day, 60 estimated units/day, 3 per Claude call (`--max-budget-usd`), 2 reserved per Codex review, 600 s per call, 3600 s per task. Checked-in defaults stay zero for fresh setups.
 
 A serial file queue checked by a macOS launchd user agent every 300 seconds while logged in and awake. Claude proposes documentation changes; the coordinator applies them in a task-specific Git branch/worktree. Codex reviews the exact committed diff. Feedback is automatically included in Claude's next attempt. A draft PR and review comments expose progress. There is no merge command or automatic PR approval.
 
 ## Current authorization
-Only explicitly allowlisted `docs/**/*.md` files may be changed. Modeling, gameplay, tools, agent instructions and arbitrary shell commands are outside this version's task interface. Claude runs with all tools disabled and returns structured file contents; this deliberately bounds unattended actions. Codex uses the read-only sandbox with network disabled, receives the exact diff and specifications, and is instructed to return review JSON without executing commands. The Python coordinator alone commits/pushes and creates/comments on PRs. Review is static: no claim of running task-specific tests is made. General coding/testing tasks require a separately reviewed expansion of this interface.
+Phase 1 (authorized by the user 2026-11-18): original Miasma design, reusable Blender modeling/export pipeline, rigging/animation preparation, Luau character and ability architecture. Tasks may allowlist text files under `docs/` (`.md`), `blender/` (`.py`, `.md`, `.json`), `src/` (`.luau`, `.lua`, `.json`, `.md`), `tests/luau/` (`.luau`, `.lua`) and `default.project.json`. The coordinator, its tests, agent instructions, root specifications, hidden paths and binary assets (`.blend`, `.fbx`) are not writable by tasks. Agents never run Blender, Studio or shell commands: Blender scripts are reviewed statically and must be run and validated by a human or a supervised session. Arbitrary shell commands remain outside this task interface. Claude runs with all tools disabled and returns structured file contents; this deliberately bounds unattended actions. Codex uses the read-only sandbox with network disabled, receives the exact diff and specifications, and is instructed to return review JSON without executing commands. The Python coordinator alone commits/pushes and creates/comments on PRs. Review is static: no claim of running task-specific tests is made. General coding/testing tasks require a separately reviewed expansion of this interface.
 
-The working checkout can remain dirty: changes happen in isolated worktrees based on fetched `origin/main`. Uncommitted files from the checkout are never copied into task branches. Current project instructions are explicitly supplied from the checkout. Commit and review coordinator/specification changes before live use; do not edit them while it is running.
+The working checkout can remain dirty: changes happen in isolated worktrees based on the fetched `base_branch` (currently `codex/phase-0-collaboration`; draft PRs target it, never `main`). Uncommitted files from the checkout are never copied into task branches. Current project instructions are explicitly supplied from the checkout. Commit and review coordinator/specification changes before live use; do not edit them while it is running.
 
 ## Commands
 Run from the repository:
@@ -24,6 +26,7 @@ Run from the repository:
 ./collab start --dry-run
 ./collab status
 ./collab stop
+./collab resume   # after fixing an auth/billing halt
 ```
 
 Dry-run tasks and live tasks are separate. Dry-run makes no model, Git, GitHub, or content-edit calls; it still writes queue state, messages and logs. Use `--simulate changes` on a dry-run task to exercise three failed reviews (run `tick --dry-run` three times). Completed simulations are never converted to live work.

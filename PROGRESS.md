@@ -1,6 +1,13 @@
 # Progress
 
-## Status: Phase 0 — documentation review corrections prepared
+## Current status — 2026-11-18 (Claude Code)
+- **Phase 1 authorized by the user** (Miasma original design, reusable Blender modeling/export pipeline, rigging/animation preparation, Luau character and ability architecture). Sections below dated earlier describe superseded Phase 0 state.
+- Development branch: `codex/phase-0-collaboration`. Coordinator tasks branch from it and open draft PRs against it; nothing merges automatically and `main` is untouched.
+- Resolved blockers: Claude CLI subscription login works under the scheduler (missing `USER` was the cause); Codex uses ChatGPT login; gh/git authenticate in the scheduler environment; launchd registration works from the logged-in GUI session (earlier error 5 came from Codex's sandbox); user confirmed Claude paid Extra Usage and ChatGPT paid credits/auto-reload are off.
+- Coordinator now: subscription-only agent environments (API-key variables stripped), auth/billing errors halt, subscription limits pause and retry the same step, redacted error logs, Phase 1 text-file permissions, 33 tests passing. Usage caps are estimates of plan usage, not charges.
+- Live collaboration cycle and scheduler activation: see "Overnight activation" below.
+
+## Phase 0 status (historical): documentation review corrections prepared
 - Branch: `codex/phase-0-collaboration`; reviewed commit: `9cc76d5e8b0917491408699f9242da949e586d9a`.
 - Local `main` remains at `23a2a90ef9094cce9e87aa8d745d2c9121a8e33a`.
 - The eight Phase 0 files and approved image are committed. Cached remote branch matches; Claude reports push and live GitHub verification succeeded. Codex has not independently repeated live verification.
@@ -26,3 +33,17 @@ Markdown specifications were recovered from the saved handoff documents. Full ZI
 - Current environment: Claude Code 2.1.197 logged out; Codex CLI 0.155.1 logged in via ChatGPT; gh authentication reports invalid token.
 - Dry-run smoke task completed. Scheduler bootstrap was attempted and rejected by launchctl with error 5 in this host; scheduler is not loaded. Run the documented start command from macOS Terminal after authenticating and setting live safeguards.
 - Live execution defaults disabled. No modeling or gameplay started.
+
+## Overnight readiness check — 2026-11-18
+- User requires no extra charges and no unapproved roadmap work. Live execution remains disabled; zero calls and zero dollar allowances now apply to both local configuration and checked-in defaults.
+- 17 tests passed. A new no-inference dry run exchanged feedback across exactly three cycles and stopped at the cap.
+- Claude logged out; Codex signed in with ChatGPT; gh authentication invalid. Account-level paid-usage settings and allowance reset signals are unverified. Automatic subscription-limit recovery is not implemented.
+- Scheduler registration again failed with launchctl error 5; no overnight worker is running.
+- No Phase 1 authorization found; modeling and gameplay remain blocked. No new development commits or merges in this run. Follow-up safeguards and report are uncommitted.
+- Detailed return report: docs/handoffs/overnight-readiness.md. Stop conditions reached; do not retry inference or spend money.
+
+## Overnight activation — 2026-11-18 (Claude Code)
+- Resolved: Claude login under launchd, GitHub auth, scheduler registration, subscription-only enforcement, usage-limit pause/retry, Phase 1 authorization, paid-usage confirmation (user).
+- Local usage controls (`.coordinator/config.json`, not committed): 40 calls/day, 3 estimated units per Claude call, 2 per Codex review, 600 s per call, 3600 s per task. Estimates, not money.
+- Agents cannot run Blender or Studio. Blender scripts and Luau produced overnight are reviewed statically by Codex and still need a supervised run/import validation.
+- Progress log: `./collab status` and `.coordinator/events.log`; each task's draft PR carries Codex review comments.

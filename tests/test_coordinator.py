@@ -42,8 +42,75 @@ class CoordinatorTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 with c.locked():pass
     def test_paths(self):
-        for path in ('../docs/a.md','/tmp/a.md','src/game.lua','docs/../AGENTS.md','docs/AGENTS.md','docs/.hidden/a.md'):
-            with self.assertRaises(ValueError): c.safe_path(path)
+        for path in ('../docs/a.md','/tmp/a.md','docs/../AGENTS.md','docs/AGENTS.md','docs/.hidden/a.md',
+                     'tools/coordinator/coordinator.py','tests/test_coordinator.py','MASTER_PLAN.md','CLAUDE.md',
+                     'blender/miasma.blend','blender/export.fbx','src/server/run.py','.github/workflows/ci.yml','src/'):
+            with self.assertRaises(ValueError,msg=path): c.safe_path(path)
+    def test_phase1_paths_allowed(self):
+        for path in ('docs/characters/miasma.md','blender/scripts/build_miasma.py','blender/pipeline/export_settings.json',
+                     'src/shared/Abilities/AbilityStateMachine.luau','src/server/init.server.lua','tests/luau/abilities.spec.luau','default.project.json'):
+            self.assertEqual(c.safe_path(path),path)
+    # --- usage limits, billing and auth --------------------------------------
+    def live_config(self):
+        config=dict(c.read(c.STATE/'config.json'),enabled=True,accept_codex_estimated_budget=True,daily_call_limit=10,
+                    daily_budget_usd=10,claude_call_budget_usd=1,codex_call_reservation_usd=1)
+        c.write(c.STATE/'config.json',config)
+        for name in ('MASTER_PLAN.md','AGENTS.md','CLAUDE.md','COLLABORATION.md','DECISIONS.md'):(self.root/name).write_text('spec')
+        return config
+    def test_classify_provider_messages(self):
+        epoch=1893456000
+        with self.assertRaises(c.UsageLimit) as e: c.classify('claude',c.error_text('claude',json.dumps({'is_error':True,'result':f'Claude AI usage limit reached|{epoch}'}),''))
+        self.assertEqual(e.exception.until.timestamp(),epoch)
+        start=c.dt.datetime.now().astimezone()
+        with self.assertRaises(c.UsageLimit) as e: c.classify('codex',c.error_text('codex','',"prompt...\nERROR: You've hit your usage limit. Try again in 2 hours 5 minutes."))
+        self.assertAlmostEqual((e.exception.until-start).total_seconds(),7500,delta=60)
+        with self.assertRaises(c.Halt): c.classify('claude','Credit balance is too low')
+        with self.assertRaises(c.Halt): c.classify('claude','Invalid API key · Please run /login')
+        # Codex echoes the prompt (project docs mention billing/credits); only ERROR lines count.
+        text=c.error_text('codex','','user: specs say no API billing, no credits, no payment\n'*50+'ERROR: stream disconnected unexpectedly')
+        c.classify('codex',text)  # generic error: no Halt/UsageLimit
+    def test_reset_time_clock_formats(self):
+        base=c.dt.datetime(2026,11,18,16,30,tzinfo=c.dt.timezone.utc)
+        self.assertEqual(c.reset_time('resets 3pm',base),base.replace(day=19,hour=15,minute=0))
+        self.assertEqual(c.reset_time('try again at 5:45 PM',base),base.replace(hour=17,minute=45))
+        self.assertIsNone(c.reset_time('limit reached',base))
+    def test_usage_limit_pauses_then_retries_same_cycle(self):
+        self.live_config(); t=self.task(dry=False)
+        with patch.object(c,'check_auth'),patch.object(c,'run',return_value=''),patch.object(c,'git_remote'),patch.object(c,'call_agent',side_effect=c.UsageLimit('claude limit',None)):
+            c.tick(False)
+        t=c.read(c.STATE/'tasks/test.json'); p=c.pause_state()
+        self.assertEqual((t['status'],t['cycle']),('pending',0)); self.assertIsNotNone(p)
+        self.assertAlmostEqual((c.dt.datetime.fromisoformat(p['until'])-c.dt.datetime.now(c.dt.timezone.utc)).total_seconds(),1800,delta=60)
+        with patch.object(c,'check_auth'),patch.object(c,'process',side_effect=AssertionError('must stay paused')): c.tick(False)
+        c.set_pause(c.UsageLimit('again',None)); self.assertEqual(c.pause_state()['attempts'],2)
+        self.assertAlmostEqual((c.dt.datetime.fromisoformat(c.pause_state()['until'])-c.dt.datetime.now(c.dt.timezone.utc)).total_seconds(),3600,delta=60)
+        c.write(c.STATE/'pause.json',dict(c.pause_state(),until='2000-01-01T00:00:00+00:00'))
+        with patch.object(c,'check_auth'),patch.object(c,'process') as proc: c.tick(False)
+        proc.assert_called_once()
+    def test_codex_limit_resumes_review_without_new_claude_call(self):
+        config=self.live_config(); t=self.task(dry=False); work=c.STATE/'worktrees/test'; work.mkdir(parents=True)
+        t.update(cycle=1,stage='review',base_sha='base'); c.write(c.STATE/'tasks/test.json',t)
+        def external(args,**kwargs):
+            if args[:2]==['fake-gh','pr'] and args[2]=='list': return '[]'
+            return 'https://example.test/pr/1' if args[0]=='fake-gh' else 'sha'
+        c.write(c.STATE/'config.json',dict(config,gh_path='fake-gh'))
+        roles=[]
+        def agent(cfg,task,role,prompt,w): roles.append(role); return {'verdict':'pass','feedback':'ok'}
+        with patch.object(c,'check_auth'),patch.object(c,'run',side_effect=external),patch.object(c,'git_remote'),patch.object(c,'call_agent',side_effect=agent):
+            c.tick(False)
+        t=c.read(c.STATE/'tasks/test.json')
+        self.assertEqual(roles,['codex']); self.assertEqual(t['cycle'],1); self.assertNotIn('stage',t); self.assertEqual(t['status'],'awaiting_human_approval')
+    def test_auth_failure_halts_until_resume(self):
+        self.live_config(); self.task(dry=False)
+        with patch.object(c,'check_auth',side_effect=c.Halt('Claude authentication required')),patch.object(c,'process') as proc: c.tick(False)
+        proc.assert_not_called(); self.assertTrue((c.STATE/'halt.json').exists())
+        self.assertEqual(c.read(c.STATE/'tasks/test.json')['status'],'pending')
+        with patch.object(c,'check_auth',side_effect=AssertionError('halted: no checks')),patch.object(c,'process') as proc: c.tick(False)
+        proc.assert_not_called()
+    def test_billing_error_during_call_halts(self):
+        self.live_config(); self.task(dry=False)
+        with patch.object(c,'check_auth'),patch.object(c,'process',side_effect=c.Halt('billing')): c.tick(False)
+        self.assertEqual(c.read(c.STATE/'tasks/test.json')['status'],'blocked'); self.assertTrue((c.STATE/'halt.json').exists())
     def test_allowlist_and_atomic_validation(self):
         t=self.task(); work=self.root/'work'; work.mkdir()
         with self.assertRaises(ValueError): c.apply_files(work,t,{'summary':'x','files':[{'path':'docs/test.md','content':'ok'},{'path':'docs/other.md','content':'no'}]})
