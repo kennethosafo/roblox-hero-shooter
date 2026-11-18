@@ -380,6 +380,13 @@ class BlenderBuildTests(unittest.TestCase):
     def test_build_cycle_cap_is_five(self):
         self.assertEqual(c.task_cycle_cap(c.DEFAULT,{'kind':'blender_build'}),5)
         self.assertEqual(c.task_cycle_cap(dict(c.DEFAULT,max_review_cycles=9),{}),3)
+    def test_old_config_gets_new_default_keys(self):
+        # Regression: a config.json saved before build limits existed raised KeyError.
+        c.write(c.STATE/'config.json',{'enabled':True,'call_timeout_seconds':600})
+        cfg=c.init()
+        self.assertIsNotNone(cfg)
+        self.assertEqual(cfg['call_timeout_seconds'],600)
+        self.assertEqual(cfg['build_task_runtime_seconds'],14400)
     def test_build_tasks_get_longer_call_timeout(self):
         # Regression: the first live build cycle timed out at the 600 s docs call limit
         # while Claude rewrote a ~30 KB Blender script.

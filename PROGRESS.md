@@ -60,6 +60,6 @@ Markdown specifications were recovered from the saved handoff documents. Full ZI
 ### Morning check — 2026-11-18 (Claude Code)
 - Overnight: PRs #1, #2, #4, #5 reached the 3-cycle review limit; PR #3 awaits approval.
 - The Miasma build (82b2394f) **did not produce a model**. Cycle 1 blocked when the Claude call hit the 600 s per-call timeout while rewriting the 663-line blockout script. The image input path was verified separately (10 s).
-- Fix: build tasks now use a 1800 s per-call and 14400 s per-task limit (regression test added; 45 tests pass). The task was requeued at cycle 0.
+- Fix: build tasks now use a 1800 s per-call and 14400 s per-task limit. The first requeue then blocked with a KeyError because the saved config lacked the new keys, so config loading now fills missing keys from defaults (saved values win). Regression tests added; 46 pass. The task was requeued at cycle 0.
 - No Miasma.blend, FBX or previews exist yet.
 

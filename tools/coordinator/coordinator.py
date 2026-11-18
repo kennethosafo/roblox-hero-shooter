@@ -44,7 +44,8 @@ def init():
     STATE.mkdir(exist_ok=True)
     for name in ('tasks','messages','logs','worktrees'): (STATE/name).mkdir(exist_ok=True)
     if not (STATE/'config.json').exists(): write(STATE/'config.json',DEFAULT)
-    return read(STATE/'config.json')
+    # Keys added in later versions fall back to defaults; saved values always win.
+    return {**DEFAULT,**read(STATE/'config.json')}
 @contextlib.contextmanager
 def locked():
     init()
