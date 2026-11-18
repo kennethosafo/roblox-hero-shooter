@@ -14,20 +14,33 @@ front/side/three-quarter previews. The script itself never touches disk
 blender --background --python blender/scripts/miasma_blockout.py
 ```
 
-Re-running is **conditionally** safe, not unconditionally safe. If a
-`Miasma` collection already exists, the script first runs a preflight
-check on it: the collection must be linked directly under the scene's
-root collection, and every object inside it must be named with the
-`Miasma_` prefix, have no constraints, not be a collection instance, not
-be linked into any collection besides `Miasma`, and have no children
-outside the collection. Materials are checked the same way: a
-same-named material is only recreated if it currently has zero users
-(meaning nothing outside this script's own prior build still needs it).
-If any of these checks fail, the script raises an error and aborts
-**without** deleting or modifying anything, instead of guessing that
-unlinking from the collection alone is enough to protect foreign scene
-content. Only after the preflight passes does the script remove the
-collection's existing objects/mesh data and rebuild from scratch.
+Re-running is **conditionally** safe, not unconditionally safe, and a
+Miasma_-prefixed name is never treated as proof of ownership on its own.
+If a `Miasma` collection already exists, the script runs a full
+preflight pass **before touching anything**:
+
+- The `Miasma` collection itself must be linked only directly under the
+  scene's root collection, and must carry a custom property
+  (`miasma_blockout_owned = True`) that this script stamps on every
+  collection it creates.
+- Every object inside it must carry that same custom property (not just
+  a `Miasma_`-prefixed name), have no constraints or modifiers the
+  script did not add, not be a collection instance, not be linked into
+  any collection besides `Miasma`, and have no children outside the
+  collection.
+- The whole scene is scanned for objects outside the collection that
+  instance the `Miasma` collection, or that have a constraint or
+  modifier referencing an object the script owns.
+- Every material the script would (re)create is checked the same way: it
+  must either not exist yet, or exist with the ownership property set
+  and be used by nothing outside the script's own objects.
+
+All of this runs, and must pass, before a single object, mesh, or
+material is deleted. If any check fails, the script raises an error and
+leaves the scene completely untouched — no partial deletion, no empty
+collection, no half-replaced materials. Only after every check passes
+does the script remove the collection's existing objects/mesh data and
+rebuild from scratch.
 
 ## Orientation
 
@@ -46,11 +59,11 @@ Emission Color/Strength for the glow):
 | Part | Object name(s) | Notes |
 |---|---|---|
 | Torso | `Miasma_Torso` | wide, deep beveled box, mustard suit material |
-| Head | `Miasma_Head` | sphere, skin-tone, mostly covered by the mask and hair |
+| Head | `Miasma_Head` | sphere, skin-tone, covered by the mask in front and the hair above/behind |
 | Mask/Respirator | `Miasma_Mask` | three-piece respirator: an upper goggle band with recessed eye sockets, a wider lower breathing box, and a narrower tapered tip flush against it so the snout reads as tapered instead of a flat rectangle |
 | Lens | `Miasma_Lens_L`, `_R` | glowing-green cylinders seated in the mask's eye sockets and protruding proud of the mask surface |
 | Filter | `Miasma_Filter_L`, `_R` | each is a flush chain of a wide mounting socket (overlapping the mask's side edge, no gap), a tube, and a flared end cap |
-| Hair | `Miasma_Hair` | a dome-shaped cap that bulges above the head sphere's crown, a swept-back lobe over the rear scalp, and a small asymmetric forward tuft |
+| Hair | `Miasma_Hair` | a dome that overlaps the top half of the head sphere (no gap to the scalp), a swept-back lobe over the nape that overlaps both the dome and the head, and a small asymmetric forward tuft near the temple that overlaps the dome — all positioned relative to the head sphere's own center so the cap reads as connected scalp coverage |
 | Arm_Upper / Arm_Lower | `Miasma_Arm_Upper_{L,R}`, `Miasma_Arm_Lower_{L,R}` | thick, shortened limb chain, shoulder/elbow/wrist pivots |
 | Hand | `Miasma_Hand_L`, `_R` | oversized glove box at the wrist |
 | Leg_Upper / Leg_Lower | `Miasma_Leg_Upper_{L,R}`, `Miasma_Leg_Lower_{L,R}` | thick, shortened thigh/shin cylinders |
@@ -69,8 +82,9 @@ Emission Color/Strength for the glow):
 | Hose | `Miasma_Hose` | multi-segment pipe from the right tank's valve (with a connector nub), over the shoulder, to a connector nub at the right filter |
 | Apron_Marking | `Miasma_Apron_Marking` | dark diamond badge proud of the apron surface, an original hazard mark |
 
-Total height is ~2.0 m (feet at z = 0, hair crown top is now the tallest
-point), within the 1.8–2.2 m contract range.
+Total height is ~1.97 m (feet at z = 0, the hair dome's top is the
+tallest point, sitting just above the bare head sphere's top with no
+gap), within the 1.8–2.2 m contract range.
 
 ## Rigging notes
 
@@ -86,8 +100,8 @@ creation/weighting is out of scope for this task.
 ## Roblox import notes
 
 - Roblox's standard world scale is **1 stud ≈ 0.28 metres**, not 1:1.
-  At the current ~2.0 m total height, that corresponds to roughly
-  2.0 / 0.28 ≈ **7 Studio studs**, noticeably taller than the ~5-stud
+  At the current ~1.97 m total height, that corresponds to roughly
+  1.97 / 0.28 ≈ **7 Studio studs**, noticeably taller than the ~5-stud
   default R15 rig. When importing the harness-exported `Miasma.fbx`,
   measure the result with Studio's own measuring tool and apply an
   explicit import/model scale (roughly 0.7–0.8x as a starting point)
@@ -130,6 +144,9 @@ against generic "toxic trooper" tropes, to support originality review:
   it) rather than a single flat plate, with two separate flared filter
   assemblies mounted flush on the lower section's sides rather than a
   single centered snout/trunk filter.
+- The hair cap is three overlapping lobes (dome, back-swept nape lobe,
+  forward temple tuft) rather than a single symmetric block, giving an
+  asymmetric swept silhouette instead of a bowl cut.
 - The apron is a tapered two-tier bib with an asymmetric longer flap on
   the left side, plus a small original diamond hazard badge, rather than
   a uniform symmetric skirt with no markings.
@@ -151,8 +168,9 @@ basis for rigging or final modeling, a human should:
 1. Review the harness's rendered front/side/three-quarter previews
    against `references/character-lineup.png` for silhouette weight,
    chunkiness, and overall Roblox-style readability, and confirm the
-   hair cap, mask taper, limb panels, and tank straps/brackets now read
-   clearly rather than as buried or floating geometry.
+   hair now sits flush on the scalp with no visible gap, and that the
+   mask taper, limb panels, and tank straps/brackets read clearly rather
+   than as buried or floating geometry.
 2. Confirm the tapered mask reads clearly as a toxic/chemical respirator
    (lens visibly proud of the mask surface and seated in a socket,
    filters flush-mounted and readable on the lower section) and is
