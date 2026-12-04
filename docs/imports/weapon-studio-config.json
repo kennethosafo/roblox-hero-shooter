@@ -1,0 +1,2344 @@
+{
+  "AR3": {
+    "assetId": "139068766615191",
+    "meshCount": 169,
+    "scale": 3.571428571428571,
+    "palette": "95238648399602",
+    "items": [
+      {
+        "name": "Light_D_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.21842940311346734,
+          0.1982143148779863,
+          0.5446428872535938
+        ]
+      },
+      {
+        "name": "Optic_C",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.23019571921655108,
+          0.3633892197767079,
+          0.7213540729136447
+        ]
+      },
+      {
+        "name": "Optic_J",
+        "main": false,
+        "meshCount": 3,
+        "expectedDimensionsStuds": [
+          0.2276785871280091,
+          0.428259462482645,
+          0.6964285531513414
+        ]
+      },
+      {
+        "name": "Optic_D",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.18303389661014077,
+          0.2678545266300663,
+          0.571424568444513
+        ]
+      },
+      {
+        "name": "Optic_AC",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.17500018168772968,
+          0.1855468240610257,
+          1.0178560342108016
+        ]
+      },
+      {
+        "name": "Optic_AB",
+        "main": false,
+        "meshCount": 4,
+        "expectedDimensionsStuds": [
+          0.18214289365070205,
+          0.242857267932099,
+          1.0071428359619228
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11227402303900039,
+          0.12964287082352985,
+          0.3794641971258775
+        ]
+      },
+      {
+        "name": "AR_L",
+        "main": true,
+        "meshCount": 12,
+        "expectedDimensionsStuds": [
+          0.30600433903081076,
+          1.1971587842738254,
+          4.1450891343154606
+        ]
+      },
+      {
+        "name": "Laser_D_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.14732141446854385,
+          0.2678569809663551,
+          0.44642856495386846
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_E",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.15310092962213923,
+          0.1767857246634438,
+          0.9374999620256164
+        ]
+      },
+      {
+        "name": "Light_A_Right",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.17399905149691872,
+          0.17501770580814222,
+          0.6696419570513098
+        ]
+      },
+      {
+        "name": "Optic_F",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.19642859697341916,
+          0.312953032633005,
+          0.3214285712713901
+        ]
+      },
+      {
+        "name": "Rail_A_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.042857275444215956,
+          0.11607649851351366,
+          0.4910720207152897
+        ]
+      },
+      {
+        "name": "Light_A_Left",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.17399903819231144,
+          0.17501770580814222,
+          0.6696419570513098
+        ]
+      },
+      {
+        "name": "Optic_Z",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.2628840373030729,
+          0.4285712860124675,
+          0.8377105782787001
+        ]
+      },
+      {
+        "name": "Optic_B",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.1785870375377791,
+          0.2678569907576903,
+          0.4642896602245114
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_D",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1182090224964278,
+          0.13649602749164982,
+          0.4107142178748216
+        ]
+      },
+      {
+        "name": "ForwardGrip_I",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17857304108994346,
+          0.35714288864856114,
+          0.5491072321754445
+        ]
+      },
+      {
+        "name": "Optic_A",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.16071264232907975,
+          0.21428436885283422,
+          0.27011758119225476
+        ]
+      },
+      {
+        "name": "AR_N",
+        "main": true,
+        "meshCount": 16,
+        "expectedDimensionsStuds": [
+          0.26785715350082956,
+          1.5341510538083583,
+          4.124999917008495
+        ]
+      },
+      {
+        "name": "Bullet_E",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.0433900992252997,
+          0.05010257051566689,
+          0.3053570912680131
+        ]
+      },
+      {
+        "name": "Bayonet_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.14821434659617286,
+          0.36383921250880313,
+          1.3035714653046455
+        ]
+      },
+      {
+        "name": "Optic_L",
+        "main": false,
+        "meshCount": 4,
+        "expectedDimensionsStuds": [
+          0.21874999095286649,
+          0.31716781332202926,
+          0.9196428211785777
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.18091937527060506,
+          0.2089077246683332,
+          0.9552615650873004
+        ]
+      },
+      {
+        "name": "ForwardGrip_X_Sand",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.18750000745058057,
+          0.5758928872250711,
+          0.22321434205496
+        ]
+      },
+      {
+        "name": "ForwardGrip_W_Sand",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1607140792267663,
+          0.3089285853436113,
+          0.22646611507011113
+        ]
+      },
+      {
+        "name": "ForwardGrip_G",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.18750000745058057,
+          0.2008928862597329,
+          0.2016778514804009
+        ]
+      },
+      {
+        "name": "Optic_AA",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.20089290503944668,
+          0.25267861894613824,
+          1.0491071764843884
+        ]
+      },
+      {
+        "name": "ForwardGrip_F",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17858015905533517,
+          0.24999999821292634,
+          0.45535713278107276
+        ]
+      },
+      {
+        "name": "AR_O",
+        "main": true,
+        "meshCount": 9,
+        "expectedDimensionsStuds": [
+          0.3290386471365179,
+          1.4275499206326088,
+          3.305089364945819
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_J",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.162379862740636,
+          0.18750002740749236,
+          0.9285715617955705
+        ]
+      },
+      {
+        "name": "Optic_K",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.2383048513105938,
+          0.36634925410497315,
+          0.7487615459082746
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.15309941289680343,
+          0.1767840112569828,
+          0.8482097244017422
+        ]
+      },
+      {
+        "name": "Bullet_A",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.04339009922529969,
+          0.05010257090306773,
+          0.31071425918432877
+        ]
+      },
+      {
+        "name": "AR_M",
+        "main": true,
+        "meshCount": 12,
+        "expectedDimensionsStuds": [
+          0.3544706319059644,
+          1.2435825733510846,
+          3.658035713570676
+        ]
+      },
+      {
+        "name": "Bayonet_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11607149083699497,
+          0.35491072932526946,
+          1.3142859324849214
+        ]
+      },
+      {
+        "name": "Light_B_Right",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.12499998057527201,
+          0.25821435350447647,
+          0.4910714446566526
+        ]
+      },
+      {
+        "name": "Optic_I",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.21339284389146734,
+          0.3035714498764316,
+          0.4196428206138669
+        ]
+      },
+      {
+        "name": "ForwardGrip_X",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.18750000745058057,
+          0.5758928872250711,
+          0.22321434205496
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_D",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.09278751510594571,
+          0.10714187071144128,
+          0.24553456317538455
+        ]
+      },
+      {
+        "name": "ForwardGrip_H",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.16964288162333627,
+          0.4196428773546682,
+          0.22321428099566787
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_D",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.14459532020347457,
+          0.1669643037947273,
+          0.8571426834675041
+        ]
+      },
+      {
+        "name": "ForwardGrip_E",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1785714711461748,
+          0.5848214834937094,
+          0.16071429605650198
+        ]
+      },
+      {
+        "name": "ForwardGrip_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.15713200638336794,
+          0.5535160868190994,
+          0.21426429141828682
+        ]
+      },
+      {
+        "name": "Laser_B_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.13839283159800936,
+          0.25000001617919343,
+          0.473214239911918
+        ]
+      },
+      {
+        "name": "Light_B_Left",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.12499998057527205,
+          0.25821434286078304,
+          0.4910714446566526
+        ]
+      },
+      {
+        "name": "ForwardGrip_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17856948875955173,
+          0.37499628761298415,
+          0.2410700833871559
+        ]
+      },
+      {
+        "name": "Optic_H",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.23660714338932717,
+          0.453963040619227,
+          0.6249999971249558
+        ]
+      },
+      {
+        "name": "Bullet_C",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.04339009922529969,
+          0.05010257056250073,
+          0.3071428721613977
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10825317086918013,
+          0.12500006848170978,
+          0.21428572246417332
+        ]
+      },
+      {
+        "name": "Laser_C_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.12053574568458965,
+          0.27678574592058164,
+          0.36160714779412273
+        ]
+      },
+      {
+        "name": "Light_D_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.21842940311346734,
+          0.19821431487798633,
+          0.5446428872535938
+        ]
+      },
+      {
+        "name": "Laser_C_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.12053574568458965,
+          0.27678574592058164,
+          0.36160714779412273
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17011198880417006,
+          0.19642842822854942,
+          0.5535710599708374
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11598554306796617,
+          0.13392862257896523,
+          0.29464300739067134
+        ]
+      },
+      {
+        "name": "Optic_I_2",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.21339284389146734,
+          0.3035714498764316,
+          0.6419642194396934
+        ]
+      },
+      {
+        "name": "Laser_A_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1383917173370719,
+          0.23214054923712274,
+          0.4553524464015769
+        ]
+      },
+      {
+        "name": "Optic_E",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.2142857094960553,
+          0.2745535121964445,
+          0.31473214740767713
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.09278843312391212,
+          0.10714292777995041,
+          0.23214220437706382
+        ]
+      },
+      {
+        "name": "Light_C_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.0982143317482301,
+          0.13392858803275245,
+          0.2187502035666507
+        ]
+      },
+      {
+        "name": "Optic_L_2",
+        "main": false,
+        "meshCount": 4,
+        "expectedDimensionsStuds": [
+          0.21874999095286649,
+          0.31716781332202926,
+          1.1419642136891033
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_H",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.13145028746553827,
+          0.15178573170615886,
+          0.2633928106259926
+        ]
+      },
+      {
+        "name": "Rail_A_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.04285726213960775,
+          0.11607649851351366,
+          0.4910720207152897
+        ]
+      },
+      {
+        "name": "Rail_A_Down",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1160766796341964,
+          0.042857267436464674,
+          0.491072078510389
+        ]
+      },
+      {
+        "name": "AR_P",
+        "main": true,
+        "meshCount": 11,
+        "expectedDimensionsStuds": [
+          0.29833396630627773,
+          1.4178974169438188,
+          2.8660714773726585
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.09278751510594571,
+          0.10714187006351654,
+          0.2321403820669047
+        ]
+      },
+      {
+        "name": "Laser_B_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.13839283159800936,
+          0.25000001617919343,
+          0.473214239911918
+        ]
+      },
+      {
+        "name": "Laser_A_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1383917173370719,
+          0.23214054923712274,
+          0.4553524464015769
+        ]
+      },
+      {
+        "name": "ForwardGrip_W",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1607140792267663,
+          0.3089285853436113,
+          0.22646611507011113
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_H",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11041822976304831,
+          0.12750010297161354,
+          0.43714283850836544
+        ]
+      },
+      {
+        "name": "Rail_A_Up",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11607656654502653,
+          0.04285729513779097,
+          0.49107202664015465
+        ]
+      },
+      {
+        "name": "Optic_G",
+        "main": false,
+        "meshCount": 4,
+        "expectedDimensionsStuds": [
+          0.2053571133209126,
+          0.2723214012634201,
+          1.0491072153229677
+        ]
+      },
+      {
+        "name": "Laser_D_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.14732141446854385,
+          0.2678569809663551,
+          0.44642856495386846
+        ]
+      },
+      {
+        "name": "ForwardGrip_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.18750000079827647,
+          0.27678296332751356,
+          0.6071370650615484
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_J_Sand",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.162379862740636,
+          0.18750002740749236,
+          0.9285715617955705
+        ]
+      },
+      {
+        "name": "Light_C_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.0982143317482301,
+          0.13392858803275245,
+          0.2187502035666507
+        ]
+      },
+      {
+        "name": "ForwardGrip_D",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.16069828665682245,
+          0.4106731898864233,
+          0.24997503182693165
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10825317086918013,
+          0.12500008278543462,
+          0.388392384841873
+        ]
+      },
+      {
+        "name": "Bullet_B",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.04339009922529969,
+          0.05010257056250073,
+          0.30000002396606984
+        ]
+      }
+    ]
+  },
+  "Guns": {
+    "assetId": "113368105660590",
+    "meshCount": 16,
+    "scale": 0.007142857142857143,
+    "palette": "",
+    "items": [
+      {
+        "name": "sniper2",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.23599639620099747,
+          0.8266966411045619,
+          4.8472647530691955
+        ],
+        "diffuse": "116276937732694",
+        "normal": "132456281471415"
+      },
+      {
+        "name": "assault4",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.23225814955575125,
+          1.0244482585362025,
+          3.180362592424665
+        ],
+        "diffuse": "103709023290713",
+        "normal": "84186937012876"
+      },
+      {
+        "name": "pistol2",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.18611482892717635,
+          0.6939693178449358,
+          1.1928387233189173
+        ],
+        "diffuse": "77162466101231",
+        "normal": "139004982992084"
+      },
+      {
+        "name": "assault3",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.19422042029244557,
+          0.8618814468383789,
+          2.5800569806780134
+        ],
+        "diffuse": "135330298211348",
+        "normal": "75509610844030"
+      },
+      {
+        "name": "assault2",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.14333045142037526,
+          1.1746644156319754,
+          2.8381716047014507
+        ],
+        "diffuse": "137062614285495",
+        "normal": "81095660936460"
+      },
+      {
+        "name": "pistol4",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.12403856004987442,
+          0.5009116581508091,
+          1.6396445138113838
+        ],
+        "diffuse": "117744712329839",
+        "normal": "83606385948246"
+      },
+      {
+        "name": "pistol3",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.129400144304548,
+          0.5600241797310964,
+          0.8094021660940988
+        ],
+        "diffuse": "117025082587414",
+        "normal": "74982890715755"
+      },
+      {
+        "name": "shotgun1",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.24675219399588444,
+          1.0160640716552733,
+          4.440005493164063
+        ],
+        "diffuse": "75764265705546",
+        "normal": "77535938338540"
+      },
+      {
+        "name": "smg2",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.303748215324593,
+          1.2554843940470164,
+          1.4085705116056684
+        ],
+        "diffuse": "100042472116586",
+        "normal": "114826393469980"
+      },
+      {
+        "name": "sniper1",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.8850271497453961,
+          1.7688926696777343,
+          6.308390808105469
+        ],
+        "diffuse": "98255831817724",
+        "normal": "130993853273749"
+      },
+      {
+        "name": "pistol1",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17520386832101004,
+          0.5599139894757952,
+          1.0106512342180523
+        ],
+        "diffuse": "102146176756602",
+        "normal": "97946742670087"
+      },
+      {
+        "name": "shotgun2",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.21397327695574078,
+          0.8132620675223214,
+          4.351154872349331
+        ],
+        "diffuse": "93310109584074",
+        "normal": "115827488226589"
+      },
+      {
+        "name": "assault1",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.16490003722054616,
+          0.838064111982073,
+          3.497083500453404
+        ],
+        "diffuse": "97755191216001",
+        "normal": "100256788671674"
+      },
+      {
+        "name": "smg1_Part1",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.23894130161830354,
+          0.801213618687221,
+          0.8487584114074707
+        ],
+        "diffuse": "115814822056129",
+        "normal": "104440934165445"
+      },
+      {
+        "name": "smg1_Part2",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1605196748461042,
+          0.9607466288975306,
+          0.9923500197274344
+        ],
+        "diffuse": "115814822056129",
+        "normal": "104440934165445"
+      },
+      {
+        "name": "smg1_Part3",
+        "main": true,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11246745586395263,
+          0.30590084620884483,
+          0.2801800319126674
+        ],
+        "diffuse": "115814822056129",
+        "normal": "104440934165445"
+      }
+    ]
+  },
+  "Pistol2": {
+    "assetId": "113611062707483",
+    "meshCount": 69,
+    "scale": 3.571428571428571,
+    "palette": "125497622272919",
+    "items": [
+      {
+        "name": "Bullet_Pistol_D",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.041337261375572,
+          0.04773215974824712,
+          0.1294642939095421
+        ]
+      },
+      {
+        "name": "Bullet_Pistol_C",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.041337261375572,
+          0.047732158640333186,
+          0.1321428588458304
+        ]
+      },
+      {
+        "name": "Bullet_Pistol_B",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.041337261375572,
+          0.047732158640333186,
+          0.12946429400941661
+        ]
+      },
+      {
+        "name": "Bullet_Pistol_A",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.041337261375572,
+          0.047732158640333186,
+          0.12946429400941661
+        ]
+      },
+      {
+        "name": "Pistol_G",
+        "main": true,
+        "meshCount": 8,
+        "expectedDimensionsStuds": [
+          0.18035730879221648,
+          0.700892819891153,
+          1.4310989402235132
+        ]
+      },
+      {
+        "name": "Pistol_F",
+        "main": true,
+        "meshCount": 7,
+        "expectedDimensionsStuds": [
+          0.13928571715950966,
+          0.7410714170609168,
+          0.9351898447538846
+        ]
+      },
+      {
+        "name": "Pistol_H",
+        "main": true,
+        "meshCount": 6,
+        "expectedDimensionsStuds": [
+          0.1339285767504147,
+          0.687946406927288,
+          1.0053572207263302
+        ]
+      },
+      {
+        "name": "Pistol_I",
+        "main": true,
+        "meshCount": 7,
+        "expectedDimensionsStuds": [
+          0.15178571588226725,
+          0.7116071910823041,
+          1.054464341333079
+        ]
+      },
+      {
+        "name": "Pistol_J",
+        "main": true,
+        "meshCount": 7,
+        "expectedDimensionsStuds": [
+          0.13750002586415835,
+          0.7376879860088892,
+          0.9961667500675608
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Suppressor_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10714273500655377,
+          0.16071430416410534,
+          0.75000002510142
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Suppressor_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.13749999925494194,
+          0.13750000948993482,
+          0.6741072611067443
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Suppressor_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1017170093421425,
+          0.10714293257165759,
+          0.6339286088471439
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Flash Hider_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.0881490098046405,
+          0.10178578635615604,
+          0.2321428523492886
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Flash Hider_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10052079867039407,
+          0.11607143231470414,
+          0.2678571038906537
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Device",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.07794228648500783,
+          0.09000004608901761,
+          0.1160713744651121
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Brake_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.09821428518210137,
+          0.1473214440829345,
+          0.20625005017093284
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Brake_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10052079867039407,
+          0.11607143461735037,
+          0.24821426119028256
+        ]
+      },
+      {
+        "name": "Optic_Pistol_C",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.12500001383679252,
+          0.1687489242124894,
+          0.21609406628426478
+        ]
+      },
+      {
+        "name": "Optic_Pistol_B",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.14668042505426065,
+          0.25446434233541876,
+          0.3169642805768248
+        ]
+      },
+      {
+        "name": "Optic_Pistol_A",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.12500001383679252,
+          0.15625005201667788,
+          0.20982151627545617
+        ]
+      },
+      {
+        "name": "Optic_Pistol_E",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.1607143719281469,
+          0.13839289067064595,
+          0.18303570094567498
+        ]
+      },
+      {
+        "name": "Optic_Pistol_D",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.14062515859092983,
+          0.15000007937282783,
+          0.20156250826755506
+        ]
+      },
+      {
+        "name": "Optic_Pistol_F",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.14999987158392164,
+          0.22483421990480262,
+          0.8928572067089245
+        ]
+      },
+      {
+        "name": "Laser_Pistol_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11607131787708826,
+          0.13392860161926795,
+          0.30357142149223754
+        ]
+      },
+      {
+        "name": "Laser_Pistol_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1517857691007001,
+          0.1830357036600939,
+          0.31250000018891333
+        ]
+      },
+      {
+        "name": "Light_Pistol_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.13750005912567886,
+          0.16991070735033315,
+          0.3843750454562841
+        ]
+      },
+      {
+        "name": "Light_Pistol_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.12972125384424413,
+          0.1668590066140141,
+          0.5892857162339576
+        ]
+      },
+      {
+        "name": "Rail_Pistol_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.08928570896387099,
+          0.035714307641553075,
+          0.20194330502837413
+        ]
+      },
+      {
+        "name": "Rail_Pistol_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.08928570896387099,
+          0.03571430930462593,
+          0.20194330502837424
+        ]
+      }
+    ]
+  },
+  "Pistol3": {
+    "assetId": "80115818952637",
+    "meshCount": 69,
+    "scale": 3.571428571428571,
+    "palette": "133103797553994",
+    "items": [
+      {
+        "name": "Bullet_Pistol_C",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.041337261375572,
+          0.047732158640333186,
+          0.1321428588458304
+        ]
+      },
+      {
+        "name": "Bullet_Pistol_B",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.041337261375572,
+          0.047732158640333186,
+          0.12946429400941661
+        ]
+      },
+      {
+        "name": "Bullet_Pistol_A",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.041337261375572,
+          0.047732158640333186,
+          0.12946429400941661
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Suppressor_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10714273500655377,
+          0.16071430416410534,
+          0.75000002510142
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Suppressor_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1017170093421425,
+          0.10714293257165759,
+          0.6339286088471439
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Flash Hider_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10052079867039407,
+          0.11607143231470414,
+          0.2678571038906537
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Brake_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10052079867039407,
+          0.11607143461735037,
+          0.24821426119028256
+        ]
+      },
+      {
+        "name": "Optic_Pistol_C",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.12500001383679252,
+          0.1687489242124894,
+          0.21609406628426478
+        ]
+      },
+      {
+        "name": "Optic_Pistol_B",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.14668042505426065,
+          0.25446434233541876,
+          0.3169642805768248
+        ]
+      },
+      {
+        "name": "Optic_Pistol_A",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.12500001383679252,
+          0.15625005201667788,
+          0.20982151627545617
+        ]
+      },
+      {
+        "name": "Laser_Pistol_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11607131787708826,
+          0.13392860161926795,
+          0.30357142149223754
+        ]
+      },
+      {
+        "name": "Light_Pistol_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.12972125384424413,
+          0.1668590066140141,
+          0.5892857162339576
+        ]
+      },
+      {
+        "name": "Rail_Pistol_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.08928570896387099,
+          0.035714307641553075,
+          0.20194330502837413
+        ]
+      },
+      {
+        "name": "Bullet_Pistol_E",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.04133726137557202,
+          0.04773215856617985,
+          0.1321428638622103
+        ]
+      },
+      {
+        "name": "Pistol_N",
+        "main": true,
+        "meshCount": 7,
+        "expectedDimensionsStuds": [
+          0.1517857957099166,
+          0.7415178066232029,
+          0.9868195247439057
+        ]
+      },
+      {
+        "name": "Pistol_O",
+        "main": true,
+        "meshCount": 7,
+        "expectedDimensionsStuds": [
+          0.15178572918687547,
+          0.665178635132491,
+          0.9452119374006994
+        ]
+      },
+      {
+        "name": "Pistol_M",
+        "main": true,
+        "meshCount": 10,
+        "expectedDimensionsStuds": [
+          0.14249999076128006,
+          0.6955356858211154,
+          1.0598213005613566
+        ]
+      },
+      {
+        "name": "Pistol_L",
+        "main": true,
+        "meshCount": 6,
+        "expectedDimensionsStuds": [
+          0.16249998339584895,
+          0.6705357129482353,
+          0.9312499525999512
+        ]
+      },
+      {
+        "name": "Pistol_K",
+        "main": true,
+        "meshCount": 6,
+        "expectedDimensionsStuds": [
+          0.14107144836868557,
+          0.6544643785740364,
+          0.9687500384591756
+        ]
+      },
+      {
+        "name": "Optic_Pistol_G",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.13928569055029322,
+          0.162759791122306,
+          0.2596245362354626
+        ]
+      },
+      {
+        "name": "Optic_Pistol_I",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.12446429048265728,
+          0.13031253092889641,
+          0.2690624860387301
+        ]
+      },
+      {
+        "name": "Optic_Pistol_H",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.1390308141708374,
+          0.21375000466846325,
+          0.26379466786610983
+        ]
+      },
+      {
+        "name": "Laser_Pistol_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.12500000053218432,
+          0.18482143321737646,
+          0.32500002225814517
+        ]
+      },
+      {
+        "name": "Light_Pistol_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.13384268219981874,
+          0.17455358381112132,
+          0.46428577451026687
+        ]
+      },
+      {
+        "name": "Rail_Pistol_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.08928570896387099,
+          0.03571433922518774,
+          0.20194330211907102
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Brake_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10178564116358756,
+          0.1745535706782417,
+          0.20803570360283197
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Flash Hider_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10892857930489948,
+          0.09553572179642952,
+          0.16428567597284377
+        ]
+      },
+      {
+        "name": "Muzzle_Pistol_Device_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.14249999076128006,
+          0.12340862198814659,
+          0.053571399101722095
+        ]
+      }
+    ]
+  },
+  "SMG2": {
+    "assetId": "108204584645861",
+    "meshCount": 142,
+    "scale": 3.571428571428571,
+    "palette": "123149846333084",
+    "items": [
+      {
+        "name": "Light_D_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.21842940311346734,
+          0.1982143148779863,
+          0.5446428872535938
+        ]
+      },
+      {
+        "name": "Optic_C",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.23019571921655108,
+          0.3633892197767079,
+          0.7213540729136447
+        ]
+      },
+      {
+        "name": "Optic_J",
+        "main": false,
+        "meshCount": 3,
+        "expectedDimensionsStuds": [
+          0.2276785871280091,
+          0.428259462482645,
+          0.6964285531513414
+        ]
+      },
+      {
+        "name": "Optic_D",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.18303389661014077,
+          0.2678545266300663,
+          0.571424568444513
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11227402303900039,
+          0.12964287082352985,
+          0.3794641971258775
+        ]
+      },
+      {
+        "name": "Laser_D_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.14732141446854385,
+          0.2678569809663551,
+          0.44642856495386846
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_E",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.15310092962213923,
+          0.1767857246634438,
+          0.9374999620256164
+        ]
+      },
+      {
+        "name": "Light_A_Right",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.17399905149691872,
+          0.17501770580814222,
+          0.6696419570513098
+        ]
+      },
+      {
+        "name": "Optic_F",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.19642859697341916,
+          0.312953032633005,
+          0.3214285712713901
+        ]
+      },
+      {
+        "name": "Rail_A_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.042857275444215956,
+          0.11607649851351366,
+          0.4910720207152897
+        ]
+      },
+      {
+        "name": "Light_A_Left",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.17399903819231144,
+          0.17501770580814222,
+          0.6696419570513098
+        ]
+      },
+      {
+        "name": "Optic_B",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.1785870375377791,
+          0.2678569907576903,
+          0.4642896602245114
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_D",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1182090224964278,
+          0.13649602749164982,
+          0.4107142178748216
+        ]
+      },
+      {
+        "name": "ForwardGrip_I",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17857304108994346,
+          0.35714288864856114,
+          0.5491072321754445
+        ]
+      },
+      {
+        "name": "Optic_A",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.16071264232907975,
+          0.21428436885283422,
+          0.27011758119225476
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.18091937527060506,
+          0.2089077246683332,
+          0.9552615650873004
+        ]
+      },
+      {
+        "name": "ForwardGrip_G",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.18750000745058057,
+          0.2008928862597329,
+          0.2016778514804009
+        ]
+      },
+      {
+        "name": "ForwardGrip_F",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17858015905533517,
+          0.24999999821292634,
+          0.45535713278107276
+        ]
+      },
+      {
+        "name": "Optic_K",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.2383048513105938,
+          0.36634925410497315,
+          0.7487615459082746
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.15309941289680343,
+          0.1767840112569828,
+          0.8482097244017422
+        ]
+      },
+      {
+        "name": "Light_B_Right",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.12499998057527201,
+          0.25821435350447647,
+          0.4910714446566526
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_D",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.09278751510594571,
+          0.10714187071144128,
+          0.24553456317538455
+        ]
+      },
+      {
+        "name": "ForwardGrip_H",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.16964288162333627,
+          0.4196428773546682,
+          0.22321428099566787
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_D",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.14459532020347457,
+          0.1669643037947273,
+          0.8571426834675041
+        ]
+      },
+      {
+        "name": "ForwardGrip_E",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1785714711461748,
+          0.5848214834937094,
+          0.16071429605650198
+        ]
+      },
+      {
+        "name": "ForwardGrip_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.15713200638336794,
+          0.5535160868190994,
+          0.21426429141828682
+        ]
+      },
+      {
+        "name": "Laser_B_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.13839283159800936,
+          0.25000001617919343,
+          0.473214239911918
+        ]
+      },
+      {
+        "name": "Light_B_Left",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.12499998057527205,
+          0.25821434286078304,
+          0.4910714446566526
+        ]
+      },
+      {
+        "name": "ForwardGrip_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17856948875955173,
+          0.37499628761298415,
+          0.2410700833871559
+        ]
+      },
+      {
+        "name": "Optic_H",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.23660714338932717,
+          0.453963040619227,
+          0.6249999971249558
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10825317086918013,
+          0.12500006848170978,
+          0.21428572246417332
+        ]
+      },
+      {
+        "name": "Laser_C_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.12053574568458965,
+          0.27678574592058164,
+          0.36160714779412273
+        ]
+      },
+      {
+        "name": "Light_D_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.21842940311346734,
+          0.19821431487798633,
+          0.5446428872535938
+        ]
+      },
+      {
+        "name": "Laser_C_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.12053574568458965,
+          0.27678574592058164,
+          0.36160714779412273
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17011198880417006,
+          0.19642842822854942,
+          0.5535710599708374
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_C",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11598554306796617,
+          0.13392862257896523,
+          0.29464300739067134
+        ]
+      },
+      {
+        "name": "Laser_A_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1383917173370719,
+          0.23214054923712274,
+          0.4553524464015769
+        ]
+      },
+      {
+        "name": "Optic_E",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.2142857094960553,
+          0.2745535121964445,
+          0.31473214740767713
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.09278843312391212,
+          0.10714292777995041,
+          0.23214220437706382
+        ]
+      },
+      {
+        "name": "Light_C_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.0982143317482301,
+          0.13392858803275245,
+          0.2187502035666507
+        ]
+      },
+      {
+        "name": "Rail_A_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.04285726213960775,
+          0.11607649851351366,
+          0.4910720207152897
+        ]
+      },
+      {
+        "name": "Rail_A_Down",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1160766796341964,
+          0.042857267436464674,
+          0.491072078510389
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.09278751510594571,
+          0.10714187006351654,
+          0.2321403820669047
+        ]
+      },
+      {
+        "name": "Laser_B_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.13839283159800936,
+          0.25000001617919343,
+          0.473214239911918
+        ]
+      },
+      {
+        "name": "Laser_A_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1383917173370719,
+          0.23214054923712274,
+          0.4553524464015769
+        ]
+      },
+      {
+        "name": "Rail_A_Up",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.11607656654502653,
+          0.04285729513779097,
+          0.49107202664015465
+        ]
+      },
+      {
+        "name": "Laser_D_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.14732141446854385,
+          0.2678569809663551,
+          0.44642856495386846
+        ]
+      },
+      {
+        "name": "ForwardGrip_A",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.18750000079827647,
+          0.27678296332751356,
+          0.6071370650615484
+        ]
+      },
+      {
+        "name": "Light_C_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.0982143317482301,
+          0.13392858803275245,
+          0.2187502035666507
+        ]
+      },
+      {
+        "name": "ForwardGrip_D",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.16069828665682245,
+          0.4106731898864233,
+          0.24997503182693165
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_B",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.10825317086918013,
+          0.12500008278543462,
+          0.388392384841873
+        ]
+      },
+      {
+        "name": "Bullet_SMG_D",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.04762663572494472,
+          0.05499450772674283,
+          0.163457131994101
+        ]
+      },
+      {
+        "name": "Bullet_SMG_A",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.04762663572494472,
+          0.05499450734523239,
+          0.1607785618536824
+        ]
+      },
+      {
+        "name": "Bullet_SMG_B",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.04762663572494472,
+          0.05499450734523239,
+          0.16077856517983452
+        ]
+      },
+      {
+        "name": "Bullet_SMG_C",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.04762663572494472,
+          0.05499450734523239,
+          0.16524284302095493
+        ]
+      },
+      {
+        "name": "SMG_J",
+        "main": true,
+        "meshCount": 14,
+        "expectedDimensionsStuds": [
+          0.24071943813136643,
+          1.4811027962720824,
+          2.9375002848960365
+        ]
+      },
+      {
+        "name": "SMG_H",
+        "main": true,
+        "meshCount": 7,
+        "expectedDimensionsStuds": [
+          0.2142857094960553,
+          1.3571428822983063,
+          2.9008929257592744
+        ]
+      },
+      {
+        "name": "SMG_I",
+        "main": true,
+        "meshCount": 7,
+        "expectedDimensionsStuds": [
+          0.2823373968047755,
+          1.5267857098757243,
+          2.669642759611221
+        ]
+      },
+      {
+        "name": "SMG_G",
+        "main": true,
+        "meshCount": 15,
+        "expectedDimensionsStuds": [
+          0.25892859058720735,
+          1.5758927811557368,
+          2.9910714633443356
+        ]
+      },
+      {
+        "name": "Muzzle_Suppressor_H",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.15178572918687547,
+          0.23214285047406508,
+          1.0044643481043034
+        ]
+      },
+      {
+        "name": "Muzzle_Brake_E",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.12371791526675223,
+          0.14285716574834717,
+          0.20535727144174795
+        ]
+      },
+      {
+        "name": "Muzzle_Flash Hider_E",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1190784919474806,
+          0.1375000000354989,
+          0.263392823478326
+        ]
+      },
+      {
+        "name": "Optic_Q",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.19642873001950126,
+          0.21875005610116244,
+          0.2857143080838281
+        ]
+      },
+      {
+        "name": "Optic_G",
+        "main": false,
+        "meshCount": 4,
+        "expectedDimensionsStuds": [
+          0.2053571133209126,
+          0.2723214158949474,
+          1.0491072153229677
+        ]
+      },
+      {
+        "name": "Optic_P",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.19642870341028484,
+          0.2633928329354204,
+          0.25000002100373925
+        ]
+      },
+      {
+        "name": "Optic_O",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.19642865019185202,
+          0.31249997238281363,
+          0.2589285961363504
+        ]
+      },
+      {
+        "name": "Optic_L",
+        "main": false,
+        "meshCount": 4,
+        "expectedDimensionsStuds": [
+          0.21428572280066358,
+          0.3171678080002048,
+          0.9196427843209675
+        ]
+      },
+      {
+        "name": "Optic_I",
+        "main": false,
+        "meshCount": 2,
+        "expectedDimensionsStuds": [
+          0.21428572280066352,
+          0.3035714498764316,
+          0.4196428206138669
+        ]
+      },
+      {
+        "name": "ForwardGrip_L",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.17857139131852556,
+          0.19154273912006428,
+          0.23214279681448327
+        ]
+      },
+      {
+        "name": "ForwardGrip_M",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1874998744044985,
+          0.23891139269159162,
+          0.22901785050833934
+        ]
+      },
+      {
+        "name": "ForwardGrip_N",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1785714312323502,
+          0.3124999968247027,
+          0.2455358542147592
+        ]
+      },
+      {
+        "name": "Laser_E_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1562499640775578,
+          0.24999993560787453,
+          0.4062498286703571
+        ]
+      },
+      {
+        "name": "Laser_E_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1562499640775578,
+          0.24999993560787453,
+          0.4062498286703571
+        ]
+      },
+      {
+        "name": "Light_E_Right",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1941070858655231,
+          0.13883240498592442,
+          0.558035744146257
+        ]
+      },
+      {
+        "name": "Light_E_Left",
+        "main": false,
+        "meshCount": 1,
+        "expectedDimensionsStuds": [
+          0.1941070858655231,
+          0.13883240498592442,
+          0.5580357441462571
+        ]
+      }
+    ]
+  }
+}

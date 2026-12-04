@@ -1,0 +1,8 @@
+Date / milestone / owner / branch: 2026-11-20 / playable Miasma / Codex supervised session / codex/phase-0-collaboration.
+Base SHA / head SHA: uncommitted; existing working changes preserved.
+Scope and acceptance criteria: user “lets go” authorizes shared playable-hero setup using existing movement and fitted native candidate. Preserve preview; no unrelated gameplay.
+Changed files and resulting behavior: roblox/shared/HeroRegistry.luau and HeroRig.luau, server/HeroService.server.luau, client/HeroAnimationController.client.luau, MovementController.client.luau, studio/InstallMiasmaPlayable.luau and Rojo mapping. Miasma StarterCharacter and server template installed in Studio. FPS default; V inspection in Studio only. Shared controllers support Motor6D/AnimationConstraint. Documentation updated.
+Validation performed and results: sprint 27; retained airborne momentum; crouch hip/knee poses; slide; Miasma death/respawn with gear and one idle track. Live 8-stud mantle completed and unanchored; 12-stud query rejected. Ten geometry checks pass; invalid template/script rejection passes. No console errors. Saved place version 14; Edit mode; not published.
+Blockers, risks, pending decisions: animations remain placeholders; multiplayer/latency and final deformation/feel need review. First-person arms not implemented. Model assets live in Studio; not in Git. No skin-strategy decision.
+Review verdict and reviewed SHA: local supervised validation passed, uncommitted; user visual approval pending.
+Next bounded task and authorization status: user playtest and creative review; no unattended character production or new gameplay authorized.

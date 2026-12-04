@@ -1,0 +1,26 @@
+{
+  "Left": {
+    "vertices_before": 1301,
+    "faces": 2600,
+    "moved": 457,
+    "max_displacement": 0.39454602092634133,
+    "bounds_preserved": true
+  },
+  "Right": {
+    "vertices_before": 1230,
+    "faces": 2460,
+    "moved": 495,
+    "max_displacement": 0.4167034176353398,
+    "bounds_preserved": true
+  },
+  "source_sha256": "407490302795bf15b3bbdaf941b36e68a925afc1c2a1ec928d6203708012f512",
+  "output_sha256": "d1f4be1f551e448c14d0cbb97b394bccf9295062c6221d998ce0f2984908a86c",
+  "output": "/Users/osafokenneth/Desktop/ApexRoblox/roblox-hero-shooter/asset-imports/miasma_rebuild/Miasma_v3_grip_pose.fbx",
+  "bytes": 2165925,
+  "preserved": [
+    "all joint and bind matrices",
+    "all existing skin weights",
+    "all original UVs and face topology",
+    "hand local bounds"
+  ]
+}

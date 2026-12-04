@@ -1,0 +1,416 @@
+{
+  "Heroes": {
+    "Echo": {
+      "LeftLowerArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://78869429039527",
+        "Texture": "rbxassetid://100992085398633"
+      },
+      "LowerTorso": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://72033269169253",
+        "Texture": "rbxassetid://100083809826354"
+      },
+      "Head": {
+        "Color": [
+          0.6392157077789307,
+          0.6352941393852234,
+          0.6470588445663452
+        ],
+        "Mesh": "rbxassetid://96203697459080",
+        "Texture": "rbxassetid://109052735014899"
+      },
+      "UpperTorso": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://120252557345308",
+        "Texture": "rbxassetid://104242694899624"
+      },
+      "RightHand": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://82060540736755",
+        "Texture": "rbxassetid://109854721924318"
+      },
+      "RightUpperLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://98220798008465",
+        "Texture": "rbxassetid://106204354101491"
+      },
+      "RightUpperArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://99798921777062",
+        "Texture": "rbxassetid://124432473410948"
+      },
+      "LeftUpperArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://79955121184506",
+        "Texture": "rbxassetid://92554624655552"
+      },
+      "RightLowerArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://76786293000083",
+        "Texture": "rbxassetid://102756855407189"
+      },
+      "LeftHand": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://78595520450157",
+        "Texture": "rbxassetid://71517410504852"
+      },
+      "LeftFoot": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://134627338189878",
+        "Texture": "rbxassetid://81650684081592"
+      },
+      "RightFoot": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://96037714371455",
+        "Texture": "rbxassetid://94439324110426"
+      },
+      "RightLowerLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://89245356112978",
+        "Texture": "rbxassetid://138734346840375"
+      },
+      "LeftUpperLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://87950286471209",
+        "Texture": "rbxassetid://108885977322885"
+      },
+      "LeftLowerLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://73220346212839",
+        "Texture": "rbxassetid://116732349710588"
+      }
+    },
+    "Vanguard": {
+      "LeftLowerArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://135151014825096",
+        "Texture": "rbxassetid://105678434767983"
+      },
+      "LowerTorso": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://81680141578924",
+        "Texture": "rbxassetid://125076531563378"
+      },
+      "Head": {
+        "Color": [
+          0.6392157077789307,
+          0.6352941393852234,
+          0.6470588445663452
+        ],
+        "Mesh": "rbxassetid://107256081323164",
+        "Texture": "rbxassetid://101746731007145"
+      },
+      "UpperTorso": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://133819330746059",
+        "Texture": "rbxassetid://107351871129976"
+      },
+      "RightHand": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://100149620832940",
+        "Texture": "rbxassetid://71592553469713"
+      },
+      "RightUpperLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://105981428829439",
+        "Texture": "rbxassetid://96808675409100"
+      },
+      "RightUpperArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://135677326311742",
+        "Texture": "rbxassetid://81322230123586"
+      },
+      "LeftUpperArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://75550020214978",
+        "Texture": "rbxassetid://77714906258512"
+      },
+      "RightLowerArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://91135911128333",
+        "Texture": "rbxassetid://94200249443729"
+      },
+      "LeftHand": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://105225126748232",
+        "Texture": "rbxassetid://139710641153596"
+      },
+      "LeftFoot": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://82045925529569",
+        "Texture": "rbxassetid://71316322027362"
+      },
+      "RightFoot": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://122411806984699",
+        "Texture": "rbxassetid://109699960166870"
+      },
+      "RightLowerLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://138660593910026",
+        "Texture": "rbxassetid://134865547950180"
+      },
+      "LeftUpperLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://83647351359248",
+        "Texture": "rbxassetid://118892004099953"
+      },
+      "LeftLowerLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://79154683994958",
+        "Texture": "rbxassetid://137477799693352"
+      }
+    },
+    "Miasma": {
+      "LeftLowerArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://75780138010827",
+        "Texture": "rbxassetid://73880408923123"
+      },
+      "LowerTorso": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://80795871756478",
+        "Texture": "rbxassetid://115411403256024"
+      },
+      "Head": {
+        "Color": [
+          0.6392157077789307,
+          0.6352941393852234,
+          0.6470588445663452
+        ],
+        "Mesh": "rbxassetid://132439444751298",
+        "Texture": "rbxassetid://127579520055785"
+      },
+      "UpperTorso": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://96368683694366",
+        "Texture": "rbxassetid://118658074359335"
+      },
+      "RightHand": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://116046457005233",
+        "Texture": "rbxassetid://109695268962969"
+      },
+      "RightUpperLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://97282856419839",
+        "Texture": "rbxassetid://121199829191785"
+      },
+      "RightUpperArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://74376744754008",
+        "Texture": "rbxassetid://77438247171347"
+      },
+      "LeftUpperArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://109996302869630",
+        "Texture": "rbxassetid://120521008795269"
+      },
+      "RightLowerArm": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://116257742627016",
+        "Texture": "rbxassetid://77222023386163"
+      },
+      "LeftHand": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://97804735904757",
+        "Texture": "rbxassetid://82380793982269"
+      },
+      "LeftFoot": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://132244113854316",
+        "Texture": "rbxassetid://115773941835946"
+      },
+      "RightFoot": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://139956522205153",
+        "Texture": "rbxassetid://91429945031130"
+      },
+      "RightLowerLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://118584184384682",
+        "Texture": "rbxassetid://112013341528584"
+      },
+      "LeftUpperLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://121128202455540",
+        "Texture": "rbxassetid://134706491573572"
+      },
+      "LeftLowerLeg": {
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Mesh": "rbxassetid://116381951139946",
+        "Texture": "rbxassetid://100054286368716"
+      }
+    }
+  },
+  "Revision": 3
+}

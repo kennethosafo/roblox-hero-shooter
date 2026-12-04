@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-25",
+  "presentation_cases": 70,
+  "max_right_contact_error_studs": 8.166871702997014e-05,
+  "max_left_contact_error_studs": 1.113187590817688e-05,
+  "max_sampled_sight_error_pixels": 0.9833270311355591,
+  "max_fov_error": 1.3544540405273438,
+  "shared_geometry_dynamics_assertions": 1481,
+  "actual_server_assertions": 600,
+  "max_actual_hit_line_error_studs": 3.814697265625e-05,
+  "runtime_original_glove_restoration": {
+    "world": true,
+    "first_person": true
+  },
+  "console": "clean in final Play session",
+  "visual_review": "AR_L hip/ADS and world, SMG_G hip, Pistol_G hip inspected. Human art/feel acceptance pending; numeric tests do not establish visual quality.",
+  "limitations": [
+    "Baked finger curl, no independent finger joints.",
+    "No remote-client/network-condition test in this pass.",
+    "Per-gun bespoke hand animation, reload fingers and third-person aim-pitch remain unfinished."
+  ],
+  "sources": {
+    "roblox/shared/WeaponHandling.luau": "21565b68d095ef1bc343af050f11a40de104e92e110cfb789484fbeea4482a04",
+    "roblox/shared/WeaponPose.luau": "4bc65739f656fcf73a3034633f327bd3812d7a0d32d4a3b7f6e86eb3af830f07",
+    "roblox/shared/WeaponHandPose.luau": "add7cd14c2202660ed15b82d4db38ae854f6eb9a61b05cfa331b1a747cd23664",
+    "roblox/shared/WeaponVisual.luau": "0e66cdfa6c9de17ddf0dcbdb27474a1d18306219b58603f8509b50fdc53fe1e2",
+    "roblox/client/HeroViewmodel.client.luau": "d259b551e96483b9d3268c75d3e278fe796abff28da6177dafbf9af2e2bf0af0",
+    "roblox/client/WeaponController.client.luau": "cb7ae42c22fb8dd196b06dd4e391512677d459da10134fed90d4f288a53ac5ca",
+    "roblox/server/WeaponService.luau": "26e79ded5d506bf2c1dacfe1990cda230adbbc4e2c4bcb6ec81f7c6b7620e64d"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "near": {
+    "hud": "> 1: AR_L  28/28  Energy\n   2: EMPTY\n2x optic\nLight 0   Heavy 0   Energy 0\nF loot  |  1 / 2 / X switch  |  R reload  |  RMB aim",
+    "fade": 1,
+    "visibleMeshes": 0,
+    "obstruction": 0.4969705731304233,
+    "captured": true
+  },
+  "clear": {
+    "obstruction": 3.508511524695549e-9,
+    "fov": 35.3372802734375,
+    "fade": 0,
+    "sightErrorPixels": 0,
+    "visibleMeshes": 13,
+    "captured": true
+  },
+  "nativeADS": {
+    "aimBlend": 1,
+    "pixelError": 0,
+    "blocked": false
+  }
+}

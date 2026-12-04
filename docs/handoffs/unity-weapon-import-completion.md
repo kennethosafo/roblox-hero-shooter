@@ -1,0 +1,8 @@
+Date / milestone / owner / branch: 2026-11-20 / static weapon import / Codex / codex/phase-0-collaboration.
+Base/head: uncommitted; earlier work preserved; no merges.
+Scope: import five supplied Unity weapon packs into FPS SHOOTER, not combat behavior.
+Changes: ServerStorage.WeaponAssets holds five pack collections, 34 main weapons plus attachments/ammunition, 477 meshes. Workspace.WeaponImportReview has 34 labelled copies left of spawn (X -12..-42, Z 8..38). Original assets untouched; six Model and 32 Image uploads recorded persistently. Four distinct palettes and 14 diffuse/normal pairs uploaded. SMG1 reassembled from three lossless mesh partitions. Reproducible preparation/repair/validation tools and manifests added.
+Validation: source mesh counts matched; all split faces/UVs/normals retained; all meshes within 20k triangles, bundles under 20 MB. Studio assertions: 34 main / 34 displays / 477 meshes, zero missing texture assignments, unanchored meshes or scripts. Representative screenshots inspected. Saved Team Create version 35, not published.
+Blockers/risks: sniper1/2 PBR materials remained white after successful texture downloads. Original diffuse maps now display; normal maps and original SurfaceAppearances preserved for retry. Package updates/reinserts can overwrite local repairs. Creative approval and exhaustive accessory visual review pending.
+Review verdict: static import delivered with two normal-map follow-ups; uncommitted.
+Next: user selects first weapon and authorizes equip/handling; no firing/damage implementation started. No purchases, installations, paid APIs or merges.

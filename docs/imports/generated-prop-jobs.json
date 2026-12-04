@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ShieldCell",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"ba27b9a6-a8c6-476c-8ea1-2586acb08d9b\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "ShieldBattery",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"440dd1f7-0bd2-44c7-b086-09aad857d2fa\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "HealthPack",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"594ced62-4023-4dc4-bb69-43e74c8118ce\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "MedKit",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"20cd0693-35e0-459e-9100-b2a325474b4f\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "BackpackWhite",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"8e1a5578-95c6-4f1a-9786-74f880c3ebc9\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "GasTrap",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"11caef67-93df-4d0d-85ca-fe7adef50dfc\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "GasGrenade",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"5d42cd32-5478-473d-9efe-5ebae0f58464\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "AmmoLight",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"281f963e-8dec-4c07-a8ef-e989d22f3a10\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "AmmoHeavy",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"e17b95e8-e9f0-41bc-939d-b088294fbd0e\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "AmmoEnergy",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"c56d9c2d-11ea-45ba-82d3-65008509e78a\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": "AmmoShells",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"jobId\":\"282acdd1-1267-4e67-82e8-7ed1bf7d73e0\",\"status\":\"Running\"}"
+        }
+      ],
+      "isError": false
+    }
+  }
+]

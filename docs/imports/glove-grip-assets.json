@@ -1,0 +1,33 @@
+{
+  "creator": 3501523353,
+  "models": {
+    "Right": {
+      "model": 79846824423202,
+      "revision": 2,
+      "mesh": 82001217992714,
+      "superseded_mesh": 97132584755321
+    },
+    "Left": {
+      "model": 87911524860999,
+      "revision": 2,
+      "mesh": 116489445240039,
+      "superseded_mesh": 132854517033451
+    }
+  },
+  "requests": {
+    "model_creates": 2,
+    "model_content_updates": 2,
+    "image_uploads": 0,
+    "expectedPrice_on_updates": 0
+  },
+  "source": "references/miasma-glove-source.json.gz",
+  "source_sha256": "6f2b6cd11848d63a68920a6a7f5c4d9d99d0e0cd5db9853181f6bb7c265ad564",
+  "notes": [
+    "Original project-owned Miasma mesh poses; no image or AI model generation.",
+    "Initial glTF import rotated raw mesh and bind matrices 180 degrees about Y; corrected by updating the same Model assets.",
+    "Original glove SurfaceAppearance color maps retained. No new images.",
+    "Runtime uses native baked MeshParts; mesh/image API setting unchanged.",
+    "2,424 right and 2,560 left triangles retained; 7 source body-chain bones per mesh; no independent finger bones added.",
+    "Model imports are archived in ServerStorage; runtime variants under ReplicatedStorage.HeroWeapons.GloveGripPoses are local copies."
+  ]
+}

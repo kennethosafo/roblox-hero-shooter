@@ -1,0 +1,38 @@
+{
+  "source": "/Users/osafokenneth/Desktop/unity/OpenW/Assets/Low Poly Guns/Models/Guns/smg1/smg1.fbx",
+  "source_sha256": "63a6b67bbc27da544e71803c72b7f3fc247ac8113f485e6dde2055516a2d6f9b",
+  "mode": "in-memory dry run; no FBX exported or uploaded",
+  "preserved": [
+    "all polygons",
+    "positions",
+    "corner normals",
+    "UV indices and palette coordinates",
+    "materials",
+    "model transforms",
+    "connections"
+  ],
+  "parts": [
+    {
+      "vertices": 9204,
+      "triangles": 18000,
+      "polygons": 9000,
+      "bytes": 582534,
+      "sha256": "84d6d5292c227e051fc6c1e8cc7facd34267378203f754cfda6f64984faeac97"
+    },
+    {
+      "vertices": 9342,
+      "triangles": 18000,
+      "polygons": 9000,
+      "bytes": 559724,
+      "sha256": "78425c984002b448ae77f14f7a59e3c179be3da07be54a0a2c4e936002f376c5"
+    },
+    {
+      "vertices": 6354,
+      "triangles": 12440,
+      "polygons": 6220,
+      "bytes": 454598,
+      "sha256": "3a1e8543490b1f5acc3a4e59fe11aa7339ffcb23650b24c1ee9180d0ac963448"
+    }
+  ],
+  "total_triangles": 48440
+}

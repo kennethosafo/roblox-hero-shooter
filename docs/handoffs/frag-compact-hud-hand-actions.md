@@ -1,0 +1,7 @@
+Date / milestone / owner / branch: 2026-11-27 / frag, compact HUD, first-person item actions / Codex / codex/phase-0-collaboration.
+Base SHA / head SHA: 6fcd854 / uncommitted, existing user work preserved.
+Scope: user authorized tactical image/key, smaller weapon cards, functional frag and healing/shield animation.
+Changes: Q tactical uses actual model viewport and key only. Weapon cards 350×142 versus 410×189, fixed viewport layering, retain ammo/attachments/two slots. Generated frag asset 131640456494988, original preserved in ServerStorage.GeneratedPropSources. Pickup beside spawn; pack stack two, normal capacity/drop support. 3 toggles equip, left mouse throws; restores previous weapon/stow state. Server sweeps bouncing projectile, three-second fuse, 18-stud blast, 100→25 damage falloff, shield-first, cover and team protection, self damage without EVO credit. Original rig hands hold generated medical/shield props with entry and repeated handling motion; cancellation/death cleans up.
+Validation: 20 runtime checks passed: stack/capacity, pickup, equip/toggle, invalid throw, consumption, movement/fuse, blast falloff, cover/range and shield absorption. Native 3/LMB throw verified. Shield and medical poses and populated compact cards visually inspected; console clean. Final self-EVO-credit fix is a narrow damage-attribution change.
+Risks: multiplayer latency/team play and third-person use animations are not verified; current animation is first-person procedural.
+Review: uncommitted, user visual feedback pending. No publishing/merge/install/purchase.

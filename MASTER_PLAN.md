@@ -21,7 +21,7 @@ Build an original, polished, stylized Roblox hero shooter inspired by the *feel*
 Each hero needs a passive, tactical, ultimate, animations, sound/VFX, clear counterplay, and original lore. Exact numbers, cooldowns, and final kits are **not approved yet**. Do not silently invent canonical specs. Prioritize cohesive original expression rather than exact copying.
 
 ## Gameplay pillars
-1. Fast and readable movement: acceleration, air control, sprint, crouch, slide, slope momentum, jump, climb/mantle, smooth transitions; tune experimentally in Roblox rather than assuming Apex engine values.
+1. Fast and readable movement: acceleration, air control, sprint, crouch, slide, slope momentum, jump, authored zipline routes for vertical travel, smooth transitions; tune experimentally in Roblox rather than assuming Apex engine values.
 2. Responsive weapon feel: aiming, recoil, reloads, hit feedback, replication, fair server validation.
 3. Eight distinguishable heroes and readable tactical/ultimate VFX.
 4. Multiplayer performance, anti-exploit validation, PC-first input with future mobile support.
@@ -56,4 +56,13 @@ Shared modular movement controller, character registry/config, passive/tactical/
 Before moving past each milestone: reproducible source files, successful Roblox import, no blocking script errors, clear screenshots/video, representative performance tests, user approval, updated PROGRESS.md and DECISIONS.md. Avoid claiming 'perfect' without measurement and playtests.
 
 ## Open decisions
-Exact camera model (first-person vs third-person vs hybrid), match format, ability specifications, weapon licensing, hero names, mobile performance targets, map and lore details. Ask rather than assume.
+Camera is first-person (user-selected 2026-11-20); viewmodel details remain open. Match format, ability specifications, weapon licensing, hero names, mobile performance targets, map and lore details. Ask rather than assume.
+
+## Supervised movement prototype — 2026-11-20
+User authorized the Phase 2 movement slice directly in FPS SHOOTER (place 126676433392842): core movement and slide. The user subsequently removed climbing/mantling/ledge grabbing and authorized proximity-prompt ziplines for vertical traversal, plus crouch/slide refinements. Source and validation: roblox/README.md. This does not mark other roadmap phases complete. Native Miasma generation is a separate unapproved visual candidate; skins versus full characters remains open.
+
+## Supervised weapon and feedback slice — 2026-11-24
+The user authorized the selected 20 imported guns (AR_L–P, SMG_F–J, Pistol_F–O), lootable attachments and three shared ammo types, two weapon slots, shooting, reload and ADS. The subsequent feedback pass authorizes hand-based holding, clipping prevention, shot/sight checks and strafe/feel tuning. Current source, provisional balance and actual validation: roblox/WEAPON_PROTOTYPE.md. Saved prototype version 59 does not approve final balance, art, multiplayer readiness or other roadmap milestones. Scope/gun generation is explicitly postponed; preserve the liked 2x/4x optics.
+
+## Three tribute POI multiplayer review slice — 2026-11-29
+User authorizes hiding Vector temporarily, repairing mixed character materials, and preparing three detailed combat POIs honoring active Miasma/Vanguard/Echo. Prepare multiplayer review sectors first; combining sectors into a battle royale map is later work. Current user correction explicitly keeps doorways and window openings empty (no door leaves or glass). Runtime selection, session free-for-all loadouts/respawn and modular connection markers support this review slice; final art, balance and real multiplayer performance approval remain pending. See docs/maps/POI_PLAYTEST.md.

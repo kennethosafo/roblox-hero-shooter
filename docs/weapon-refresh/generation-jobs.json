@@ -1,0 +1,122 @@
+{
+  "SMG_F": {
+    "jobId": "c155ec86-9939-4e5e-a6ab-eb733e691773",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"6bf0b0ec-a92c-42fc-a818-608a61960a81\",\"generationName\":\"Light-ammunition extremely fast firing compact SMG, narrow lightweight receiver, short barrel and straight detachable magazine, original R-99-role close-range weapon. For our Roblox first-person hero shooter, working ID SMG_F. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\",\"publishedAssetId\":\"98240006384544\",\"tag\":\"Assistant-973203ad-8c6a-4494-9b9d-3b64fecb0625\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"Light-ammunition extremely fast firing compact SMG, narrow lightweight receiver, short barrel and straight detachable magazine, original R-99-role close-range weapon. For our Roblox first-person hero shooter, working ID SMG_F. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\\\",\\\"tag\\\":\\\"Assistant-973203ad-8c6a-4494-9b9d-3b64fecb0625\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "SMG_H": {
+    "jobId": "bdbc8bf1-bc95-4136-b4bf-bce2d756bad0",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"23b04a2e-d121-4554-8e13-7278f787bffd\",\"generationName\":\"Heavy-ammunition fast firing compact SMG, slightly broader sturdy receiver and angled detachable magazine, original C.A.R.-role close-range weapon. For our Roblox first-person hero shooter, working ID SMG_H. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\",\"publishedAssetId\":\"81665275712236\",\"tag\":\"Assistant-ef1612cf-80a4-4174-9b91-f352cd8ea047\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"Heavy-ammunition fast firing compact SMG, slightly broader sturdy receiver and angled detachable magazine, original C.A.R.-role close-range weapon. For our Roblox first-person hero shooter, working ID SMG_H. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\\\",\\\"tag\\\":\\\"Assistant-ef1612cf-80a4-4174-9b91-f352cd8ea047\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "Pistol_G": {
+    "jobId": "d386a63f-5016-4e59-bc1a-18f59ea4e2d2",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"fa4d3c59-d691-431e-bd6e-456a6014ff80\",\"generationName\":\"compact matching semi-automatic pistols designed for akimbo dual wielding; generate ONE complete symmetrical pistol suitable for mirroring into left and right hand, unobstructed grip, short slide, separate magazine, no foregrip. For our Roblox first-person hero shooter, working ID Pistol_G. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\",\"publishedAssetId\":\"70475471926791\",\"tag\":\"Assistant-590079a3-a54d-47b9-8dda-f136b8f64f1d\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"compact matching semi-automatic pistols designed for akimbo dual wielding; generate ONE complete symmetrical pistol suitable for mirroring into left and right hand, unobstructed grip, short slide, separate magazine, no foregrip. For our Roblox first-person hero shooter, working ID Pistol_G. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\\\",\\\"tag\\\":\\\"Assistant-590079a3-a54d-47b9-8dda-f136b8f64f1d\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "EN_HEAT": {
+    "jobId": "7cadd850-84f6-4809-96f5-c9079170f041",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"c4c9a27a-49a9-4a3c-bde4-fd0a2844d794\",\"generationName\":\"original automatic energy support weapon with visible cooling vents and compact coil housing, heat-managed sustained fire role inspired by L-STAR mechanics, distinct original silhouette and no copied branded geometry. For our Roblox first-person hero shooter, working ID EN_HEAT. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\",\"publishedAssetId\":\"138577997089469\",\"tag\":\"Assistant-ad61c428-d4ac-47c4-a8c8-9deb041919c7\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"original automatic energy support weapon with visible cooling vents and compact coil housing, heat-managed sustained fire role inspired by L-STAR mechanics, distinct original silhouette and no copied branded geometry. For our Roblox first-person hero shooter, working ID EN_HEAT. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\\\",\\\"tag\\\":\\\"Assistant-ad61c428-d4ac-47c4-a8c8-9deb041919c7\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "EN_BURST": {
+    "jobId": "05c536ed-2caa-4ab7-91be-0a6e05f44e12",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"76e0f9a6-855a-4137-890f-58e244a18816\",\"generationName\":\"original energy burst assault rifle with visible capacitor charge indicator housing and angular upper receiver, charge-accelerating repeated bursts inspired by Nemesis mechanics, original silhouette not a branded replica. For our Roblox first-person hero shooter, working ID EN_BURST. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\",\"publishedAssetId\":\"82366439584017\",\"tag\":\"Assistant-a90f06dc-fee4-4947-b1ad-148f73f26602\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"original energy burst assault rifle with visible capacitor charge indicator housing and angular upper receiver, charge-accelerating repeated bursts inspired by Nemesis mechanics, original silhouette not a branded replica. For our Roblox first-person hero shooter, working ID EN_BURST. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\\\",\\\"tag\\\":\\\"Assistant-a90f06dc-fee4-4947-b1ad-148f73f26602\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "SG_PUMP": {
+    "jobId": "9bc000a1-4d0f-4b94-b427-9818ac79b096",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"8e55aec4-3b7c-475f-a597-0322cf63189c\",\"generationName\":\"original powerful pump-action close-range shotgun, robust short boxy receiver, long tubular magazine and distinct sliding pump fore-end. For our Roblox first-person hero shooter, working ID SG_PUMP. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\",\"publishedAssetId\":\"102675690427116\",\"tag\":\"Assistant-547f7da9-37b4-4264-85e0-9f075cb333f7\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"original powerful pump-action close-range shotgun, robust short boxy receiver, long tubular magazine and distinct sliding pump fore-end. For our Roblox first-person hero shooter, working ID SG_PUMP. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\\\",\\\"tag\\\":\\\"Assistant-547f7da9-37b4-4264-85e0-9f075cb333f7\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "SG_AUTO": {
+    "jobId": "c785d326-d7fc-4700-a8f7-5ce364d3b8c6",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"2b9e6f64-5434-4d73-ae23-a676ad0b1b49\",\"generationName\":\"original compact automatic shotgun, broad receiver with separate detachable box magazine, sturdy shoulder stock and short thick barrel. For our Roblox first-person hero shooter, working ID SG_AUTO. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\",\"publishedAssetId\":\"82199778086968\",\"tag\":\"Assistant-90f34e98-c8ec-4fdc-adf0-d9ee9ab35d90\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"original compact automatic shotgun, broad receiver with separate detachable box magazine, sturdy shoulder stock and short thick barrel. For our Roblox first-person hero shooter, working ID SG_AUTO. Match the approved Longwatch sniper's stylized low-poly angular charcoal, steel grey and dark navy surfaces with restrained muted yellow trim. Clean readable flat colours, no text or logos. Comfortable distinct pistol grip; separate functional receiver, magazine, barrel and stock where appropriate. Bare attachment rails: NO installed scope, suppressor or optional attachments. Complete firearm only, no character or hands. Muzzle along negative Z, upper rail positive Y. Cohesive original game design.\\\",\\\"tag\\\":\\\"Assistant-90f34e98-c8ec-4fdc-adf0-d9ee9ab35d90\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "AR_L": {
+    "jobId": "06a857eb-9462-43ad-8dea-f1872f02cfe8",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"61a63cb7-0006-42e0-88f6-d3cc3a5b203c\",\"generationName\":\"Original energy automatic assault rifle with compact capacitor housing, working ID AR_L, replacing the retained reference gun in our Roblox hero shooter. Match Longwatch sniper: stylized low-poly angular charcoal receiver, flat steel grey panels, dark navy stock and a restrained muted yellow edge stripe. Separate pistol grip and magazine, bare top rail with no scope, no suppressor, no optional attachments. No logos, text, character or hands. Muzzle points negative Z; rail positive Y. Cohesive original design.\",\"publishedAssetId\":\"90471798088690\",\"tag\":\"Assistant-79df42b2-1e3b-4a69-ac5a-dafbd8731d21\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"Original energy automatic assault rifle with compact capacitor housing, working ID AR_L, replacing the retained reference gun in our Roblox hero shooter. Match Longwatch sniper: stylized low-poly angular charcoal receiver, flat steel grey panels, dark navy stock and a restrained muted yellow edge stripe. Separate pistol grip and magazine, bare top rail with no scope, no suppressor, no optional attachments. No logos, text, character or hands. Muzzle points negative Z; rail positive Y. Cohesive original design.\\\",\\\"tag\\\":\\\"Assistant-79df42b2-1e3b-4a69-ac5a-dafbd8731d21\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "AR_M": {
+    "jobId": "eb3c7de4-427b-4cba-891a-a763f36c820b",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"ecd5aaea-8947-4de9-810b-53e458efbf5d\",\"generationName\":\"Original heavy automatic assault rifle with broad robust receiver, working ID AR_M, replacing the retained reference gun in our Roblox hero shooter. Match Longwatch sniper: stylized low-poly angular charcoal receiver, flat steel grey panels, dark navy stock and a restrained muted yellow edge stripe. Separate pistol grip and magazine, bare top rail with no scope, no suppressor, no optional attachments. No logos, text, character or hands. Muzzle points negative Z; rail positive Y. Cohesive original design.\",\"publishedAssetId\":\"137993274309987\",\"tag\":\"Assistant-149d93f1-94cd-44ce-9ee3-f293564de85e\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"Original heavy automatic assault rifle with broad robust receiver, working ID AR_M, replacing the retained reference gun in our Roblox hero shooter. Match Longwatch sniper: stylized low-poly angular charcoal receiver, flat steel grey panels, dark navy stock and a restrained muted yellow edge stripe. Separate pistol grip and magazine, bare top rail with no scope, no suppressor, no optional attachments. No logos, text, character or hands. Muzzle points negative Z; rail positive Y. Cohesive original design.\\\",\\\"tag\\\":\\\"Assistant-149d93f1-94cd-44ce-9ee3-f293564de85e\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "AR_N": {
+    "jobId": "3c7373a6-57c5-4bee-9d05-b125d63d3a7f",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"Completed\",\"jobResult\":{\"structuredContent\":{\"generationId\":\"100b9a0f-806f-4534-9576-b25e83362ebb\",\"generationName\":\"Original semi-automatic precision marksman rifle with a longer barrel and short box magazine, working ID AR_N, replacing the retained reference gun in our Roblox hero shooter. Match Longwatch sniper: stylized low-poly angular charcoal receiver, flat steel grey panels, dark navy stock and a restrained muted yellow edge stripe. Separate pistol grip and magazine, bare top rail with no scope, no suppressor, no optional attachments. No logos, text, character or hands. Muzzle points negative Z; rail positive Y. Cohesive original design.\",\"publishedAssetId\":\"136357018044698\",\"tag\":\"Assistant-2e3df82a-b674-4d82-88dd-7509a2fe76ac\"},\"content\":[{\"text\":\"{\\\"generationName\\\":\\\"Original semi-automatic precision marksman rifle with a longer barrel and short box magazine, working ID AR_N, replacing the retained reference gun in our Roblox hero shooter. Match Longwatch sniper: stylized low-poly angular charcoal receiver, flat steel grey panels, dark navy stock and a restrained muted yellow edge stripe. Separate pistol grip and magazine, bare top rail with no scope, no suppressor, no optional attachments. No logos, text, character or hands. Muzzle points negative Z; rail positive Y. Cohesive original design.\\\",\\\"tag\\\":\\\"Assistant-2e3df82a-b674-4d82-88dd-7509a2fe76ac\\\"}\",\"type\":\"text\"}],\"isError\":false}}"
+        }
+      ],
+      "isError": false
+    }
+  }
+}

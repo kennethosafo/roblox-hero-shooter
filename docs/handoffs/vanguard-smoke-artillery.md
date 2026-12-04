@@ -1,0 +1,8 @@
+Date / milestone / owner / branch: 2026-11-28 / Vanguard smoke/artillery / Codex / codex/phase-0-collaboration.
+Base/head: 6fcd854 / uncommitted, prior dirty work preserved.
+Scope: Generated smoke launcher and missiles, hold-to-direct tactical and ultimate, effective bounded smoke.
+Changes: VanguardConfig/Trajectory/Visual/Smoke, authoritative ability service/bootstrap and client presentation; compact HUD icons/cooldowns, offhand contact/retract and layered sound/dust/blast cues. Generated assets 72096761385681, 71050248222644, 86720181142455; originals retained. Q: two charges, three cloud pockets, 18s lifetime, 25s recharge. Z: five-by-three forward sky-drop, land/arm/rolling detonation, 120s cooldown. Each blast: 40 shield-first damage, 11-stud radius, 3s slow. Cover/roofs/team checks and self-credit exclusion. These values are provisional.
+Validation: Play fixture passed fourteen checks covering damage/cover/radius/slow/roofs/validation/expiry/timing/cleanup. Native Q/Z exercised; final Q consumed one charge, produced three zones and cleared hand/launcher overrides. Concealed target restored after smoke removal. Actual player-inside fog reached .97 density and restored original fog/Atmosphere on exit. Camera-override/expired-smoke probes excluded. Transient syntax error corrected, final console clean. No new video after user declined, no video deliverable.
+Risks: Final look/balance approval, wall leakage and real multiplayer/performance review pending. Client visibility is cosmetic; bullets pass through smoke.
+Review: Self-check, uncommitted. Preferred Vanguard identity and Miasma first-person motion preserved. No publish/purchase/install/merge.
+Next: User ability testing, then remaining hero abilities if authorized.

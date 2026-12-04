@@ -1,0 +1,17 @@
+{
+  "approved_by_user": true,
+  "model_asset": "76305390947352",
+  "operation": "5b28fc56-ce53-44e1-8a2a-e3c187202295",
+  "creator_user_id": "3501523353",
+  "uploads": 1,
+  "image_uploads": 0,
+  "moderation": "Approved",
+  "left_mesh": "105403563561685",
+  "right_mesh": "81300002517137",
+  "source_instance": "ServerStorage.MiasmaV3GripPoseSource",
+  "template_folder": "ReplicatedStorage.HeroWeapons.GloveGripPoses",
+  "source_left_mesh": "97804735904757",
+  "source_right_mesh": "116046457005233",
+  "source_body_version": 3,
+  "notes": "Original rig and materials retained; imported wrist-origin differences below .009 studs. Shapes are preset curls, not individually animated fingers."
+}

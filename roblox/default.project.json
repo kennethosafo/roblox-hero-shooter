@@ -1,0 +1,340 @@
+{
+  "name": "BREAKLINE",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "HeroMovement": {
+        "$className": "Folder",
+        "MovementConfig": {
+          "$path": "shared/MovementConfig.luau"
+        },
+        "MovementQuery": {
+          "$path": "shared/MovementQuery.luau"
+        },
+        "Settings": {
+          "$className": "Folder",
+          "$attributes": {
+            "UseExperienceConfig": false
+          }
+        },
+        "Intent": {
+          "$className": "RemoteEvent"
+        },
+        "$ignoreUnknownInstances": true,
+        "HeroRegistry": {
+          "$path": "shared/HeroRegistry.luau"
+        },
+        "HeroRig": {
+          "$path": "shared/HeroRig.luau"
+        },
+        "HeroPosture": {
+          "$path": "shared/HeroPosture.luau"
+        },
+        "MovementDynamics": {
+          "$path": "shared/MovementDynamics.luau"
+        },
+        "HeroArmStyles": {
+          "$path": "shared/HeroArmStyles.luau"
+        },
+        "WorldLocomotion": {
+          "$path": "shared/WorldLocomotion.luau"
+        }
+      },
+      "HeroWeapons": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "WeaponConfig": {
+          "$path": "shared/WeaponConfig.luau"
+        },
+        "WeaponInventory": {
+          "$path": "shared/WeaponInventory.luau"
+        },
+        "WeaponVisual": {
+          "$path": "shared/WeaponVisual.luau"
+        },
+        "WeaponPose": {
+          "$path": "shared/WeaponPose.luau"
+        },
+        "Action": {
+          "$className": "RemoteEvent"
+        },
+        "State": {
+          "$className": "RemoteEvent"
+        },
+        "Shot": {
+          "$className": "RemoteEvent"
+        },
+        "Tuning": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "WeaponEffects": {
+          "$path": "shared/WeaponEffects.luau"
+        },
+        "WeaponHandling": {
+          "$path": "shared/WeaponHandling.luau"
+        },
+        "WeaponBallistics": {
+          "$path": "shared/WeaponBallistics.luau"
+        },
+        "WeaponHandPose": {
+          "$path": "shared/WeaponHandPose.luau"
+        },
+        "WeaponPresentation": {
+          "$path": "shared/WeaponPresentation.luau"
+        },
+        "WeaponScope": {
+          "$path": "shared/WeaponScope.luau"
+        },
+        "WeaponFiring": {
+          "$path": "shared/WeaponFiring.luau"
+        },
+        "WeaponFit": {
+          "$path": "shared/WeaponFit.luau"
+        },
+        "SurvivalConfig": {
+          "$path": "shared/SurvivalConfig.luau"
+        },
+        "SupplyVisual": {
+          "$path": "shared/SupplyVisual.luau"
+        },
+        "WeaponHUD": {
+          "$path": "shared/WeaponHUD.luau"
+        },
+        "GeneratedPropVisual": {
+          "$path": "shared/GeneratedPropVisual.luau"
+        },
+        "CharacterHolding": {
+          "$path": "shared/CharacterHolding.luau"
+        },
+        "HoldingPoses": {
+          "$path": "shared/HoldingPoses.luau"
+        },
+        "FirstPersonItemPoses": {
+          "$path": "shared/FirstPersonItemPoses.luau"
+        },
+        "FragTrajectory": {
+          "$path": "shared/FragTrajectory.luau"
+        },
+        "ThrowPreview": {
+          "$path": "shared/ThrowPreview.luau"
+        },
+        "SoundPalette": {
+          "$path": "shared/SoundPalette.luau"
+        },
+        "SoundDesign": {
+          "$path": "shared/SoundDesign.luau"
+        },
+        "SoundCue": {
+          "$className": "RemoteEvent"
+        }
+      },
+      "HeroAbilities": {
+        "$className": "Folder",
+        "GasAbilityConfig": {
+          "$path": "shared/GasAbilityConfig.luau"
+        },
+        "GasVisual": {
+          "$path": "shared/GasVisual.luau"
+        },
+        "Action": {
+          "$className": "RemoteEvent"
+        },
+        "Feedback": {
+          "$className": "RemoteEvent"
+        },
+        "GasTrajectory": {
+          "$path": "shared/GasTrajectory.luau"
+        },
+        "VanguardConfig": {
+          "$path": "shared/VanguardConfig.luau"
+        },
+        "VanguardTrajectory": {
+          "$path": "shared/VanguardTrajectory.luau"
+        },
+        "VanguardVisual": {
+          "$path": "shared/VanguardVisual.luau"
+        },
+        "VanguardSmoke": {
+          "$path": "shared/VanguardSmoke.luau"
+        },
+        "VanguardAction": {
+          "$className": "RemoteEvent"
+        },
+        "VanguardModels": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "EchoConfig": {
+          "$path": "shared/EchoConfig.luau"
+        },
+        "EchoPresentation": {
+          "$path": "shared/EchoPresentation.luau"
+        },
+        "EchoAction": {
+          "$className": "RemoteEvent"
+        },
+        "VectorConfig": {
+          "$path": "shared/VectorConfig.luau"
+        },
+        "VectorQuery": {
+          "$path": "shared/VectorQuery.luau"
+        },
+        "VectorMotion": {
+          "$path": "shared/VectorMotion.luau"
+        },
+        "VectorAction": {
+          "$className": "RemoteEvent"
+        },
+        "VectorVisual": {
+          "$path": "shared/VectorVisual.luau"
+        },
+        "VectorModels": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "VectorCable": {
+          "$path": "shared/VectorCable.luau"
+        }
+      },
+      "HeroProps": {
+        "$className": "Folder",
+        "Models": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        }
+      },
+      "HeroPlaytest": {
+        "$className": "Folder",
+        "PlaytestConfig": {
+          "$path": "shared/PlaytestConfig.luau"
+        },
+        "Action": {
+          "$className": "RemoteEvent"
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "HeroMovementController": {
+          "$path": "client/MovementController.client.luau"
+        },
+        "$ignoreUnknownInstances": true,
+        "HeroAnimationController": {
+          "$path": "client/HeroAnimationController.client.luau"
+        },
+        "HeroViewmodel": {
+          "$path": "client/HeroViewmodel.client.luau"
+        },
+        "HeroWeaponController": {
+          "$path": "client/WeaponController.client.luau"
+        },
+        "HeroInventoryHUD": {
+          "$path": "client/InventoryHUD.client.luau"
+        },
+        "HeroGasAbilities": {
+          "$path": "client/GasAbilities.client.luau"
+        },
+        "HeroFragController": {
+          "$path": "client/FragController.client.luau"
+        },
+        "HeroHandActions": {
+          "$path": "client/HandActions.client.luau"
+        },
+        "HeroSoundDirector": {
+          "$path": "client/SoundDirector.client.luau"
+        },
+        "HeroVanguardAbilities": {
+          "$path": "client/VanguardAbilities.client.luau"
+        },
+        "HeroEchoAbilities": {
+          "$path": "client/EchoAbilities.client.luau"
+        },
+        "HeroVectorAbilities": {
+          "$path": "client/VectorAbilities.client.luau"
+        },
+        "HeroPlaytestLobby": {
+          "$path": "client/PlaytestLobby.client.luau"
+        }
+      },
+      "$ignoreUnknownInstances": true
+    },
+    "ServerScriptService": {
+      "HeroMovementServer": {
+        "$path": "server/MovementServer.server.luau"
+      },
+      "$ignoreUnknownInstances": true,
+      "HeroService": {
+        "$path": "server/HeroService.server.luau"
+      },
+      "HeroZiplineService": {
+        "$path": "server/ZiplineService.luau"
+      },
+      "HeroZiplineServer": {
+        "$path": "server/ZiplineServer.server.luau"
+      },
+      "HeroWeaponService": {
+        "$path": "server/WeaponService.luau"
+      },
+      "HeroWeaponServer": {
+        "$path": "server/WeaponServer.server.luau"
+      },
+      "HeroSurvivalService": {
+        "$path": "server/SurvivalService.luau"
+      },
+      "HeroGasAbilityService": {
+        "$path": "server/GasAbilityService.luau"
+      },
+      "HeroGasAbilityServer": {
+        "$path": "server/GasAbilityServer.server.luau"
+      },
+      "HeroFragGrenadeService": {
+        "$path": "server/FragGrenadeService.luau"
+      },
+      "HeroPreviewLab": {
+        "$path": "server/HeroPreviewLab.server.luau"
+      },
+      "HeroVanguardAbilityService": {
+        "$path": "server/VanguardAbilityService.luau"
+      },
+      "HeroVanguardAbilityServer": {
+        "$path": "server/VanguardAbilityServer.server.luau"
+      },
+      "HeroEchoAbilityService": {
+        "$path": "server/EchoAbilityService.luau"
+      },
+      "HeroEchoAbilityServer": {
+        "$path": "server/EchoAbilityServer.server.luau"
+      },
+      "HeroVectorAbilityService": {
+        "$path": "server/VectorAbilityService.luau"
+      },
+      "HeroVectorAbilityServer": {
+        "$path": "server/VectorAbilityServer.server.luau"
+      },
+      "HeroLootFall": {
+        "$path": "server/LootFall.luau"
+      },
+      "HeroPlaytestService": {
+        "$path": "server/PlaytestService.luau"
+      },
+      "HeroPlaytestServer": {
+        "$path": "server/PlaytestServer.server.luau"
+      },
+      "HeroPartyService": {
+        "$path": "server/PartyService.luau"
+      },
+      "HeroMatchmakingBridge": {
+        "$path": "server/MatchmakingBridge.luau"
+      }
+    },
+    "$ignoreUnknownInstances": true,
+    "ReplicatedFirst": {
+      "$className": "ReplicatedFirst",
+      "BreaklineLoading": {
+        "$path": "replicated-first/BreaklineLoading.client.luau"
+      },
+      "$ignoreUnknownInstances": true
+    }
+  }
+}

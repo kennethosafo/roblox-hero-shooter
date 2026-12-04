@@ -1,0 +1,167 @@
+{
+  "date": "2026-11-24",
+  "savedPlaceVersion": 59,
+  "published": false,
+  "generatedAssets": false,
+  "serviceChecks": 600,
+  "weaponsTested": 20,
+  "maxHitLineErrorStuds": 3.4119690099032596e-05,
+  "presentationVariants": 70,
+  "maxSightErrorPixels": 0.03416067734360695,
+  "maxRightGripErrorStuds": 1.0925712103926344e-06,
+  "maxLeftGripErrorStuds": 0.1503298580646515,
+  "wallAndNativeADS": {
+    "near": {
+      "hud": "> 1: AR_L  28/28  Energy\n   2: EMPTY\n2x optic\nLight 0   Heavy 0   Energy 0\nF loot  |  1 / 2 / X switch  |  R reload  |  RMB aim",
+      "fade": 1,
+      "visibleMeshes": 0,
+      "obstruction": 0.4969705731304233,
+      "captured": true
+    },
+    "clear": {
+      "obstruction": 3.508511524695549e-09,
+      "fov": 35.3372802734375,
+      "fade": 0,
+      "sightErrorPixels": 0,
+      "visibleMeshes": 13,
+      "captured": true
+    },
+    "nativeADS": {
+      "aimBlend": 1,
+      "pixelError": 0,
+      "blocked": false
+    }
+  },
+  "movement": [
+    {
+      "duration": 1.7500671666675771,
+      "distance": 19.11943244934082,
+      "name": "Walk",
+      "maxJumpY": 1.949155193869956e-05,
+      "speed": 0,
+      "reverseDelay": -1,
+      "maxSpeed": 18,
+      "states": {
+        "Walk": 106
+      }
+    },
+    {
+      "duration": 1.7343947500012291,
+      "distance": 17.920684814453125,
+      "name": "Strafe",
+      "maxJumpY": 1.949155193869956e-05,
+      "speed": 0,
+      "reverseDelay": -1,
+      "maxSpeed": 18,
+      "states": {
+        "Walk": 105
+      }
+    },
+    {
+      "duration": 41.94478624999829,
+      "distance": 0.8253326416015625,
+      "name": "Counterstrafe",
+      "maxJumpY": 1.949155193869956e-05,
+      "speed": 0,
+      "reverseDelay": 0.06616862499868148,
+      "maxSpeed": 18,
+      "states": {
+        "Walk": 2518
+      }
+    },
+    {
+      "duration": 1.7843410833338567,
+      "distance": 19.119503021240234,
+      "name": "Diagonal",
+      "maxJumpY": 1.949155193869956e-05,
+      "speed": 0,
+      "reverseDelay": -1,
+      "maxSpeed": 18,
+      "states": {
+        "Walk": 108
+      }
+    },
+    {
+      "duration": 3.1324832916689047,
+      "distance": 15.345748901367188,
+      "name": "ADS strafe",
+      "maxJumpY": 1.949155193869956e-05,
+      "speed": 0,
+      "reverseDelay": -1,
+      "maxSpeed": 15.479999542236328,
+      "states": {
+        "Walk": 189
+      }
+    },
+    {
+      "duration": 1.9829388333346287,
+      "distance": 37.556297302246094,
+      "name": "Sprint jump",
+      "maxJumpY": 49.48749542236328,
+      "speed": 0,
+      "reverseDelay": -1,
+      "maxSpeed": 28,
+      "states": {
+        "Sprint": 72,
+        "Walk": 48
+      }
+    },
+    {
+      "duration": 1.866148916666134,
+      "distance": 43.05371856689453,
+      "name": "Sprint slide",
+      "maxJumpY": 0.7993532419204712,
+      "speed": 18.45415687561035,
+      "reverseDelay": -1,
+      "maxSpeed": 29.78817367553711,
+      "states": {
+        "Sprint": 60,
+        "Slide": 41,
+        "Walk": 12
+      }
+    }
+  ],
+  "sourceSHA256": {
+    "roblox/studio/BuildWeaponLab.luau": "52dd9ed0ebd2847738548d3d1de7dc8bfc4fe5cb7e305cf263e5a8d4b8008257",
+    "roblox/studio/ValidateMovement.luau": "849c4df1eee7970370a5c9fb20288829fccdfc32ee3b55af1aa379eeae2b74f0",
+    "roblox/studio/BuildZiplineLab.luau": "d89362e5c1591fd30819d11c786f2c287df6eee5f6e015e57b87a84ee70bce6c",
+    "roblox/studio/InstallMiasmaPlayable.luau": "5221c9ca1d0c6eb92b41bc20b6a8c238406246b24ad623800c183b31681f7701",
+    "roblox/studio/DressMiasmaPrototype.luau": "fd0e1e804b470bbc9a216ff3d9249447b7644ca3e5496d82d70435c4a53aee13",
+    "roblox/studio/PrepareWeaponEffects.luau": "446d5a7a0aff1d0acdf8cece1a0f2c97a68cf821648a772afc50f92954569151",
+    "roblox/studio/FitMiasmaGear.luau": "c14742c5deaf08e6c7d2b3c9bc3fe753db3c52753a1e5b89b72e00590a04c500",
+    "roblox/studio/BuildMovementCourse.luau": "fa77376a7d6eeff440a60b4cb55f4cccb9f0e53f53f6d39808da24c137fe7118",
+    "roblox/tests/ValidateFeedbackService.server.luau": "d431062e07c93cefe1f9419c931b6641f75307c9c7cb30783674b4cef3ef2dfc",
+    "roblox/tests/CycleWeaponPresentation.server.luau": "71b6ad691763624e3ea7cac77e871b19d2c3ef61c46f7f92b17b63bfa79b5388",
+    "roblox/tests/TraceFeedbackMovement.client.luau": "0341b8deaa05bb567a1177fdc2913606d639b766b789faafd5e779a17f079256",
+    "roblox/tests/ValidateWeaponInventory.luau": "7598e88d29ba7c9e6b8f5ce06c45bcfac39f684660038bea444930745229f650",
+    "roblox/tests/ValidateWeaponPresentation.client.luau": "43e7b56008ad89da592547086ace7e86f618766b3fd2df8990245b558ebcaa0f",
+    "roblox/tests/ValidateFeedbackShared.luau": "89d9b15e328ec06208444afe4044fc387c858cc05b939073e00c68115f662417",
+    "roblox/tests/ValidateWeaponService.server.luau": "05325430c99eddaa15977fd8ac74886b77a253ca3ade210383c88aec90244481",
+    "roblox/server/ZiplineServer.server.luau": "dd5f6f976ca1a2fcf939f95d7002d7b11cf3e7fd2f80a6239200c4bfe7754543",
+    "roblox/server/ZiplineService.luau": "dc5e34fe7f6b2235fa96b9131cd3161bf81965a6617d4433598ac0f7ebd28215",
+    "roblox/server/MovementServer.server.luau": "44e0be19b4afc77dabaecdb99598a3495c38d82842033f0fcf3d9849876b8361",
+    "roblox/server/WeaponService.luau": "edcd212020b83065d89baadfd9d43baf67d0222be47bf084838aa18982ac11a5",
+    "roblox/server/HeroService.server.luau": "a2716b741f2d67f3f7a8b4174aab4a0a24691cd7c4b67e7d78eaaf3153a40406",
+    "roblox/server/WeaponServer.server.luau": "35f6c3ae6cd9e7d9f377482bdf2b11e58d9953528db448003f28582b056ce05c",
+    "roblox/shared/HeroPosture.luau": "23b188f747341da353d818146cd55af52ba305db984aee8a36919a4349b4bead",
+    "roblox/shared/MovementConfig.luau": "58e1a73c239ed3f54a6f5da2f0d64108fd35fe106e5dc980d7fb582e1701c4b2",
+    "roblox/shared/HeroRig.luau": "d11395309ef43077a01a5e2de29f8a70c134084432b00eedc45ff534c1a94477",
+    "roblox/shared/WeaponPose.luau": "4827291c5b3476883f2c6722ec81591cd255e663e1781d1f0a2cc2fd88f79a90",
+    "roblox/shared/WeaponInventory.luau": "4eee53236a660515ff768c31f7c68d730db438d15e7dd284ed25a0733e39e416",
+    "roblox/shared/MovementQuery.luau": "697e821c7af46452c50335f3427ff486805516a340688006ad50326b1fb8d92f",
+    "roblox/shared/WeaponBallistics.luau": "a26becff1131f67cfba079e86a02109efb252b18016998d4f64b4afc660277e7",
+    "roblox/shared/WeaponConfig.luau": "03de91ef824d6ca34d4462b2a672c7c6a1d3b382db94bf00c1a7d7e62cb22258",
+    "roblox/shared/WeaponVisual.luau": "4e34887ec2c3fc57747fe107cbe282e68171546e03974274837cc791f3353dd5",
+    "roblox/shared/HeroRegistry.luau": "a36912f71f1d61938070a67d10bd4ae9a5565026f01fa1326c9a3e43797336b1",
+    "roblox/shared/WeaponEffects.luau": "77cf83bd81336cd0076879e01b0e5632cb37f181d44c82fc3fdf72342c581a56",
+    "roblox/shared/WeaponHandling.luau": "a834a7c905ad99eeb2848355ec1c1810d111867c019ddc6e8fa29105fdd6b5d4",
+    "roblox/shared/MovementDynamics.luau": "8edcbe5febccaf161d7425731e32a2da02f109dddb3bf5e65b2b92aa8364578c",
+    "roblox/weapon-import/create-review-display.luau": "144f3a9e056b9ef4eca7659a8628d342a950cf512b23d002d31ba2ff8dac1044",
+    "roblox/weapon-import/validate-imports.luau": "4ecff40dbb00ab74bd59224339d4b7c2e9bb4f1a759c6b18621dc683d956534a",
+    "roblox/weapon-import/organize-imports.luau": "8eebec303a75b46bbfd42c4cabd8becb699cd9825b2b376f754143ae209d494e",
+    "roblox/client/WeaponController.client.luau": "0476479d430e74eabd71108ebbbcea624f3ef2e7e5aaea8136782a24280a4725",
+    "roblox/client/HeroViewmodel.client.luau": "5ab613df4580d5db9c7277dd8b40a49ae40bab0122324182888ff32959a75eb7",
+    "roblox/client/HeroAnimationController.client.luau": "01c1ee1d5cafd5bba063c6746fb9f3c0b90a12f6f390786423ffb6eff1e0d7bd",
+    "roblox/client/MovementController.client.luau": "47d6682eb01d4f1e187e283e89ac76cbe811df3b22356c126f7332591cefb0bf"
+  }
+}

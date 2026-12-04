@@ -1,0 +1,206 @@
+{
+  "pilot": {
+    "name": "SMG_F",
+    "operationId": "772fcc19-dc16-414c-9b00-baa0431aaf52",
+    "status": "inserted; local repairs saved in place version 35",
+    "source": "/Users/osafokenneth/Desktop/unity/OpenW/Assets/Low Poly SMG Weapon Pack 2/Models/Weapons/SMG_F.fbx",
+    "assetId": "85966133339995"
+  },
+  "SMG2_palette": {
+    "operationId": "e6f8f1b9-cd92-4e70-8709-e1da30c728ee",
+    "status": "Approved",
+    "assetId": "123149846333084"
+  },
+  "SMG2": {
+    "operationId": "3cdb1c07-b896-4fd7-b3b0-1278cb225fc1",
+    "status": "inserted; local repairs saved in place version 35",
+    "assetId": "108204584645861"
+  },
+  "AR3": {
+    "operationId": "74602243-6732-40c4-b051-6d9d9c9b74bf",
+    "status": "inserted; local repairs saved in place version 35",
+    "assetId": "139068766615191"
+  },
+  "Guns": {
+    "operationId": "0f6f02fe-9046-42ee-a250-a05136c4f985",
+    "status": "inserted; local repairs saved in place version 35",
+    "assetId": "113368105660590"
+  },
+  "Pistol2": {
+    "operationId": "b88b9bb7-3c4c-4c47-a42c-de28f9491c89",
+    "status": "inserted; local repairs saved in place version 35",
+    "assetId": "113611062707483"
+  },
+  "Pistol3": {
+    "operationId": "e627f2b9-1ef0-43a9-88fb-f9567eb4a73d",
+    "status": "inserted; local repairs saved in place version 35",
+    "assetId": "80115818952637"
+  },
+  "texture_AR3": {
+    "operationId": "30c47093-1f47-4da9-8e79-31aa9cca3b96",
+    "status": "Approved",
+    "assetId": "95238648399602"
+  },
+  "texture_Guns_sniper2_diffuse": {
+    "operationId": "a41821bc-4b00-46dd-b495-d423ec5efd4c",
+    "status": "Approved",
+    "assetId": "116276937732694"
+  },
+  "texture_Guns_sniper2_normal": {
+    "operationId": "21066af4-b407-40c4-8bce-58812928f808",
+    "status": "Approved",
+    "assetId": "132456281471415"
+  },
+  "texture_Guns_assault4_diffuse": {
+    "operationId": "766712c0-7ea2-4a71-8374-5326094cbf98",
+    "status": "Approved",
+    "assetId": "103709023290713"
+  },
+  "texture_Guns_assault4_normal": {
+    "operationId": "d7774487-a0de-4b95-a94d-1e08da567448",
+    "status": "Approved",
+    "assetId": "84186937012876"
+  },
+  "texture_Guns_pistol2_diffuse": {
+    "operationId": "2b4184c0-716c-4f60-aed5-5d91555d9a55",
+    "status": "Approved",
+    "assetId": "77162466101231"
+  },
+  "texture_Guns_pistol2_normal": {
+    "operationId": "98814972-1de2-47cd-a1c3-2573f60fa426",
+    "status": "Approved",
+    "assetId": "139004982992084"
+  },
+  "texture_Guns_assault3_diffuse": {
+    "operationId": "d8846735-e567-42d3-ac17-fe71a0d875b3",
+    "status": "Approved",
+    "assetId": "135330298211348"
+  },
+  "texture_Guns_assault3_normal": {
+    "operationId": "3a2f1e0c-32b6-4a3e-bf0b-175c1f858a34",
+    "status": "Approved",
+    "assetId": "75509610844030"
+  },
+  "texture_Guns_assault2_diffuse": {
+    "operationId": "3be2f3b9-b83c-4ea4-9812-f5fa7bda0d17",
+    "status": "Approved",
+    "assetId": "137062614285495"
+  },
+  "texture_Guns_assault2_normal": {
+    "operationId": "d3584f18-a026-47fa-9053-db31f260b5db",
+    "status": "Approved",
+    "assetId": "81095660936460"
+  },
+  "texture_Guns_pistol4_diffuse": {
+    "operationId": "a9d4d5f3-615e-4454-81b4-820e8e10a787",
+    "status": "Approved",
+    "assetId": "117744712329839"
+  },
+  "texture_Guns_pistol4_normal": {
+    "operationId": "1e37dc55-f643-4e1d-b118-5bde0a4b9d0e",
+    "status": "Approved",
+    "assetId": "83606385948246"
+  },
+  "texture_Guns_pistol3_diffuse": {
+    "operationId": "c8d8771f-079c-4e1e-808b-34976aa69255",
+    "status": "Approved",
+    "assetId": "117025082587414"
+  },
+  "texture_Guns_pistol3_normal": {
+    "operationId": "43c80b6c-7ab4-4944-9f93-fdffd3d711b5",
+    "status": "Approved",
+    "assetId": "74982890715755"
+  },
+  "texture_Guns_shotgun1_diffuse": {
+    "operationId": "f8e2a7ca-cebe-4e60-8d37-edbfce0f14c5",
+    "status": "Approved",
+    "assetId": "75764265705546"
+  },
+  "texture_Guns_shotgun1_normal": {
+    "operationId": "377fd052-742b-4132-9dac-fe68b7e58f88",
+    "status": "Approved",
+    "assetId": "77535938338540"
+  },
+  "texture_Guns_smg2_diffuse": {
+    "operationId": "05718854-1954-4537-ae00-677b36ff580e",
+    "status": "Approved",
+    "assetId": "100042472116586"
+  },
+  "texture_Guns_smg2_normal": {
+    "operationId": "68fc0030-0ca1-4508-bcf9-0410b2822322",
+    "status": "Approved",
+    "assetId": "114826393469980"
+  },
+  "texture_Guns_sniper1_diffuse": {
+    "operationId": "3423de61-d865-4f5f-af17-a4e3973c516f",
+    "status": "Approved",
+    "assetId": "98255831817724"
+  },
+  "texture_Guns_sniper1_normal": {
+    "operationId": "bc9bb4f6-acc6-4acb-9bbe-cce19de3d496",
+    "status": "Approved",
+    "assetId": "130993853273749"
+  },
+  "texture_Guns_pistol1_diffuse": {
+    "operationId": "b84083b4-1c46-43f3-9f76-789093f4bd51",
+    "status": "Approved",
+    "assetId": "102146176756602"
+  },
+  "texture_Guns_pistol1_normal": {
+    "operationId": "f93b095c-80d2-41ab-8a2e-45415ce3e4b5",
+    "status": "Approved",
+    "assetId": "97946742670087"
+  },
+  "texture_Guns_shotgun2_diffuse": {
+    "operationId": "692b7223-351a-4332-8ec6-95cf25c05666",
+    "status": "Approved",
+    "assetId": "93310109584074"
+  },
+  "texture_Guns_shotgun2_normal": {
+    "operationId": "f3409266-8ddb-4e5c-be4b-6d38cd913515",
+    "status": "Approved",
+    "assetId": "115827488226589"
+  },
+  "texture_Guns_assault1_diffuse": {
+    "operationId": "f9a61d79-0bc9-4c39-ba60-4829eaecc77a",
+    "status": "Approved",
+    "assetId": "97755191216001"
+  },
+  "texture_Guns_assault1_normal": {
+    "operationId": "57c23328-8f8e-41e7-bf73-cca657adc996",
+    "status": "Approved",
+    "assetId": "100256788671674"
+  },
+  "texture_Guns_smg1_diffuse": {
+    "operationId": "a070ec71-e224-4e59-96d8-86c6ce443be0",
+    "status": "Approved",
+    "assetId": "115814822056129"
+  },
+  "texture_Guns_smg1_normal": {
+    "operationId": "3cea2a1c-d0b8-4879-a8a6-0e1ced8e6a6a",
+    "status": "Approved",
+    "assetId": "104440934165445"
+  },
+  "texture_Pistol2": {
+    "operationId": "661b6d60-fe10-4694-bbe0-a9e102928574",
+    "status": "Approved",
+    "assetId": "125497622272919"
+  },
+  "texture_Pistol3": {
+    "operationId": "77a58684-2144-4753-95bb-04f24851c5d5",
+    "status": "Approved",
+    "assetId": "133103797553994"
+  },
+  "place": {
+    "placeId": "126676433392842",
+    "savedVersion": 35,
+    "publishedGame": false,
+    "modelUploads": 6,
+    "imageUploads": 32,
+    "totalUploads": 38,
+    "pendingVisualRepairs": [
+      "Guns/sniper1 normal-map material",
+      "Guns/sniper2 normal-map material"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+Date / milestone / owner / branch: 2026-11-20 / one-hand zip and compact slide arms / Codex supervised / codex/phase-0-collaboration.
+Base SHA / head SHA: uncommitted; existing changes preserved.
+Scope: user requested right-hand cable hold, relaxed opposite arm and bent compact slide arms, preserving loved Miasma design.
+Changes: HeroPosture shared armTargets, MovementController consumes exit phase, HeroViewmodel shares arm targets/world zip orientation and perspective framing, MovementConfig adds .65 standoff, ZiplineService offsets rider and signals Attach/Ascend/Exit, regression suite/docs updated. Dismount lowers the raised arm. Original character meshes/materials/skin weights untouched. FPS-only uniform .6 zipline perspective scale restores on exit; free arm/shoulder cropped.
+Validation: 14 checks pass. Live default-speed E ride grip horizontal error .0134 studs; FPS right hand visible/free arm hidden. Arrived/unanchored, phase cleared, normal hand size restored. Slide body elbows ~125°/115°, FPS ~125°, hands near abdomen and source hand MeshId preserved. World/FPS screenshots inspected. Final console clean; earlier transient SSL animation fetch errors documented. Temporary editor clones and playtest spawn/speed fixtures removed. Saved version 30; Edit mode; no publish.
+Risks: pose fitted to current Miasma/default offsets; new proportions or offset tuning need refitting. Finger curl/skin rig remains unfinished. User visual quality review pending; not certified AAA animation polish.
+Review verdict / SHA: bounded supervised functional/pose checks pass; uncommitted.
+Next task: user review in FPS and V inspection. No unrelated gameplay, production assets, purchases or merges authorized.

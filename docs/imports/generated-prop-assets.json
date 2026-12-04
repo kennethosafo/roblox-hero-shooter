@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ShieldCell",
+    "generationId": "02ebacb2-6480-41cb-96f6-6054fa7b4f5a",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. Small hand-held blue shield energy cell. Compact rounded hexagonal canister with blue ceramic shell, silver bevelled caps, inset pale cyan energy window, rubber finger grip and unmistakable shield-shaped badge. Upright, front faces negative Z.",
+    "publishedAssetId": "70571269408352",
+    "tag": "Assistant-e6542b27-281b-40b9-a779-f84a02d14c01"
+  },
+  {
+    "id": "ShieldBattery",
+    "generationId": "838ba1a7-1024-4e6e-ac46-1211ed0345b4",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. Large blue shield battery, clearly larger than a shield cell, sturdy twin-core energy pack with carry grip, rounded blue armored shell, silver end caps, inset cyan energy windows, a small shield-shaped badge. Upright, front faces negative Z.",
+    "publishedAssetId": "126502292933668",
+    "tag": "Assistant-5fed0914-a640-4f9a-a6d3-920aaad60ee4"
+  },
+  {
+    "id": "HealthPack",
+    "generationId": "14dc45c4-77b9-4655-86c3-9862b70f46a3",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. Small health recovery pack, soft rounded white medical pouch with coral-red fabric panels, a simple white plus sign emblem, zipper pull, beveled seams, believable small medical-supply case. Upright, front faces negative Z.",
+    "publishedAssetId": "74121874207318",
+    "tag": "Assistant-00624524-985e-4b76-94d4-793825ff913f"
+  },
+  {
+    "id": "MedKit",
+    "generationId": "a739ce02-a2a7-4bbe-b7bd-78400dbe8caa",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. Large medical kit, rounded white hard-shell rescue case with red inset panels, molded handle, two latches and a clear white plus-sign emblem on the red front panel. Distinct from the small health pouch. Upright, front faces negative Z.",
+    "publishedAssetId": "135926285753227",
+    "tag": "Assistant-709d263a-f45c-4809-99e8-fa75cb5fbae3"
+  },
+  {
+    "id": "BackpackWhite",
+    "generationId": "70477799-f99a-4bbf-a859-60b04096a820",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. A compact white sci-fi field backpack. Rounded fabric body with a white/off-white front panel that can be tinted blue or purple for higher-tier variants, charcoal shoulder straps, modeled stitching and seams, front pocket with zipper, small buckles, padded carry handle, no emblem and no text. Upright, straps on positive Z, front pocket faces negative Z.",
+    "publishedAssetId": "79880323415044",
+    "tag": "Assistant-10110034-f363-44e1-91a6-3be01a3d8fa3"
+  },
+  {
+    "id": "GasGrenade",
+    "generationId": "32413b48-ec1a-49e1-bba6-4afc457e4f2d",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. Compact throwable Miasma gas grenade, an original rounded chemical capsule with yellow-green shell, charcoal protective ribs, recessed valve, small brass release handle, clear handheld grenade silhouette. Believable beveled shell and detailed seams, no text. Upright.",
+    "publishedAssetId": "75808425643362",
+    "tag": "Assistant-dadc4c5f-82ed-430f-92a8-a59bf4d947aa"
+  },
+  {
+    "id": "AmmoLight",
+    "generationId": "bf1d1d38-4b3a-4076-b354-3a130b67a8fd",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. Light ammunition pickup: compact open-top yellow-orange sci-fi ammunition carrier holding a neat row of small copper-tipped cartridges. Modeled beveled clips, charcoal base, recessed orange panels, cartridges unmistakably visible. It is a single pickup object. Upright, readable cartridge row faces negative Z.",
+    "publishedAssetId": "129946850802991",
+    "tag": "Assistant-a9a31691-a26d-4ef5-b3bc-af9299821297"
+  },
+  {
+    "id": "AmmoEnergy",
+    "generationId": "292e25b4-9ff2-483d-aed4-c75ee315abe9",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. Energy ammunition pickup: compact lime-green power pack with three visible sealed cyan energy rods, charcoal protective frame, beveled ceramic shell, small inset glowing-energy windows. Clearly a sci-fi energy pack rather than bullets or a plain box.",
+    "publishedAssetId": "116760027902307",
+    "tag": "Assistant-ec82313d-ff7d-4461-914c-1d45f2739415"
+  },
+  {
+    "id": "AmmoHeavy",
+    "generationId": "cc2b5e79-7eb9-45eb-a926-c1fc3369b995",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. Heavy ammunition pickup: a rugged compact charcoal carrier with muted teal-green casing panels, four large rifle cartridges with clearly modeled brass tips held in a sturdy beveled clip, deliberately chunkier than light ammo. Original sci-fi supply design, no weapon.",
+    "publishedAssetId": "102537562584594",
+    "tag": "Assistant-66df2341-71fb-49c3-9d81-376360d632f6"
+  },
+  {
+    "id": "AmmoShells",
+    "generationId": "e96dfc50-b09e-4aaf-86e9-b6efe6549efc",
+    "generationName": "Original stylized low-poly Roblox hero-shooter pickup, polished game-ready textured mesh, clean readable silhouette with bevelled edges and modeled details, friendly chunky sci-fi design, cohesive muted charcoal/navy trim and small warm yellow accents, NO words, NO logos, NO ground, NO stand, NO surrounding scene, object only. Shotgun ammunition pickup: six stubby red shotgun shells with brass bases held in a compact dark rubber shell carrier, beveled edges, distinct readable shell shapes, original stylized shooter loot.",
+    "publishedAssetId": "101704737576375",
+    "tag": "Assistant-052ecb43-7d12-4ae6-9d37-081f50c8ea7d"
+  }
+]

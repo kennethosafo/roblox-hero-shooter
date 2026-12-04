@@ -1,0 +1,104 @@
+{
+  "candidates": {
+    "1": {
+      "meshes": 3,
+      "gripProvisional": false,
+      "id": "AR_L",
+      "separateMagazine": false,
+      "asset": 90471798088690,
+      "muzzleProvisional": false
+    },
+    "3": {
+      "meshes": 3,
+      "gripProvisional": false,
+      "id": "AR_N",
+      "separateMagazine": false,
+      "asset": 136357018044698,
+      "muzzleProvisional": false
+    },
+    "2": {
+      "meshes": 5,
+      "gripProvisional": false,
+      "id": "AR_M",
+      "separateMagazine": true,
+      "asset": 137993274309987,
+      "muzzleProvisional": true
+    },
+    "5": {
+      "meshes": 6,
+      "gripProvisional": false,
+      "id": "AR_P",
+      "separateMagazine": true,
+      "asset": 83473053005445,
+      "muzzleProvisional": false
+    },
+    "4": {
+      "meshes": 3,
+      "gripProvisional": false,
+      "id": "AR_O",
+      "separateMagazine": false,
+      "asset": 99669741795450,
+      "muzzleProvisional": false
+    },
+    "7": {
+      "meshes": 3,
+      "gripProvisional": false,
+      "id": "SMG_H",
+      "separateMagazine": false,
+      "asset": 81665275712236,
+      "muzzleProvisional": false
+    },
+    "6": {
+      "meshes": 5,
+      "gripProvisional": false,
+      "id": "SMG_F",
+      "separateMagazine": true,
+      "asset": 98240006384544,
+      "muzzleProvisional": false
+    },
+    "9": {
+      "meshes": 3,
+      "gripProvisional": false,
+      "id": "SG_PUMP",
+      "separateMagazine": false,
+      "asset": 102675690427116,
+      "muzzleProvisional": false
+    },
+    "8": {
+      "meshes": 4,
+      "gripProvisional": true,
+      "id": "Pistol_G",
+      "separateMagazine": true,
+      "asset": 70475471926791,
+      "muzzleProvisional": false
+    },
+    "12": {
+      "meshes": 3,
+      "gripProvisional": false,
+      "id": "EN_BURST",
+      "separateMagazine": false,
+      "asset": 82366439584017,
+      "muzzleProvisional": false
+    },
+    "11": {
+      "meshes": 5,
+      "gripProvisional": false,
+      "id": "EN_HEAT",
+      "separateMagazine": true,
+      "asset": 138577997089469,
+      "muzzleProvisional": false
+    },
+    "10": {
+      "meshes": 4,
+      "gripProvisional": true,
+      "id": "SG_AUTO",
+      "separateMagazine": true,
+      "asset": 82199778086968,
+      "muzzleProvisional": false
+    }
+  },
+  "scope": "Model preparation only; active gameplay unchanged",
+  "placeId": 126676433392842,
+  "passed": 413,
+  "claudeImplementation": "blocked: CLI loggedIn=false"
+}

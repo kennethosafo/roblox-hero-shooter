@@ -1,0 +1,60 @@
+{
+  "Left": {
+    "path": "/Users/osafokenneth/Desktop/ApexRoblox/roblox-hero-shooter/asset-imports/MiasmaLeftClosedGrip.glb",
+    "triangles": 2560,
+    "original_vertices": 2067,
+    "exported_vertices": 7682,
+    "bones": 7,
+    "original_mesh": "rbxassetid://121965161678626",
+    "bounds": [
+      [
+        -0.4233524799346924,
+        -0.48548996448516846,
+        -0.5278624296188354
+      ],
+      [
+        0.4233524799346924,
+        0.48548996448516846,
+        0.5278624296188354
+      ]
+    ],
+    "bytes": 464196,
+    "preserved": [
+      "face count",
+      "UVs",
+      "bone names and hierarchy",
+      "bind matrices",
+      "vertex bone weights"
+    ],
+    "authored": "finger curl positions and normals only"
+  },
+  "Right": {
+    "path": "/Users/osafokenneth/Desktop/ApexRoblox/roblox-hero-shooter/asset-imports/MiasmaRightClosedGrip.glb",
+    "triangles": 2424,
+    "original_vertices": 1904,
+    "exported_vertices": 7274,
+    "bones": 7,
+    "original_mesh": "rbxassetid://138649458442466",
+    "bounds": [
+      [
+        -0.4230443239212036,
+        -0.44505953788757324,
+        -0.5236655473709106
+      ],
+      [
+        0.42304444313049316,
+        0.44505953788757324,
+        0.5236655473709106
+      ]
+    ],
+    "bytes": 439724,
+    "preserved": [
+      "face count",
+      "UVs",
+      "bone names and hierarchy",
+      "bind matrices",
+      "vertex bone weights"
+    ],
+    "authored": "finger curl positions and normals only"
+  }
+}

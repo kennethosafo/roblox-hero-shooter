@@ -1,0 +1,8 @@
+Date / milestone / owner / branch: 2026-11-24 / supervised weapon/movement feedback / Codex / codex/phase-0-collaboration.
+Base/head: 6fcd85475939e84b501fa4e77cb66ba628077970 + uncommitted changes; earlier work preserved. No merge/publish.
+Scope: user-approved hand binding, clipping, shot/sight alignment and strafe/feel; generation explicitly deferred; existing 2x/4x assets preserved.
+Changes: real RightHand weapon weld with independent grip goal and two-arm posing; shared FPS/shot marker math; deterministic settled ADS and cover-aware muzzle tracing; lowered/hidden obstruction handling; faster normalized strafe/reversal, forward-only sprint, ADS speed, directional hip/waist overlay, reduced bob/roll. Miasma meshes/materials unchanged.
+Validation: 98 inventory, 259 service regressions, 600 actual accuracy/hand-bind, 1,481 shared geometry/dynamics and 14 legacy movement checks. 70 rendered variants: max sight error .035 px; support palm error .151 studs. Actual hit-line error <.00004 studs over 10/50/200 stud and 0/30/65° cases. Native ADS click zero px; near-wall firing spent no rounds, no penetrating meshes visible; clearance restored weapon/ADS. Walk/strafe/diagonal 18, ADS 15.48, sprint 28, slide ~29.8. Local reversal ~66 ms. Final console clean.
+Saved: FPS SHOOTER Team Create version 59, Edit mode. Play-only fixtures/ACK removed. No paid services, generation or installs.
+Review verdict: supervised self-checks passed; uncommitted, not independent review. Details/evidence: roblox/WEAPON_PROTOTYPE.md and docs/imports/feedback-validation-summary.json.
+Pending: human feel/art approval, authored fingers/reload polish, world aim-pitch and real multiplayer/latency review. No claim of beating Rivals or final AAA quality.
