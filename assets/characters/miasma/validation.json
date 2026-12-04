@@ -1,0 +1,228 @@
+{
+  "passed": true,
+  "failures": [],
+  "checks": [
+    {
+      "name": "blend_exists",
+      "ok": true,
+      "detail": "/Users/osafokenneth/Desktop/ApexRoblox/roblox-hero-shooter/.coordinator/worktrees/20261118043316-82b2394f/assets/characters/miasma/Miasma.blend"
+    },
+    {
+      "name": "collection_Miasma",
+      "ok": true,
+      "detail": "collection \"Miasma\" missing"
+    },
+    {
+      "name": "object_count",
+      "ok": true,
+      "detail": "45 mesh objects (need >= 12 separate parts)"
+    },
+    {
+      "name": "part_torso",
+      "ok": true,
+      "detail": "1 found (need 1; name keywords ('torso', 'body', 'chest'))"
+    },
+    {
+      "name": "part_head",
+      "ok": true,
+      "detail": "1 found (need 1; name keywords ('head',))"
+    },
+    {
+      "name": "part_mask",
+      "ok": true,
+      "detail": "1 found (need 1; name keywords ('mask', 'respirator'))"
+    },
+    {
+      "name": "part_tanks_or_canisters",
+      "ok": true,
+      "detail": "14 found (need 2; name keywords ('tank', 'canister', 'vial'))"
+    },
+    {
+      "name": "part_arms",
+      "ok": true,
+      "detail": "6 found (need 2; name keywords ('arm',))"
+    },
+    {
+      "name": "part_hands",
+      "ok": true,
+      "detail": "2 found (need 2; name keywords ('hand', 'glove'))"
+    },
+    {
+      "name": "part_legs",
+      "ok": true,
+      "detail": "6 found (need 2; name keywords ('leg', 'thigh', 'shin'))"
+    },
+    {
+      "name": "part_feet",
+      "ok": true,
+      "detail": "2 found (need 2; name keywords ('boot', 'foot', 'feet'))"
+    },
+    {
+      "name": "mesh_validity",
+      "ok": true,
+      "detail": "all meshes valid"
+    },
+    {
+      "name": "scale_applied",
+      "ok": true,
+      "detail": "all object scales are 1"
+    },
+    {
+      "name": "materials_assigned",
+      "ok": true,
+      "detail": "every part has a material"
+    },
+    {
+      "name": "triangle_budget",
+      "ok": true,
+      "detail": "3564 triangles (allowed (800, 30000))"
+    },
+    {
+      "name": "height",
+      "ok": true,
+      "detail": "1.970 m (allowed (1.6, 2.6))"
+    },
+    {
+      "name": "feet_on_ground",
+      "ok": true,
+      "detail": "lowest point z=0.000 m (must be ~0)"
+    },
+    {
+      "name": "centered",
+      "ok": true,
+      "detail": "center x=0.000, y=0.031"
+    },
+    {
+      "name": "chunky_proportions",
+      "ok": true,
+      "detail": "width/height=0.55 (need >= 0.30), depth=0.96 m"
+    },
+    {
+      "name": "fbx_exists",
+      "ok": true,
+      "detail": "/Users/osafokenneth/Desktop/ApexRoblox/roblox-hero-shooter/.coordinator/worktrees/20261118043316-82b2394f/assets/characters/miasma/Miasma.fbx"
+    },
+    {
+      "name": "fbx_import",
+      "ok": true,
+      "detail": "45 meshes re-imported"
+    },
+    {
+      "name": "fbx_mesh_count",
+      "ok": true,
+      "detail": "45 in FBX vs 45 in .blend"
+    },
+    {
+      "name": "fbx_scale",
+      "ok": true,
+      "detail": "FBX/blend height ratio 1.000"
+    },
+    {
+      "name": "preview_front_exists",
+      "ok": true,
+      "detail": "/Users/osafokenneth/Desktop/ApexRoblox/roblox-hero-shooter/.coordinator/worktrees/20261118043316-82b2394f/assets/characters/miasma/previews/front.png"
+    },
+    {
+      "name": "preview_front_size",
+      "ok": true,
+      "detail": "1024x1024"
+    },
+    {
+      "name": "preview_front_visible",
+      "ok": true,
+      "detail": "model covers 27.6% of frame, std 0.103"
+    },
+    {
+      "name": "preview_side_exists",
+      "ok": true,
+      "detail": "/Users/osafokenneth/Desktop/ApexRoblox/roblox-hero-shooter/.coordinator/worktrees/20261118043316-82b2394f/assets/characters/miasma/previews/side.png"
+    },
+    {
+      "name": "preview_side_size",
+      "ok": true,
+      "detail": "1024x1024"
+    },
+    {
+      "name": "preview_side_visible",
+      "ok": true,
+      "detail": "model covers 19.8% of frame, std 0.093"
+    },
+    {
+      "name": "preview_three_quarter_exists",
+      "ok": true,
+      "detail": "/Users/osafokenneth/Desktop/ApexRoblox/roblox-hero-shooter/.coordinator/worktrees/20261118043316-82b2394f/assets/characters/miasma/previews/three_quarter.png"
+    },
+    {
+      "name": "preview_three_quarter_size",
+      "ok": true,
+      "detail": "1024x1024"
+    },
+    {
+      "name": "preview_three_quarter_visible",
+      "ok": true,
+      "detail": "model covers 27.0% of frame, std 0.129"
+    }
+  ],
+  "stats": {
+    "objects": 45,
+    "triangles": 3564,
+    "ngons_over_8": 0,
+    "height_m": 1.97,
+    "width_m": 1.08,
+    "depth_m": 0.96,
+    "roblox_studs_if_imported_as_meters": 7.04,
+    "materials": 10,
+    "parts": [
+      "Miasma_Apron",
+      "Miasma_Apron_Marking",
+      "Miasma_Arm_Lower_L",
+      "Miasma_Arm_Lower_R",
+      "Miasma_Arm_Upper_L",
+      "Miasma_Arm_Upper_R",
+      "Miasma_Bandolier",
+      "Miasma_Belt",
+      "Miasma_Boot_L",
+      "Miasma_Boot_R",
+      "Miasma_Canister_1",
+      "Miasma_Canister_2",
+      "Miasma_Canister_3",
+      "Miasma_Canister_4",
+      "Miasma_Canister_Cap_1",
+      "Miasma_Canister_Cap_2",
+      "Miasma_Canister_Cap_3",
+      "Miasma_Canister_Cap_4",
+      "Miasma_Filter_L",
+      "Miasma_Filter_R",
+      "Miasma_Forearm_Panel_L",
+      "Miasma_Forearm_Panel_R",
+      "Miasma_Hair",
+      "Miasma_Hand_L",
+      "Miasma_Hand_R",
+      "Miasma_Head",
+      "Miasma_Hose",
+      "Miasma_Leg_Lower_L",
+      "Miasma_Leg_Lower_R",
+      "Miasma_Leg_Upper_L",
+      "Miasma_Leg_Upper_R",
+      "Miasma_Lens_L",
+      "Miasma_Lens_R",
+      "Miasma_Mask",
+      "Miasma_Shin_Panel_L",
+      "Miasma_Shin_Panel_R",
+      "Miasma_Shoulder_L",
+      "Miasma_Shoulder_R",
+      "Miasma_Tank_Bracket_L",
+      "Miasma_Tank_Bracket_R",
+      "Miasma_Tank_L",
+      "Miasma_Tank_R",
+      "Miasma_Tank_Strap_L",
+      "Miasma_Tank_Strap_R",
+      "Miasma_Torso"
+    ],
+    "fbx_bytes": 188220,
+    "preview_front_coverage": 0.276,
+    "preview_side_coverage": 0.198,
+    "preview_three_quarter_coverage": 0.27,
+    "blender": "5.1.1"
+  }
+}
